@@ -3027,5 +3027,13 @@
     "status": "READY",
     "source": "https://www.unicars.com/gr/images/epiq.webp",
     "sha256": "69f9a7fc3031a7cf1241055667b162db301b21b7181ed25680703be8aec76558"
+  },
+  "assets/care-plan/original-campaign.jpg": {
+    "url": "https://static.wixstatic.com/media/2ea7da_e21c078b7f5d4aac8f9bfa6b414cae28~mv2.jpg",
+    "id": "2ea7da_e21c078b7f5d4aac8f9bfa6b414cae28~mv2.jpg",
+    "mediaType": "IMAGE",
+    "status": "READY",
+    "source": "https://www.unicars.com/gr/unicars-care-plan/ (embedded original campaign image)",
+    "sha256": "2a85891ecb8a3d44f450a7da72c676ebc0f20dc5dba8df8276e53c931b887259"
   }
 }

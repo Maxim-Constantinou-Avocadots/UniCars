@@ -1,0 +1,103 @@
+{
+  "source": "https://www.unicars.com/gr/unicars-care-plan/",
+  "checked": "2026-12-04",
+  "startingPrice": 179,
+  "warrantyYears": 2,
+  "extraPartsDiscount": 20,
+  "phone": "+35722880090",
+  "displayPhone": "+357 22 880 090",
+  "image": "assets/care-plan/original-campaign.jpg",
+  "checker": {
+    "url": "https://www.unicars.com/gr/unicars-care-plan/#search-form",
+    "mode": "official-embedded-tool",
+    "lookupEndpoint": "https://www.unicars.com/gr/unicars-care-plan/lookup.php",
+    "directCrossOriginLookup": false,
+    "note": "The original checker runs in its own origin; registration and vehicle data are not copied into the Wix frontend."
+  },
+  "plans": [
+    {
+      "id": "15k",
+      "label": "15,000 km",
+      "title": "15,000 km inspection service",
+      "description": "The essential oil service, with checks to help keep your car running as it should.",
+      "items": [
+        "Replace engine oil and the oil filter",
+        "Visually inspect the brakes",
+        "Check fluids and top up where needed",
+        "Run a diagnostic check",
+        "Update the manufacturer’s electronic service record, where supported",
+        "Provide a completed technical inspection checklist"
+      ]
+    },
+    {
+      "id": "30k",
+      "label": "30,000 km",
+      "title": "30,000 km inspection service",
+      "description": "Oil and filter replacements, plus a broader check of your vehicle’s condition.",
+      "items": [
+        "Replace engine oil, oil filter, engine air filter and cabin filter",
+        "Check the body and vehicle for leaks, damage and wear",
+        "Inspect front, rear and interior lights",
+        "Check the engine cooling system",
+        "Inspect suspension, tyres and tyre pressures, including the spare where fitted",
+        "Top up fluids where needed",
+        "Run a general diagnostic check",
+        "Update the electronic service record",
+        "Provide a completed technical inspection checklist"
+      ]
+    },
+    {
+      "id": "60k",
+      "label": "60,000 km",
+      "title": "60,000 km inspection service",
+      "description": "A more extensive service, with replacements matched to your model and engine.",
+      "items": [
+        "Replace engine oil, oil filter, engine air filter and cabin filter",
+        "Replace the fuel filter where applicable to the model, and spark plugs where applicable to the engine",
+        "Check the body and vehicle for leaks, damage and wear",
+        "Inspect front, rear and interior lights, and check the engine cooling system",
+        "Inspect suspension, tyres and tyre pressures, including the spare where fitted",
+        "Top up fluids where needed",
+        "Run a general diagnostic check",
+        "Update the electronic service record",
+        "Provide a completed technical inspection checklist"
+      ]
+    },
+    {
+      "id": "brakes",
+      "label": "Brake care",
+      "title": "Brake replacement packages",
+      "description": "Brake-pad replacement using genuine parts for your vehicle.",
+      "items": [
+        "Replacement using genuine brake pads",
+        "Front and rear packages shown where available for your vehicle"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What does the package price include?",
+      "answer": "Package prices include labour and the necessary parts. Use the registration checker to see the packages and indicative prices listed for your vehicle. Terms and conditions apply."
+    },
+    {
+      "question": "How do I know which package my car needs?",
+      "answer": "Start with your registration number. The team will confirm the appropriate package using your vehicle’s service history and mileage when arranging the appointment."
+    },
+    {
+      "question": "What warranty is included?",
+      "answer": "Unicars states a two-year warranty on maintenance work. Ask the service team to confirm the terms and scope for your work."
+    },
+    {
+      "question": "Is there a discount on additional work?",
+      "answer": "The Care Plan offer includes 20% off parts for additional maintenance work. Confirm the eligible parts and applicable terms with the service team."
+    },
+    {
+      "question": "What if the checker doesn’t find my vehicle or a package?",
+      "answer": "Check that you entered the registration correctly. If no package is shown, contact the Care Plan team for help with servicing options."
+    },
+    {
+      "question": "Is my service appointment confirmed when I submit a request?",
+      "answer": "The team will contact you to confirm the appointment, the package and the final price after reviewing your request."
+    }
+  ]
+}
