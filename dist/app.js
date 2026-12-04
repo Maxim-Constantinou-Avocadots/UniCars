@@ -64,7 +64,7 @@ if(id==='home'||id==='home-cro'){html=window.renderUniHome();}
 else if(id==='chargers'||id.startsWith('chargers?')){html=window.renderUniChargers(id);}
 else if(id==='contact'){html=window.renderUniContact();}
 else if(id==='test-drive'||id.startsWith('test-drive?')){html=window.renderUniTestDrive(id);}
-else if(id==='prices'){html=window.renderUniPrices();}
+else if(id==='prices'){html=window.renderUniPriceLists();}
 else if(id==='range-volkswagen-id-3-neo'||id.startsWith('range-volkswagen-id-3-neo?')||/^smart-vehicle-volkswagen-id-3-neo-version-[1-6]$/.test(id)){html=window.renderUniID3(id);}
 else if(id.startsWith('range-')){html=window.renderUniRangeVehicle(id.slice(6));}
 else if(id==='smart-search'){html='<div id="smartSearchPage"></div>';}

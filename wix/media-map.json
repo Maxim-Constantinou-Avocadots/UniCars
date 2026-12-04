@@ -2979,5 +2979,53 @@
     "status": "READY",
     "source": "UniCars ID.3 refined prototype, revision 5202ff467d3644711b4f3d5ef0307d8d3dd47158",
     "sha256": "c2957dd13a80aebfc44466dfb0606af4acd9fcfb846af42b2e0c304486e3a827"
+  },
+  "documents/pricelists-2026-12-04/a6allroad.pdf": {
+    "url": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_6af799f93d5a450eb552b53c49b61d6e.pdf",
+    "id": "2ea7da_6af799f93d5a450eb552b53c49b61d6e.pdf",
+    "mediaType": "DOCUMENT",
+    "status": "READY",
+    "source": "https://www.unicars.com/gr/docs/pl/a6allroad.pdf",
+    "sha256": "8084e2fc289f1d1f7919275701f0c7c535464079b957e14457e11be758aaa2e0"
+  },
+  "documents/pricelists-2026-12-04/cupra_leon.pdf": {
+    "url": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_03b04045800a48f584bee46ac9844866.pdf",
+    "id": "2ea7da_03b04045800a48f584bee46ac9844866.pdf",
+    "mediaType": "DOCUMENT",
+    "status": "READY",
+    "source": "https://www.unicars.com/gr/docs/pl/cupra_leon.pdf",
+    "sha256": "b2d67c46fdc1b9c531db63813553a78e02ef7864e203ea81cf1d2faf03f285b2"
+  },
+  "documents/pricelists-2026-12-04/epiq.pdf": {
+    "url": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_c167631fc64244a2a379461368788a6a.pdf",
+    "id": "2ea7da_c167631fc64244a2a379461368788a6a.pdf",
+    "mediaType": "DOCUMENT",
+    "status": "READY",
+    "source": "https://www.unicars.com/gr/docs/pl/epiq.pdf",
+    "sha256": "91d4045ecff8f86ccaf15243f9d02fc70556fcf44dec215cde0350ec31b0eec7"
+  },
+  "documents/pricelists-2026-12-04/tayron.pdf": {
+    "url": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_7488fa1ab7554cb9a299b5a1355efa9d.pdf",
+    "id": "2ea7da_7488fa1ab7554cb9a299b5a1355efa9d.pdf",
+    "mediaType": "DOCUMENT",
+    "status": "READY",
+    "source": "https://www.unicars.com/gr/docs/pl/tayron.pdf",
+    "sha256": "d2de067d737cbfc41fdeaf5d01f948d51d0fe8e58709fa65ece2188c1017bc9d"
+  },
+  "assets/pricelists/audi-a6-allroad.webp": {
+    "url": "https://static.wixstatic.com/media/2ea7da_2f6454505c03421da55f5ceaa81116db~mv2.webp",
+    "id": "2ea7da_2f6454505c03421da55f5ceaa81116db~mv2.webp",
+    "mediaType": "IMAGE",
+    "status": "READY",
+    "source": "https://www.unicars.com/gr/images/a6-allroad.webp",
+    "sha256": "26b5bc0f41c7ddada2e24f22e3d327735391300c3ad3a5a63e8c362eabccc28c"
+  },
+  "assets/pricelists/skoda-epiq.webp": {
+    "url": "https://static.wixstatic.com/media/2ea7da_52ef7b61a39b421e84e9817d848b68e6~mv2.webp",
+    "id": "2ea7da_52ef7b61a39b421e84e9817d848b68e6~mv2.webp",
+    "mediaType": "IMAGE",
+    "status": "READY",
+    "source": "https://www.unicars.com/gr/images/epiq.webp",
+    "sha256": "69f9a7fc3031a7cf1241055667b162db301b21b7181ed25680703be8aec76558"
   }
 }

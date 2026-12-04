@@ -1,0 +1,739 @@
+{
+  "checked": "2026-12-04",
+  "sourcePage": "https://www.unicars.com/en/pricelists.php",
+  "models": [
+    {
+      "title": "Volkswagen Golf",
+      "source": "https://www.unicars.com/gr/docs/pl/newgolf.pdf",
+      "imageSource": "https://www.unicars.com/en/images/newgolfout1.jpg"
+    },
+    {
+      "title": "Volkswagen Golf Performance (GTI & R)",
+      "source": "https://www.unicars.com/gr/docs/pl/golfgti.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/golfr2024.png"
+    },
+    {
+      "title": "Volkswagen Polo",
+      "source": "https://www.unicars.com/gr/docs/pl/newpolo.pdf",
+      "imageSource": "https://www.unicars.com/en/images/newpolo.jpg"
+    },
+    {
+      "title": "Volkswagen ID. Polo",
+      "source": "https://www.unicars.com/gr/docs/pl/id-polo.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/id-polo.png"
+    },
+    {
+      "title": "Volkswagen ID. 3 Neo",
+      "source": "https://www.unicars.com/gr/docs/pl/id3neo.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/newid3out.jpg"
+    },
+    {
+      "title": "Volkswagen ID. 4",
+      "source": "https://www.unicars.com/gr/docs/pl/id4.pdf",
+      "imageSource": "https://www.unicars.com/en/u4a/id4/id4out.jpg"
+    },
+    {
+      "title": "Volkswagen ID. 5",
+      "source": "https://www.unicars.com/gr/docs/pl/id5.pdf",
+      "imageSource": "https://www.unicars.com/gr/u4a/id5/id5out.jpg"
+    },
+    {
+      "title": "Volkswagen ID. 7",
+      "source": "https://www.unicars.com/gr/docs/pl/id7.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/id7.webp"
+    },
+    {
+      "title": "Volkswagen T-Cross",
+      "source": "https://www.unicars.com/gr/docs/pl/t-cross.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/tcross.png"
+    },
+    {
+      "title": "Volkswagen Taigo",
+      "source": "https://www.unicars.com/gr/docs/pl/taigo.pdf",
+      "imageSource": "https://www.unicars.com/en/u4a/taigo/taigoout.jpg"
+    },
+    {
+      "title": "Volkswagen T-Roc",
+      "source": "https://www.unicars.com/gr/docs/pl/t-roc.pdf",
+      "imageSource": "https://www.unicars.com/en/u4a/newtroc/trocout.jpg"
+    },
+    {
+      "title": "Volkswagen T-Roc Cabrio",
+      "source": "https://www.unicars.com/gr/docs/pl/troc_cabrio.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/troc_cabrio.jpg"
+    },
+    {
+      "title": "Volkswagen Tiguan",
+      "source": "https://www.unicars.com/gr/docs/pl/tiguan.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/tiguan2024.jpg"
+    },
+    {
+      "title": "Volkswagen Tayron",
+      "source": "https://www.unicars.com/gr/docs/pl/tayron.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/tayron.png"
+    },
+    {
+      "title": "Audi A3 Sedan",
+      "source": "https://www.unicars.com/gr/docs/pl/a3sedan.pdf",
+      "imageSource": "https://www.unicars.com/gr/u4a/a3sedan/a3sedan.png"
+    },
+    {
+      "title": "Audi A3 Sportback",
+      "source": "https://www.unicars.com/gr/docs/pl/a3sb.pdf",
+      "imageSource": "https://www.unicars.com/gr/u4a/a3/a3sb.png"
+    },
+    {
+      "title": "Audi A5 Limousine",
+      "source": "https://www.unicars.com/gr/docs/pl/a5limousine.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/a5limousine.jpg"
+    },
+    {
+      "title": "Audi A5 Avant",
+      "source": "https://www.unicars.com/gr/docs/pl/a5avant.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/a5avant.jpg"
+    },
+    {
+      "title": "Audi A6 e-tron Sportback",
+      "source": "https://www.unicars.com/gr/docs/pl/a6etronsportback.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/a6etronsb.jpg"
+    },
+    {
+      "title": "Audi A6 e-tron Avant",
+      "source": "https://www.unicars.com/gr/docs/pl/a6etronavant.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/a6avant.png"
+    },
+    {
+      "title": "Audi A6 allroad",
+      "source": "https://www.unicars.com/gr/docs/pl/a6allroad.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/a6-allroad.webp"
+    },
+    {
+      "title": "Audi e-tron GT",
+      "source": "https://www.unicars.com/gr/docs/pl/etrongt.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/etrongt.jpg"
+    },
+    {
+      "title": "Audi Q3",
+      "source": "https://www.unicars.com/gr/docs/pl/q3.pdf",
+      "imageSource": "https://www.unicars.com/gr/u4a/q3.jpg"
+    },
+    {
+      "title": "Audi Q3 Sportback",
+      "source": "https://www.unicars.com/gr/docs/pl/q3_sb.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/q3sbnew.jpg"
+    },
+    {
+      "title": "Audi Q4 e-tron",
+      "source": "https://www.unicars.com/gr/docs/pl/q4.pdf",
+      "imageSource": "https://www.unicars.com/en/u4a/q4/q4out.jpg"
+    },
+    {
+      "title": "Audi Q4 e-tron Sportback",
+      "source": "https://www.unicars.com/gr/docs/pl/q4sb.pdf",
+      "imageSource": "https://www.unicars.com/en/u4a/q4sb/q4sbout.jpg"
+    },
+    {
+      "title": "Audi Q5",
+      "source": "https://www.unicars.com/gr/docs/pl/q5.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/q5.jpeg"
+    },
+    {
+      "title": "Audi Q5 Sportback",
+      "source": "https://www.unicars.com/gr/docs/pl/q5sb.pdf",
+      "imageSource": "https://www.unicars.com/gr/u4a/q5sb/q5sb.png"
+    },
+    {
+      "title": "Audi Q6 e-tron",
+      "source": "https://www.unicars.com/gr/docs/pl/q6.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/q6.png"
+    },
+    {
+      "title": "Audi Q6 Sportback e-tron",
+      "source": "https://www.unicars.com/gr/docs/pl/q6sb.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/q6sb.png"
+    },
+    {
+      "title": "Audi Q7",
+      "source": "https://www.unicars.com/gr/docs/pl/q7.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/q7.png"
+    },
+    {
+      "title": "Audi Q8",
+      "source": "https://www.unicars.com/gr/docs/pl/q8.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/q82024.jpg"
+    },
+    {
+      "title": "Audi RSQ8",
+      "source": "https://www.unicars.com/gr/docs/pl/rsq8.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/rsq8.png"
+    },
+    {
+      "title": "SEAT Ibiza",
+      "source": "https://www.unicars.com/gr/docs/pl/ibiza.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/newibiza.jpg"
+    },
+    {
+      "title": "SEAT Ibiza Van",
+      "source": "https://www.unicars.com/gr/docs/pl/ibiza-van.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/ibiza.png"
+    },
+    {
+      "title": "SEAT Leon",
+      "source": "https://www.unicars.com/gr/docs/pl/newleon.pdf",
+      "imageSource": "https://www.unicars.com/en/u4a/newleon/leonout.jpg"
+    },
+    {
+      "title": "CUPRA Raval",
+      "source": "https://www.unicars.com/gr/docs/pl/raval.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/cupra-raval.webp"
+    },
+    {
+      "title": "CUPRA Tavascan",
+      "source": "https://www.unicars.com/gr/docs/pl/tavascan.pdf",
+      "imageSource": "https://www.unicars.com/gr/u4a/cupra-tavascan/cupra-tavascan.jpg"
+    },
+    {
+      "title": "CUPRA Terramar",
+      "source": "https://www.unicars.com/gr/docs/pl/cupra-terramar.pdf",
+      "imageSource": "https://www.unicars.com/gr/u4a/cupra-terramar/terramar.jpg"
+    },
+    {
+      "title": "CUPRA Born",
+      "source": "https://www.unicars.com/gr/docs/pl/cupra_born.pdf",
+      "imageSource": "https://www.unicars.com/en/u4a/born/bornout.jpg"
+    },
+    {
+      "title": "CUPRA Leon",
+      "source": "https://www.unicars.com/gr/docs/pl/cupra_leon.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/cupraleonout.jpg"
+    },
+    {
+      "title": "CUPRA Formentor",
+      "source": "https://www.unicars.com/gr/docs/pl/cupra-formentor.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/formentor2024.jpg"
+    },
+    {
+      "title": "SEAT Arona",
+      "source": "https://www.unicars.com/gr/docs/pl/arona.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/arona.png"
+    },
+    {
+      "title": "Skoda Epiq",
+      "source": "https://www.unicars.com/gr/docs/pl/epiq.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/epiq.webp"
+    },
+    {
+      "title": "Skoda Fabia",
+      "source": "https://www.unicars.com/gr/docs/pl/fabia.pdf",
+      "imageSource": "https://www.unicars.com/en/u4a/newfabia/fabiaout.jpg"
+    },
+    {
+      "title": "Skoda Fabia 130",
+      "source": "https://www.unicars.com/gr/docs/pl/fabia130.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/fabia130.jpg"
+    },
+    {
+      "title": "Skoda Octavia",
+      "source": "https://www.unicars.com/gr/docs/pl/skoda-octavia.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/octavia2024.jpg"
+    },
+    {
+      "title": "Skoda Octavia Combi",
+      "source": "https://www.unicars.com/gr/docs/pl/skoda-octavia-combi.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/octavia-combi.jpg"
+    },
+    {
+      "title": "Skoda Octavia RS",
+      "source": "https://www.unicars.com/gr/docs/pl/skoda-octavia-rs.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/octavia-rs.jpg"
+    },
+    {
+      "title": "Skoda Elroq",
+      "source": "https://www.unicars.com/gr/docs/pl/elroq.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/elroq.jpg"
+    },
+    {
+      "title": "Skoda Elroq RS",
+      "source": "https://www.unicars.com/gr/docs/pl/elroqrs.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/elroqrs.jpg"
+    },
+    {
+      "title": "Skoda Kamiq",
+      "source": "https://www.unicars.com/gr/docs/pl/kamiq.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/kamiq.png"
+    },
+    {
+      "title": "Skoda Karoq",
+      "source": "https://www.unicars.com/gr/docs/pl/newkaroq.pdf",
+      "imageSource": "https://www.unicars.com/gr/u4a/newkaroq/newkaroqout.jpg"
+    },
+    {
+      "title": "Skoda Kodiaq",
+      "source": "https://www.unicars.com/gr/docs/pl/kodiaq.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/newkod.jpg"
+    },
+    {
+      "title": "Skoda Kodiaq RS",
+      "source": "https://www.unicars.com/gr/docs/pl/kodiaqrs.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/kodiaqrs.png"
+    },
+    {
+      "title": "Skoda Enyaq",
+      "source": "https://www.unicars.com/gr/docs/pl/enyaq.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/enyaq.webp"
+    },
+    {
+      "title": "Skoda Enyaq RS",
+      "source": "https://www.unicars.com/gr/docs/pl/enyaqrs.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/enyaqrs.webp"
+    },
+    {
+      "title": "Skoda Enyaq Coupe",
+      "source": "https://www.unicars.com/gr/docs/pl/enyaqcoupe.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/enyaqcoupe.webp"
+    },
+    {
+      "title": "Skoda Enyaq Coupe RS",
+      "source": "https://www.unicars.com/gr/docs/pl/enyaqrs.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/enyaqcoupers.webp"
+    },
+    {
+      "title": "Volkswagen ID Buzz",
+      "source": "https://www.unicars.com/gr/docs/pl/idbuzz.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/idbuzz.png"
+    },
+    {
+      "title": "ID. Buzz Cargo",
+      "source": "https://www.unicars.com/gr/docs/pl/idbuzz_cargo.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/idbuzz_cargo.jpg"
+    },
+    {
+      "title": "Volkswagen Amarok",
+      "source": "https://www.unicars.com/gr/docs/pl/amarok.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/amarok.jpg"
+    },
+    {
+      "title": "Volkswagen Caddy Maxi Cargo",
+      "source": "https://www.unicars.com/gr/docs/pl/caddymaxicargo.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/caddymaxicargo.jpg"
+    },
+    {
+      "title": "Volkswagen Caddy Passenger",
+      "source": "https://www.unicars.com/gr/docs/pl/caddypassenger.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/caddypassenger.jpg"
+    },
+    {
+      "title": "Volkswagen T7 Multivan",
+      "source": "https://www.unicars.com/gr/docs/pl/t7multivan.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/t7multivan.jpg"
+    },
+    {
+      "title": "Volkswagen Caddy",
+      "source": "https://www.unicars.com/gr/docs/pl/caddy.pdf",
+      "imageSource": "https://www.unicars.com/gr/docs/img/caddy.png"
+    },
+    {
+      "title": "Volkswagen Crafter",
+      "source": "https://www.unicars.com/gr/docs/pl/crafter.pdf",
+      "imageSource": "https://www.unicars.com/gr/images/crafter.jpg"
+    }
+  ],
+  "documents": [
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/a3sb.pdf",
+      "bytes": 242208,
+      "sha256": "f11373cbefd444a7216dce137a47649a3185140da9688f7fd4c2cc3952291238",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/a3sedan.pdf",
+      "bytes": 225214,
+      "sha256": "474a0649b59c3830dcb50aa153acd29ffb46a0b41fe3a91ce0606115bca24b53",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/a5avant.pdf",
+      "bytes": 267572,
+      "sha256": "9437cc74bde7a6ac9bff8a10d4558d5a27a1add7ea8d5c8395cd68cfb7ee6626",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/a5limousine.pdf",
+      "bytes": 652246,
+      "sha256": "2bfa10dbbba8cb16f87cd1e54f178231a44a3ba6872078f1637785e2c4cca231",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/a6allroad.pdf",
+      "bytes": 584479,
+      "sha256": "8084e2fc289f1d1f7919275701f0c7c535464079b957e14457e11be758aaa2e0",
+      "same": false
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/a6etronavant.pdf",
+      "bytes": 295646,
+      "sha256": "46476bbd15e4d985949b93c7c2f15eb4bd079ac3f2772d00223888a97537a056",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/a6etronsportback.pdf",
+      "bytes": 254706,
+      "sha256": "a708583f6777560423dcd0cbf866ddea885883818c5aaa36ac03993a0e7f3d13",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/amarok.pdf",
+      "bytes": 605993,
+      "sha256": "698a5aefa320d8ce52bbe21e0cd726cbe21c0d0e4196523ead1301a19d251e15",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/arona.pdf",
+      "bytes": 456032,
+      "sha256": "75a35d0b81c7f87debeb14dad29b477e5c017b4564e8beca91d0a083cf4078ec",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/caddy.pdf",
+      "bytes": 516458,
+      "sha256": "b9d2e2a7cbb25273c8bb311331cd67b59385a3f5c8d69f7256cc9b5420d2eb21",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/caddymaxicargo.pdf",
+      "bytes": 492594,
+      "sha256": "8c25a59f024c697daf96c5270947c24cd5634e6f1cd8ab7d8865ef685132fb89",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/caddypassenger.pdf",
+      "bytes": 384564,
+      "sha256": "c38a2b39fc242572e16d10bb631f6e0f7b112dcfcb5c187e3880ca27780f410a",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/crafter.pdf",
+      "bytes": 446780,
+      "sha256": "e6254aa3a1b9956e28b04e396b0bfea3a3d4a3dc9ecd507852f3d3739a656d13",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/cupra-formentor.pdf",
+      "bytes": 630941,
+      "sha256": "f9f0ccc4b0e42c1289e6e9fa6847c299cd6b959292d3a1f3094bea40f1401800",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/cupra-terramar.pdf",
+      "bytes": 512433,
+      "sha256": "9daff7a2725ee3e728698b6447d31487a0617b716e1944eddd4569a24456b87c",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/cupra_born.pdf",
+      "bytes": 314169,
+      "sha256": "44e154ea5772c0871b747d03603ddf63b85ef899570535987bc7b61fe73f58e8",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/cupra_leon.pdf",
+      "bytes": 593287,
+      "sha256": "b2d67c46fdc1b9c531db63813553a78e02ef7864e203ea81cf1d2faf03f285b2",
+      "same": false
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/elroq.pdf",
+      "bytes": 490243,
+      "sha256": "0b93681f8d1b3da466a243a62f9950463c26bc392f3a6bbccc5f2f1a562de1c3",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/elroqrs.pdf",
+      "bytes": 231525,
+      "sha256": "0190e2738f40792fd1477228f8a44c64897d32236b2fb4dc4f0696ede7942250",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/enyaq.pdf",
+      "bytes": 366309,
+      "sha256": "1696550e4173a6d7a04e80ffc48e9bb9db7dd31f16107459c99dce52efd7d31f",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/enyaqcoupe.pdf",
+      "bytes": 369411,
+      "sha256": "994ab2b421ea10ee63fbcaeb8b616c89b4304f1d684ef759ccded596acd260bc",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/enyaqrs.pdf",
+      "bytes": 310087,
+      "sha256": "b63b71ddf55a4c7ca781bb76771755390c8186c16acbc5cfb486d0a513be36c8",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/epiq.pdf",
+      "bytes": 349883,
+      "sha256": "91d4045ecff8f86ccaf15243f9d02fc70556fcf44dec215cde0350ec31b0eec7",
+      "same": false
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/etrongt.pdf",
+      "bytes": 476996,
+      "sha256": "326a864eb42f61e2fda5f35b7a6c2e934061f4e5bb75876f3361a5475cfdeac3",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/fabia.pdf",
+      "bytes": 444043,
+      "sha256": "9f8f073194d63d3e4a26794c08c408a226ac34990a6dac2ddff28bf88b95c65f",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/fabia130.pdf",
+      "bytes": 292670,
+      "sha256": "4dff2b492fccce85476bd9f31e31649b044c109d3ec7911345f1fdc028a5c24e",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/golfgti.pdf",
+      "bytes": 833861,
+      "sha256": "a0cd7f9a94c080e2ce91f270d334d4ab52a4da134aaf95b103938e72000ca8ac",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/ibiza-van.pdf",
+      "bytes": 477377,
+      "sha256": "133a1b29daf3074603c64b0409b93079cccf4ac8c8cc731b4970dda35af5b7b6",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/ibiza.pdf",
+      "bytes": 530139,
+      "sha256": "f83ab379d506b87a96e15dbecd8b2df014b47ff5160011bf0cd5658f001ce3d0",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/id-polo.pdf",
+      "bytes": 601030,
+      "sha256": "9cad9be9eda4dc74179ab69ce03ae428e001419efde8cced0c302866b98a3570",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/id3neo.pdf",
+      "bytes": 869053,
+      "sha256": "cec4ce0f314af101e2dba52bed41c3e357b6606292f19b333ad95f4b341941de",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/id4.pdf",
+      "bytes": 649285,
+      "sha256": "4481395fa08fe2092b9c29f850c46741cd8fc47771e0aae891fc86fa0a688253",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/id5.pdf",
+      "bytes": 339001,
+      "sha256": "b803cf90ad176b902de4da03424fd3e838c66d8924ff9ea34559ab34977409b6",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/id7.pdf",
+      "bytes": 617333,
+      "sha256": "43d64afbd8ddc9ef4b3526527b44f651bea29f77a44c79a8171e220da6ef96a1",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/idbuzz.pdf",
+      "bytes": 331256,
+      "sha256": "982f8e763cda6268914ad675f24e62b468f31d06a64a1b3aac737104abba82f0",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/idbuzz_cargo.pdf",
+      "bytes": 392888,
+      "sha256": "8332c278a0a47075d612756f8733b54b9eea57e71e7f270c3fdf410cc8a65449",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/kamiq.pdf",
+      "bytes": 542660,
+      "sha256": "6e81f2bd2ad23da972240cf22aaf6d8c73f93bcb71796eeeee8bf39f38ea11f5",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/kodiaq.pdf",
+      "bytes": 457470,
+      "sha256": "8a398c2952652e81ac7d36d87711dbabeff7509ea21e9bd178db788f49c9ecef",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/kodiaqrs.pdf",
+      "bytes": 424467,
+      "sha256": "7ccfa6c07446e0eb4f973cfc334719b710945f0bc292487d9ea51a81d6351292",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/newgolf.pdf",
+      "bytes": 552792,
+      "sha256": "877af948c0759538b6ef91f3a4e35737e6bc9552426515bb8f9155d9a13e6898",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/newkaroq.pdf",
+      "bytes": 584694,
+      "sha256": "60770d0c4014e2b4d5e09285666b898c4debc74c9b0c6afaac2954d48063571d",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/newleon.pdf",
+      "bytes": 477758,
+      "sha256": "d5b7e19814f1f9dfc5d785931f951d3a9f84d7fd53ac356ae15f299ab98485a0",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/newpolo.pdf",
+      "bytes": 483572,
+      "sha256": "ffc60b6d7157993c0983c3fa0ddc4aaf5d5855b0972444c4d95ea1aa85696d30",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/q3.pdf",
+      "bytes": 560770,
+      "sha256": "519a90b898afbe395555d243e4fce8b0be20f0446155ea4bfcf9de161923efda",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/q3_sb.pdf",
+      "bytes": 537532,
+      "sha256": "7151721b4025cc973152cea1ea27caf930f443570aecd9c30e37f6de44c6ca1f",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/q4.pdf",
+      "bytes": 566341,
+      "sha256": "c2a1b3bc6c8d24d34b2b8fec02152d509811a68ef2dd96f0ca1043a4a6d91e3e",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/q4sb.pdf",
+      "bytes": 749120,
+      "sha256": "3c4afccb3fc86d5ae7ede6f5994627aa8eccb3b4b3325650d8ca9c0d14687e15",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/q5.pdf",
+      "bytes": 579588,
+      "sha256": "2f9d903c8cebb7af51f221de75fbe8b831ec78e16700edc6f6712e8dbf880491",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/q5sb.pdf",
+      "bytes": 629270,
+      "sha256": "25e084e9416a8b6c596e19ffc59ac46ee612b2c3c35a50280605a95eb9daf1dc",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/q6.pdf",
+      "bytes": 664662,
+      "sha256": "2d494bfbf60a52291f72f76f33498139e4520fb209c20c5e3ee85b9fc17f59dd",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/q6sb.pdf",
+      "bytes": 631078,
+      "sha256": "5ee8751e9c80b9e783a78adedbf1d21572772689f8945e8f900f6e98d7c0f09b",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/q7.pdf",
+      "bytes": 738960,
+      "sha256": "3b58f438729b52152fede4a8339b7035080768163533eeeed0bb15f0f0e99bf2",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/q8.pdf",
+      "bytes": 800308,
+      "sha256": "f1ff94b8f6e85ad3c57c55f3f1ea12c602a6a8259b7539d9ed27f695c42a7121",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/raval.pdf",
+      "bytes": 494179,
+      "sha256": "63b1a188c1173905f521c458b7f7661a23a24bbbbe428b92839d55dd3018463a",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/rsq8.pdf",
+      "bytes": 374656,
+      "sha256": "d3968c92739d50afccef1df2eae9be323557650d7d18ca814e317cbde8978e55",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/skoda-octavia-combi.pdf",
+      "bytes": 492944,
+      "sha256": "10fab2cee99353c57f3702a0c5fe9fddd05479bc43c50505cdb9c49b54083a7e",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/skoda-octavia-rs.pdf",
+      "bytes": 668013,
+      "sha256": "3d46ee0384d211495cb65926c9fe924bae4a012b602c9d5b4382e60f9fc49335",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/skoda-octavia.pdf",
+      "bytes": 433076,
+      "sha256": "33a71916822ae9e25333cc5ffdf7bf40548b3db5bbfec8ded7c7ddc172d20b13",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/t-cross.pdf",
+      "bytes": 456716,
+      "sha256": "e8762664c789fb0df5464d05072a94da501d8e404b7eba9da5789a3bcb7576bc",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/t-roc.pdf",
+      "bytes": 586232,
+      "sha256": "f3bb2cd9b02ae4ba87503081476dfd3dc20e5ce891c9f9768d70aa9c710ca553",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/t7multivan.pdf",
+      "bytes": 475307,
+      "sha256": "4bc11eef8678a748a39097efff4d036d1ba3c4a08b22ab1556be5ce781c87cd8",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/taigo.pdf",
+      "bytes": 482922,
+      "sha256": "64c936d9247485102f48d5fc9dbb1d4dac9f1c9f82729c74dabbea686410f687",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/tavascan.pdf",
+      "bytes": 609645,
+      "sha256": "b39f75e97fb38525f48e582bf9a393a996940b4ac0cc58e74264ac47b7b57e10",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/tayron.pdf",
+      "bytes": 761821,
+      "sha256": "d2de067d737cbfc41fdeaf5d01f948d51d0fe8e58709fa65ece2188c1017bc9d",
+      "same": false
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/tiguan.pdf",
+      "bytes": 547032,
+      "sha256": "da6143c87d6c6ca0d11ec3408139fae137637d313712cd692203379b4be6e0cb",
+      "same": true
+    },
+    {
+      "url": "https://www.unicars.com/gr/docs/pl/troc_cabrio.pdf",
+      "bytes": 543999,
+      "sha256": "a2d6b9e12ecd3a338c407d66ed5543f772c841483d6952d90f3689822f0df057",
+      "same": true
+    }
+  ]
+}
