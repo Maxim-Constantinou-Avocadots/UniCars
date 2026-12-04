@@ -3035,5 +3035,13 @@
     "status": "READY",
     "source": "https://www.unicars.com/gr/unicars-care-plan/ (embedded original campaign image)",
     "sha256": "2a85891ecb8a3d44f450a7da72c676ebc0f20dc5dba8df8276e53c931b887259"
+  },
+  "assets/bodywork/unicars-facility.jpg": {
+    "url": "https://static.wixstatic.com/media/2ea7da_d4937c80d14d40dba5738a768886fcc8~mv2.jpg",
+    "id": "2ea7da_d4937c80d14d40dba5738a768886fcc8~mv2.jpg",
+    "mediaType": "IMAGE",
+    "status": "READY",
+    "source": "https://www.unicars.com/gr/images/ohimage2.jpg",
+    "sha256": "b89a5940e2c672d8beebb64d6905ce92e5a32a065576c37bd2ed466299764b38"
   }
 }

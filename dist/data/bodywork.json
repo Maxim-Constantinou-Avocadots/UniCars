@@ -1,0 +1,65 @@
+{
+  "source": "https://www.unicars.com/en/body-and-paint.php",
+  "contactSource": "https://www.unicars.com/en/contact.php",
+  "checked": "2026-12-04",
+  "image": "assets/bodywork/unicars-facility.jpg",
+  "workshop": {
+    "name": "Body & Paint",
+    "address": "45A Tripoleos Str.",
+    "locality": "2235 Latsia, Nicosia",
+    "phone": "+35722204192",
+    "displayPhone": "+357 22 204 192",
+    "hours": [
+      {"days": "Monday–Thursday", "times": ["07:30–13:00", "13:30–16:15"]},
+      {"days": "Friday", "times": ["07:30–13:45"]}
+    ]
+  },
+  "concerns": [
+    {
+      "id": "dents",
+      "title": "Dents & body damage",
+      "description": "From a dent in a panel to hail damage, our team can assess the affected areas and discuss the appropriate repair.",
+      "request": "dents or damage to the body of my vehicle",
+      "action": "Discuss body damage",
+      "icon": "body"
+    },
+    {
+      "id": "paint",
+      "title": "Scratches & paintwork",
+      "description": "Scuffs, scratches and stone chips deserve attention. Speak to the workshop about restoring the affected paintwork.",
+      "request": "scratches, scuffs or stone chips in my vehicle’s paintwork",
+      "action": "Discuss paintwork",
+      "icon": "paint"
+    },
+    {
+      "id": "accident",
+      "title": "Accident repairs",
+      "description": "Discuss the damage with our body-and-paint specialists. Repair tools and methods follow the vehicle manufacturer’s guidance.",
+      "request": "body and paint repairs following an accident",
+      "action": "Discuss accident repairs",
+      "icon": "shield"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can you help with small dents and scratches?",
+      "answer": "The workshop handles minor damage such as dents, scratches, hail damage and stone chips. Describe the affected areas when requesting advice so the team can discuss the next step."
+    },
+    {
+      "question": "What should I include in my enquiry?",
+      "answer": "Include your vehicle’s model or registration, where the damage is and a short description of what happened. Mention any insurance involvement if relevant. The team will advise on an assessment and a quote."
+    },
+    {
+      "question": "What if my repair involves an insurer?",
+      "answer": "Let your insurer know you would like to use Unicars’ approved body-and-paint workshop. Discuss the assessment and next steps with the workshop team."
+    },
+    {
+      "question": "Is a courtesy car available?",
+      "answer": "Ask the workshop whether a courtesy car is available for your repair. Availability and arrangements need to be confirmed with the team."
+    },
+    {
+      "question": "When will the repair and price be confirmed?",
+      "answer": "Your enquiry starts a conversation with the team. The assessment, required work, quote and timing will be confirmed after the team reviews your vehicle’s needs."
+    }
+  ]
+}

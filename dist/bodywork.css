@@ -1,0 +1,76 @@
+.bodywork-page{--bw-ink:#17232d;--bw-muted:#52677b;--bw-line:#dce4ec;color:var(--bw-ink);background:#fff;font-family:Figtree,Arial,sans-serif;padding:32px 0 42px}
+.bodywork-page *{box-sizing:border-box}
+.bw-wrap{width:calc(100% - 80px);max-width:1440px;margin-inline:auto}
+.bw-breadcrumb{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--bw-muted);margin-bottom:36px}
+.bw-breadcrumb a:focus-visible{outline:3px solid #0058df;outline-offset:4px}
+.bw-hero{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(32px,5vw,76px);align-items:center}
+.bw-service-name{font-size:16px;font-weight:600;color:#0058df;margin:0 0 20px}
+.bw-hero h1{font-family:Archivo,Figtree,sans-serif;font-size:clamp(48px,4.7vw,72px);line-height:1.05;letter-spacing:-.05em;font-weight:500;margin:0 0 26px}
+.bw-description{font-size:19px;line-height:1.6;color:var(--bw-muted);max-width:520px;margin:0 0 30px}
+.bw-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.bw-button{border-radius:var(--radius-surface);font-size:15px;white-space:nowrap;gap:18px;min-height:54px}
+.bw-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bw-hero-note{font-size:13px;color:var(--bw-muted);max-width:480px;line-height:1.6;margin:0}
+.bw-hero-photo{margin:0;background:#f0f4f7;border-radius:var(--radius-surface);overflow:hidden}
+.bw-hero-photo>div{height:365px;overflow:hidden;background:#e1e9ee}
+.bw-hero-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:35% center}
+.bw-hero-photo figcaption{display:flex;flex-direction:column;gap:6px;padding:22px 26px}
+.bw-hero-photo figcaption span{font-size:13px;color:var(--bw-muted)}
+.bw-hero-photo figcaption strong{font-family:Archivo,Figtree,sans-serif;font-size:25px;line-height:1.2;letter-spacing:-.035em;font-weight:500}
+.bw-assurances{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;padding:28px 0;margin:48px 0 78px;border-block:1px solid var(--bw-line)}
+.bw-assurances>div{display:flex;align-items:flex-start;gap:14px}
+.bw-assurances>div>svg{width:24px;height:24px;flex-shrink:0;margin-top:3px;fill:none;stroke:#0058df;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bw-assurances h2{font-size:16px;line-height:1.4;font-weight:600;letter-spacing:-.02em;margin:0 0 6px}
+.bw-assurances p{font-size:14px;line-height:1.6;color:var(--bw-muted);margin:0;max-width:310px}
+.bw-section-heading{margin-bottom:28px}
+.bw-section-heading h2,.bw-faq-intro h2{font-family:Archivo,Figtree,sans-serif;font-size:clamp(30px,3vw,42px);line-height:1.15;letter-spacing:-.04em;font-weight:500;margin:0 0 14px}
+.bw-section-heading p,.bw-faq-intro>p{font-size:17px;line-height:1.6;color:var(--bw-muted);margin:0}
+.bw-repair-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.bw-repair-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:30px;background:#f4f6f8;border-radius:var(--radius-surface)}
+.bw-repair-icon{display:block;color:#0058df;margin-bottom:26px}
+.bw-repair-icon svg{display:block;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bw-repair-card h3{font-family:Archivo,Figtree,sans-serif;font-size:25px;line-height:1.2;font-weight:500;letter-spacing:-.035em;margin:0 0 15px}
+.bw-repair-card>p{font-size:16px;color:var(--bw-muted);line-height:1.65;margin:0 0 27px;flex:1}
+.bw-repair-card .bw-button{font-size:14px;width:100%;--button-height:50px;--button-icon-size:32px;gap:12px!important}
+.bw-workshop{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;margin:76px 0 80px;padding:44px;background:#edf3f8;border-radius:var(--radius-surface)}
+.bw-workshop h2{font-family:Archivo,Figtree,sans-serif;font-size:36px;line-height:1.15;font-weight:500;letter-spacing:-.04em;margin:0 0 18px}
+.bw-workshop-copy>p{font-size:16px;color:var(--bw-muted);line-height:1.65;max-width:500px;margin:0 0 28px}
+.bw-workshop-contact{display:flex;align-items:flex-start;gap:14px;margin-bottom:26px}
+.bw-workshop-contact>span>svg{width:24px;height:26px;fill:none;stroke:#0058df;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bw-workshop-contact h3{font-size:17px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}
+.bw-workshop-contact address{font-size:16px;font-style:normal;color:var(--bw-muted);line-height:1.7}
+.bw-workshop-actions{display:flex;gap:10px;flex-wrap:wrap}
+.bw-workshop-actions .bw-button{font-size:14px;--button-height:50px;--button-icon-size:32px;gap:12px!important}
+.bw-hours{padding:28px 30px;background:white;border-radius:var(--radius-surface);align-self:start}
+.bw-hours h3{font-size:19px;font-weight:500;letter-spacing:-.025em;margin:0 0 24px}
+.bw-hours dl{margin:0;font-size:16px}
+.bw-hours dl>div{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:20px}
+.bw-hours dt{color:var(--bw-muted)}
+.bw-hours dd{display:grid;gap:6px;margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bw-hours>p{font-size:13px;line-height:1.6;color:var(--bw-muted);margin:22px 0 24px}
+.bw-courtesy-note{display:flex;gap:12px;align-items:flex-start;padding-top:22px;border-top:1px solid var(--bw-line)}
+.bw-courtesy-note svg{width:23px;height:23px;flex-shrink:0;fill:none;stroke:#0058df;stroke-width:1.5}
+.bw-courtesy-note p{font-size:15px;line-height:1.6;margin:0}
+.bw-courtesy-note p span{font-size:13px;color:var(--bw-muted)}
+.bw-faqs{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.4fr);gap:80px}
+.bw-faq-intro>.bw-button{margin-top:24px}
+.bw-faq-list details{border-bottom:1px solid var(--bw-line)}
+.bw-faq-list details:first-child{border-top:1px solid var(--bw-line)}
+.bw-faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:20px;list-style:none;padding:23px 0;cursor:pointer;font-size:18px;font-weight:500;line-height:1.4}
+.bw-faq-list summary::-webkit-details-marker{display:none}
+.bw-faq-list summary>span{display:flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;border-radius:var(--radius-inset);background:#f0f4f8}
+.bw-faq-list summary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .18s}
+.bw-faq-list details[open] summary svg{transform:rotate(180deg)}
+.bw-faq-list summary:focus-visible{outline:3px solid #0058df;outline-offset:3px}
+.bw-faq-list details>p{font-size:16px;line-height:1.75;color:var(--bw-muted);margin:0;padding:0 48px 24px 0}
+.bw-source-note{font-size:12px;line-height:1.7;color:var(--bw-muted);margin:48px 0 0;max-width:1000px}
+.bw-loading,.bw-load-error{min-height:420px;padding-block:60px}
+.bw-loading h1,.bw-load-error h1{font-size:48px;letter-spacing:-.04em}
+.bw-load-error p{font-size:17px;color:var(--bw-muted);max-width:650px;line-height:1.7}
+.bw-load-error .bw-button{margin:12px 12px 0 0}
+@media(min-width:1650px){.bw-hero-photo>div{height:400px}}
+@media(max-width:1100px){.bw-hero{gap:36px}.bw-hero h1{font-size:58px}.bw-description{font-size:18px}.bw-hero-photo>div{height:380px}.bw-actions{flex-direction:column;align-items:stretch}.bw-assurances{gap:26px}.bw-assurances>div{gap:10px}.bw-assurances h2{font-size:15px}.bw-repair-grid{gap:18px}.bw-repair-card{padding:26px}.bw-repair-card h3{font-size:23px}.bw-repair-card .bw-button{font-size:13px;--button-icon-size:30px;gap:8px!important}.bw-workshop{gap:36px;padding:34px}.bw-workshop h2{font-size:32px}.bw-workshop h2 br{display:none}.bw-workshop-actions{flex-direction:column}.bw-hours{padding:26px}.bw-hours dl>div{font-size:14px;gap:16px}.bw-faqs{gap:40px}}
+@media(min-width:851px) and (max-width:1100px){.bw-repair-grid{grid-template-columns:1fr}.bw-repair-card{display:grid;grid-template-columns:36px minmax(0,1fr) 232px;gap:12px 20px;align-items:center}.bw-repair-icon{grid-column:1;grid-row:1/3;align-self:start;margin:0}.bw-repair-card h3{grid-column:2;margin:0}.bw-repair-card>p{grid-column:2;margin:0}.bw-repair-card .bw-button{grid-column:3;grid-row:1/3;width:232px}}
+@media(max-width:850px){.bw-wrap{width:calc(100% - 40px)}.bw-hero{grid-template-columns:1fr;gap:28px}.bw-hero-copy{max-width:680px}.bw-actions{flex-direction:row}.bw-hero h1{font-size:61px}.bw-hero-photo>div{height:390px}.bw-hero-photo figcaption strong{font-size:23px}.bw-assurances{gap:22px;margin-bottom:56px}.bw-assurances>div{flex-direction:column;gap:12px}.bw-repair-grid{grid-template-columns:1fr}.bw-repair-card{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:20px;padding:28px}.bw-repair-icon{grid-column:1;grid-row:1/4;margin:0}.bw-repair-card h3{grid-column:2;font-size:26px;margin:0 0 12px}.bw-repair-card>p{grid-column:2;margin-bottom:22px;max-width:580px}.bw-repair-card .bw-button{grid-column:2;width:auto;justify-self:start;font-size:14px;--button-icon-size:32px;gap:12px!important}.bw-workshop{grid-template-columns:1fr;gap:28px;margin-block:56px 66px}.bw-workshop-copy>p{max-width:none}.bw-workshop h2{max-width:600px}.bw-workshop-actions{flex-direction:row}.bw-hours{padding:28px}.bw-hours dl>div{font-size:16px}.bw-faqs{grid-template-columns:1fr;gap:28px}.bw-faq-list summary{font-size:17px}}
+@media(max-width:600px){.bodywork-page{padding:22px 0 32px}.bw-wrap{width:calc(100% - 32px)}.bw-breadcrumb{font-size:12px;gap:8px;margin-bottom:26px;flex-wrap:wrap}.bw-hero{grid-template-columns:1fr;gap:28px}.bw-service-name{font-size:15px;margin-bottom:16px}.bw-hero h1{font-size:clamp(41px,10.5vw,58px);letter-spacing:-.05em;margin-bottom:20px}.bw-description{font-size:18px;line-height:1.55;margin-bottom:24px}.bw-actions{gap:10px;margin-bottom:15px}.bw-hero-note{font-size:12px}.bw-hero-photo>div{height:245px}.bw-hero-photo figcaption{padding:20px}.bw-hero-photo figcaption strong{font-size:24px}.bw-assurances{grid-template-columns:1fr;gap:22px;padding-block:25px;margin:30px 0 48px}.bw-assurances>div{flex-direction:row;gap:13px}.bw-assurances h2{font-size:16px}.bw-assurances p{font-size:14px;max-width:none}.bw-section-heading{margin-bottom:23px}.bw-section-heading h2,.bw-faq-intro h2{font-size:31px;line-height:1.13}.bw-section-heading p,.bw-faq-intro>p{font-size:16px}.bw-repair-grid{gap:16px}.bw-repair-card{display:flex;padding:25px}.bw-repair-icon{margin-bottom:20px}.bw-repair-card h3{font-size:26px;margin-bottom:13px}.bw-repair-card>p{font-size:16px;line-height:1.65;margin-bottom:24px}.bw-repair-card .bw-button{width:100%;font-size:14px;--button-icon-size:32px}.bw-workshop{padding:25px;margin-block:44px 52px}.bw-workshop h2{font-size:31px}.bw-workshop-copy>p{font-size:15px;margin-bottom:25px}.bw-workshop-actions{flex-direction:column}.bw-workshop-actions .bw-button{width:100%;font-size:14px}.bw-hours{padding:24px 20px}.bw-hours h3{font-size:18px}.bw-hours dl>div{font-size:14px;gap:14px}.bw-hours dd{font-size:15px}.bw-hours>p{font-size:12px}.bw-faqs{gap:24px}.bw-faq-intro>.bw-button{font-size:14px;width:100%}.bw-faq-list summary{font-size:16px;gap:14px;padding-block:20px}.bw-faq-list details>p{font-size:15px;padding-right:0;line-height:1.7}.bw-source-note{font-size:12px;margin-top:34px}.bw-loading h1,.bw-load-error h1{font-size:38px}.bw-load-error .bw-button{display:flex;margin-right:0}}
+@media(prefers-reduced-motion:reduce){.bodywork-page *{transition:none!important;scroll-behavior:auto!important}}
