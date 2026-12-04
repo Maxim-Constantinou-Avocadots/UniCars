@@ -11986,7 +11986,21 @@
         "Rear view camera system"
       ],
       "localDocument": "documents/price-lists/troc_cabrio.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "T ROC",
+        "tags": [
+          "new",
+          "troc"
+        ],
+        "bodyColor": "pure-white-black",
+        "driveType": "",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-t-roc-cabrio-style-1-5tsi-dsg",
@@ -12044,7 +12058,21 @@
         "Rear view camera system"
       ],
       "localDocument": "documents/price-lists/troc_cabrio.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "T ROC",
+        "tags": [
+          "new",
+          "troc"
+        ],
+        "bodyColor": "smoky-gray-metallic-black",
+        "driveType": "",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-tiguan-rline-2-0-tsi-dsg-150kw-4motion",
@@ -12103,7 +12131,21 @@
         "Styling package \"Black Style\""
       ],
       "localDocument": "documents/price-lists/tiguan.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "TIGUAN",
+        "tags": [
+          "new",
+          "tiguan"
+        ],
+        "bodyColor": "grenadillblack-met",
+        "driveType": "fwd",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "automatic; dsg"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-tiguan-rline-1-5-etsi-dsg-2",
@@ -12162,7 +12204,21 @@
         "Special Edition"
       ],
       "localDocument": "documents/price-lists/tiguan.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "TIGUAN",
+        "tags": [
+          "new",
+          "tiguan"
+        ],
+        "bodyColor": "onyx-white-mother-of-pearl-effect",
+        "driveType": "fwd",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "automatic; dsg"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-tiguan-life-1-5etsi-dsg-2",
@@ -12223,7 +12279,21 @@
         "Special edition"
       ],
       "localDocument": "documents/price-lists/tiguan.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "TIGUAN",
+        "tags": [
+          "new",
+          "tiguan"
+        ],
+        "bodyColor": "oyster-silver-metalic",
+        "driveType": "fwd",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "automatic; dsg"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-tiguan-life-1-5etsi-dsg-1",
@@ -12284,7 +12354,21 @@
         "LED Plus headlamps"
       ],
       "localDocument": "documents/price-lists/tiguan.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "TIGUAN",
+        "tags": [
+          "new",
+          "tiguan"
+        ],
+        "bodyColor": "grenadillblack-met",
+        "driveType": "fwd",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "automatic; dsg"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-golf-life-1-5tsi-ehybrid-dsg-110kw",
@@ -12349,7 +12433,20 @@
         "Privacy glass for rear side windows and rear window"
       ],
       "localDocument": "documents/price-lists/newgolf.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "GOLF",
+        "tags": [
+          "new"
+        ],
+        "bodyColor": "grenadilla-black-metallic",
+        "driveType": "",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-golf-life-ehybrid-dsg-110kw-1",
@@ -12410,7 +12507,20 @@
         "Lights & Vision package incl. high-beam control Light Assist"
       ],
       "localDocument": "documents/price-lists/newgolf.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "GOLF",
+        "tags": [
+          "new"
+        ],
+        "bodyColor": "anemone-blue-metallic",
+        "driveType": "",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-q8-60tfsie-quattro",
@@ -12495,7 +12605,20 @@
         "source": "https://www.unicars.com/gr/docs/pl/q8.pdf",
         "page": 1,
         "note": "The linked Q8 price list identifies the TFSI quattro 250 kW version as MHEV."
-      }
+      },
+      "csvAttributes": {
+        "vendor": "AUDI",
+        "type": "Q8 PA",
+        "tags": [
+          "test-drive-car"
+        ],
+        "bodyColor": "ascari-blue-metalic",
+        "driveType": "",
+        "fuelSupply": "petrol",
+        "itemCondition": "test-drive-car",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-q6-etron-suv-quattro-1",
@@ -12557,7 +12680,20 @@
         "Drive and Park Assist package with surround view camera"
       ],
       "localDocument": "documents/price-lists/q6.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "AUDI",
+        "type": "Q4 E-tron",
+        "tags": [
+          "test-drive-car"
+        ],
+        "bodyColor": "ascari-blue-metallic",
+        "driveType": "",
+        "fuelSupply": "electric; ev",
+        "itemCondition": "test-drive-car",
+        "transmissionType": "automatic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-q2-35tfsi-advance-stronic-1",
@@ -12624,7 +12760,20 @@
         "S line interior"
       ],
       "localDocument": "documents/price-lists/q2.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "AUDI",
+        "type": "Q2 PI",
+        "tags": [
+          "test-drive-car"
+        ],
+        "bodyColor": "navarra-blue-metallic",
+        "driveType": "",
+        "fuelSupply": "petrol",
+        "itemCondition": "test-drive-car",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-a6-sportback-e-tron-performance-1",
@@ -12692,7 +12841,20 @@
         "Sport leather steering wheel, 3-spoke, flat top and bottom with multifunction and shift paddles"
       ],
       "localDocument": "documents/price-lists/a6etronsportback.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "AUDI",
+        "type": "A1 SB",
+        "tags": [
+          "new"
+        ],
+        "bodyColor": "magnet-gray-1",
+        "driveType": "",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-a5-limousine-tfsi-stronic-150kw-3",
@@ -12769,7 +12931,20 @@
         "Ambient lighting package plus mehrfarbig"
       ],
       "localDocument": "documents/price-lists/a5limousine.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "AUDI",
+        "type": "A5",
+        "tags": [
+          "new"
+        ],
+        "bodyColor": "horizon-blue-metalic",
+        "driveType": "fwd",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "automatic; tiptronic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-a5-limousine-tfsi-stronic-110kw-2",
@@ -12833,7 +13008,20 @@
         "Ambient lighting package plus"
       ],
       "localDocument": "documents/price-lists/a5limousine.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "AUDI",
+        "type": "A5",
+        "tags": [
+          "test-drive-car"
+        ],
+        "bodyColor": "horizon-blue-metalic",
+        "driveType": "fwd",
+        "fuelSupply": "petrol",
+        "itemCondition": "test-drive-car",
+        "transmissionType": "automatic; tiptronic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-a5-limousine-tfsi-stronic-110kw-1",
@@ -12909,7 +13097,20 @@
         "Ambient lighting package plus"
       ],
       "localDocument": "documents/price-lists/a5limousine.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "AUDI",
+        "type": "A5",
+        "tags": [
+          "new"
+        ],
+        "bodyColor": "mythos-black-metalic",
+        "driveType": "fwd",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "automatic; tiptronic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-a5-avant-tfsi-stronic-150kw-1",
@@ -12981,7 +13182,20 @@
         "Ambient lighting package plus mehrfarbig"
       ],
       "localDocument": "documents/price-lists/a5avant.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "AUDI",
+        "type": "A5",
+        "tags": [
+          "new"
+        ],
+        "bodyColor": "mythos-black-metalic",
+        "driveType": "fwd",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "automatic; tiptronic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-a5-avant-tfsi-stronic-150kw",
@@ -13057,7 +13271,21 @@
         "S sport suspension"
       ],
       "localDocument": "documents/price-lists/a5avant.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "AUDI",
+        "type": "A5",
+        "tags": [
+          "80anniversary",
+          "new"
+        ],
+        "bodyColor": "firmanent-blue-metalic",
+        "driveType": "fwd",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "automatic; tiptronic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-a3-sportback-sline-45-tfsi-e-stronic",
@@ -13124,7 +13352,20 @@
         "Inlay, Carbon Atlas, Structure Carbon Atlas Struktur mit Lack Nawaro Lavagrau"
       ],
       "localDocument": "documents/price-lists/a3sb.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "AUDI",
+        "type": "A3 SB",
+        "tags": [
+          "test-drive-car"
+        ],
+        "bodyColor": "district-green-metallic",
+        "driveType": "",
+        "fuelSupply": "petrol",
+        "itemCondition": "test-drive-car",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-a3-sportback-sline-35-tfsi-stronic-2",
@@ -13195,7 +13436,20 @@
         "source": "https://www.unicars.com/gr/docs/pl/a3sedan.pdf",
         "page": 1,
         "note": "The linked A3 Sedan price list identifies 35TFSI Stronic as mHEV."
-      }
+      },
+      "csvAttributes": {
+        "vendor": "AUDI",
+        "type": "A3 SB",
+        "tags": [
+          "new"
+        ],
+        "bodyColor": "mythos-black-metallic",
+        "driveType": "",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-a1-sb-sline-35tfsi-stronic",
@@ -13258,7 +13512,20 @@
         "Accent surfaces, diamond paint finish, Silver Gray"
       ],
       "localDocument": "documents/price-lists/a1_cc.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "AUDI",
+        "type": "A1 CITY CA",
+        "tags": [
+          "new"
+        ],
+        "bodyColor": "arrow-gray-pearlescent-myth-black-metallic",
+        "driveType": "",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "automatic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-a1-sb-30tfsi-advance-stronic-5",
@@ -13329,7 +13596,21 @@
         "Rear view camera system"
       ],
       "localDocument": "documents/price-lists/tiguan.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "AUDI",
+        "type": "A1 ALLSTREET",
+        "tags": [
+          "80anniversary",
+          "new"
+        ],
+        "bodyColor": "district-green-metallic-myth-black-metallic",
+        "driveType": "fwd",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "automatic; dsg"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-a1-sb-30tfsi-advance-stronic-4",
@@ -13401,7 +13682,20 @@
         "Rear view camera system"
       ],
       "localDocument": "documents/price-lists/tiguan.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "AUDI",
+        "type": "A1 ALLSTREET",
+        "tags": [
+          "new"
+        ],
+        "bodyColor": "progressive-red-metallic-myth-black-metallic",
+        "driveType": "fwd",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "automatic; dsg"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-id-5-pro",
@@ -13455,7 +13749,22 @@
         "Easy Open & Close - sensor controlled luggage compartment opening and closing with remote unlocking"
       ],
       "localDocument": "documents/price-lists/id5.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "ID",
+        "tags": [
+          "ID",
+          "ID 5",
+          "new"
+        ],
+        "bodyColor": "glacier-white-metallic",
+        "driveType": "",
+        "fuelSupply": "electric",
+        "itemCondition": "new",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-id-4-pro-1",
@@ -13478,13 +13787,13 @@
       "images": [
         {
           "src": "assets/ehub/vw-id-4-pro-1-1.webp",
-          "alt": "Volkswagen ID.4 PRO 4MOTION exterior view",
+          "alt": "VW ID.4 black PRO Cyprus Unicars",
           "fit": "cover",
           "caption": "Indicative eHub listing image · New car"
         },
         {
           "src": "assets/ehub/vw-id-4-pro-1-2.webp",
-          "alt": "Volkswagen ID.4 PRO 4MOTION listing view 2",
+          "alt": "VW ID.4 black PRO Cyprus Unicars",
           "fit": "cover",
           "caption": "Indicative eHub listing image · New car"
         }
@@ -13516,7 +13825,22 @@
         "Easy Open & Close - sensor controlled luggage compartment opening and closing with remote unlocking"
       ],
       "localDocument": "documents/price-lists/id4.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "ID 4",
+        "tags": [
+          "ID",
+          "ID 4",
+          "new"
+        ],
+        "bodyColor": "blue-dusk-metallic",
+        "driveType": "",
+        "fuelSupply": "electric",
+        "itemCondition": "new",
+        "transmissionType": "dsg"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-id-3-pa-pro-3",
@@ -13539,13 +13863,13 @@
       "images": [
         {
           "src": "assets/ehub/vw-id-3-pa-pro-3-1.webp",
-          "alt": "Volkswagen ID.3 PA PRO exterior view",
+          "alt": "VW ID. 3 gray PA PRO Cyprus Unicars",
           "fit": "cover",
           "caption": "Indicative eHub listing image · New car"
         },
         {
           "src": "assets/ehub/vw-id-3-pa-pro-3-2.webp",
-          "alt": "Volkswagen ID.3 PA PRO listing view 2",
+          "alt": "VW ID. 3 gray PA PRO Cyprus Unicars",
           "fit": "cover",
           "caption": "Indicative eHub listing image · New car"
         }
@@ -13578,7 +13902,22 @@
         "Assistance package"
       ],
       "localDocument": "documents/price-lists/id32024.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "ID 3",
+        "tags": [
+          "ID",
+          "ID 3",
+          "new"
+        ],
+        "bodyColor": "scale-silver-black",
+        "driveType": "",
+        "fuelSupply": "electric",
+        "itemCondition": "new",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-seat-1",
@@ -13639,7 +13978,21 @@
         "18-inch alloy wheels \"Performance\""
       ],
       "localDocument": "documents/price-lists/arona.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "SEAT",
+        "type": "ARONA",
+        "tags": [
+          "80anniversary",
+          "test-drive-car"
+        ],
+        "bodyColor": "glacial-white-metallic-1",
+        "driveType": "2wd",
+        "fuelSupply": "petrol",
+        "itemCondition": "test-drive-car",
+        "transmissionType": "dsg; automatic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-seat-arona-fr-1-0-tsi-115bhp-dsg-1",
@@ -13699,7 +14052,21 @@
         "Bucket Seats"
       ],
       "localDocument": "documents/price-lists/arona.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "SEAT",
+        "type": "ARONA",
+        "tags": [
+          "80anniversary",
+          "test-drive-car"
+        ],
+        "bodyColor": "glacial-white-metallic-1",
+        "driveType": "2wd",
+        "fuelSupply": "petrol",
+        "itemCondition": "test-drive-car",
+        "transmissionType": "dsg; automatic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-seat-arona-fr-1-0-tsi-115bhp-dsg-3",
@@ -13758,7 +14125,21 @@
         "Bucket Seats"
       ],
       "localDocument": "documents/price-lists/arona.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "SEAT",
+        "type": "ARONA",
+        "tags": [
+          "80anniversary",
+          "test-drive-car"
+        ],
+        "bodyColor": "fiord-blue-midnight-black",
+        "driveType": "2wd",
+        "fuelSupply": "petrol",
+        "itemCondition": "test-drive-car",
+        "transmissionType": "dsg; automatic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-tayron-elegance-1-5-etsi-dsg-copy",
@@ -13820,7 +14201,21 @@
         "Driver seat with adjustment of seat travel, height, seat a/ backrest angle, thigh support longitudinally sliding"
       ],
       "localDocument": "documents/price-lists/tayron.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "TAYRON",
+        "tags": [
+          "80anniversary",
+          "test-drive-car"
+        ],
+        "bodyColor": "pure-white",
+        "driveType": "fwd",
+        "fuelSupply": "petrol",
+        "itemCondition": "test-drive-car",
+        "transmissionType": "automatic; dsg"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-tayron-elegance-1-5-etsi-dsg",
@@ -13881,7 +14276,21 @@
         "Folding trailer hitch, with electric release; incl. trailer maneuvering system Trailer Assist"
       ],
       "localDocument": "documents/price-lists/tayron.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "TAYRON",
+        "tags": [
+          "80anniversary",
+          "test-drive-car"
+        ],
+        "bodyColor": "dolphin-gray-metallic",
+        "driveType": "fwd",
+        "fuelSupply": "petrol",
+        "itemCondition": "test-drive-car",
+        "transmissionType": "automatic; dsg"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-taigo-life-1-0tsi-95ps-2",
@@ -13943,7 +14352,21 @@
         "Privacy glass for rear side windows and rear window"
       ],
       "localDocument": "documents/price-lists/taigo.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "TAIGO",
+        "tags": [
+          "80anniversary",
+          "new"
+        ],
+        "bodyColor": "pure-white",
+        "driveType": "2wd",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "manual"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-id-3-pa-pro-2",
@@ -13966,7 +14389,7 @@
       "images": [
         {
           "src": "assets/ehub/vw-id-3-pa-pro-2-1.webp",
-          "alt": "Volkswagen ID.3 PA PRO exterior view",
+          "alt": "VW ID. 3 grey PA PRO Cyprus Unicars",
           "fit": "cover",
           "caption": "Indicative eHub listing image · Test-drive car"
         }
@@ -13996,7 +14419,23 @@
         "Assistance package"
       ],
       "localDocument": "documents/price-lists/id32024.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "ID 3",
+        "tags": [
+          "80anniversary",
+          "ID",
+          "ID 3",
+          "test-drive-car"
+        ],
+        "bodyColor": "costa-azul-black",
+        "driveType": "",
+        "fuelSupply": "electric",
+        "itemCondition": "test-drive-car",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-cupra-tavascan-endurance-286bhp-77kwh",
@@ -14052,7 +14491,21 @@
         "Styling package \"Drive Pack\" (version 4)"
       ],
       "localDocument": "documents/price-lists/tavascan.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "CUPRA",
+        "type": "TAVASCAN",
+        "tags": [
+          "80anniversary",
+          "test-drive-car"
+        ],
+        "bodyColor": "atacama-desert-metallic",
+        "driveType": "2wd",
+        "fuelSupply": "ev; electric",
+        "itemCondition": "test-drive-car",
+        "transmissionType": "dsg"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-cupra-born-high-231bhp-59kwh-1",
@@ -14108,7 +14561,22 @@
         "19-inch alloy wheels \"Typhoon\" 31/2, machined, Glossy Black with Copper elements"
       ],
       "localDocument": "documents/price-lists/cupra_born.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "CUPRA",
+        "type": "BORN",
+        "tags": [
+          "80anniversary",
+          "electric",
+          "test-drive-car"
+        ],
+        "bodyColor": "vapor-grey-special-paint",
+        "driveType": "",
+        "fuelSupply": "electric",
+        "itemCondition": "test-drive-car",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-seat-leon-fr-1-5etsi-dsg-150bhp",
@@ -14168,7 +14636,21 @@
         "Safe & Driving package M (in combination with 10.4-inch radio)"
       ],
       "localDocument": "documents/price-lists/newleon.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "SEAT",
+        "type": "LEON",
+        "tags": [
+          "80anniversary",
+          "test-drive-car"
+        ],
+        "bodyColor": "magnetic-tech-met-midnight-black",
+        "driveType": "",
+        "fuelSupply": "petrol",
+        "itemCondition": "test-drive-car",
+        "transmissionType": "automatic; dsg"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-seat-ibiza-fr-1-0-tsi-115bhp-dsg-2",
@@ -14227,7 +14709,21 @@
         "Bucket Seat"
       ],
       "localDocument": "documents/price-lists/ibiza.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "SEAT",
+        "type": "IBIZA",
+        "tags": [
+          "80anniversary",
+          "test-drive-car"
+        ],
+        "bodyColor": "glacial-white-metallic-1",
+        "driveType": "2wd",
+        "fuelSupply": "petrol",
+        "itemCondition": "test-drive-car",
+        "transmissionType": "dsg; automatic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-seat-ibiza-style-1-0-tsi-115bhp-dsg-2",
@@ -14286,7 +14782,21 @@
         "Vision Pack Plus"
       ],
       "localDocument": "documents/price-lists/ibiza.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "SEAT",
+        "type": "IBIZA",
+        "tags": [
+          "80anniversary",
+          "test-drive-car"
+        ],
+        "bodyColor": "midnight-black-metallic",
+        "driveType": "2wd",
+        "fuelSupply": "petrol",
+        "itemCondition": "test-drive-car",
+        "transmissionType": "dsg; automatic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-seat-ibiza-style-1-0-tsi-115bhp-dsg",
@@ -14347,7 +14857,21 @@
         "Vision package: parking steering assist. with park distance control in front and rear using ultrasonic sensors"
       ],
       "localDocument": "documents/price-lists/ibiza.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "SEAT",
+        "type": "IBIZA",
+        "tags": [
+          "80anniversary",
+          "test-drive-car"
+        ],
+        "bodyColor": "fiord-blue-1",
+        "driveType": "2wd",
+        "fuelSupply": "petrol",
+        "itemCondition": "test-drive-car",
+        "transmissionType": "dsg; automatic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-skoda-fabia-selection-1-0tsi-dsg-85kw-2",
@@ -14407,7 +14931,22 @@
         "Selection Plus Package"
       ],
       "localDocument": "documents/price-lists/fabia.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "Skoda",
+        "type": "FABIA",
+        "tags": [
+          "80anniversary",
+          "AUTOMATIC",
+          "new"
+        ],
+        "bodyColor": "velvet-red-metallic",
+        "driveType": "2wd",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "automatic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-skoda-fabia-selection-1-0tsi-dsg-85kw-1",
@@ -14467,7 +15006,22 @@
         "Selection Plus Package"
       ],
       "localDocument": "documents/price-lists/fabia.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "Skoda",
+        "type": "FABIA",
+        "tags": [
+          "80anniversary",
+          "AUTOMATIC",
+          "new"
+        ],
+        "bodyColor": "graphite-grey-metallic",
+        "driveType": "2wd",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "automatic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-skoda-elroq-61",
@@ -14523,7 +15077,21 @@
         "Alloy wheels \"REGULUS\" 8J x 19\" Anthracit,Metalic,Brushed Tires 235/55 R19"
       ],
       "localDocument": "documents/price-lists/elroq.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "Skoda",
+        "type": "ELROQ",
+        "tags": [
+          "80anniversary",
+          "test-drive-car"
+        ],
+        "bodyColor": "velvet-red-metallic",
+        "driveType": "2wd",
+        "fuelSupply": "electric",
+        "itemCondition": "test-drive-car",
+        "transmissionType": "automatic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-skoda-elroq-60",
@@ -14581,7 +15149,21 @@
         "CLEVER"
       ],
       "localDocument": "documents/price-lists/elroq.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "Skoda",
+        "type": "ELROQ",
+        "tags": [
+          "80anniversary",
+          "new"
+        ],
+        "bodyColor": "smokey-diamond-silver-metallic",
+        "driveType": "2wd",
+        "fuelSupply": "electric",
+        "itemCondition": "new",
+        "transmissionType": "automatic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-q8-etron-sb-55-sline-qtr",
@@ -14672,7 +15254,21 @@
         "Acoustic glass for door and side windows"
       ],
       "localDocument": null,
-      "vehicleStatus": "Demo"
+      "vehicleStatus": "Demo",
+      "csvAttributes": {
+        "vendor": "Audi Approve Plus",
+        "type": "Q8 ETRON",
+        "tags": [
+          "Audiapproveplus",
+          "Demo"
+        ],
+        "bodyColor": "magnet-gray",
+        "driveType": "",
+        "fuelSupply": "electric; ev",
+        "itemCondition": "demo",
+        "transmissionType": "automatic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-q7-sline-50tdi-quattro",
@@ -14742,7 +15338,21 @@
         "Dinamica microfiber"
       ],
       "localDocument": "documents/price-lists/q7.pdf",
-      "vehicleStatus": "Demo"
+      "vehicleStatus": "Demo",
+      "csvAttributes": {
+        "vendor": "Audi Approve Plus",
+        "type": "Q7",
+        "tags": [
+          "Audiapproveplus",
+          "Demo"
+        ],
+        "bodyColor": "waitomo-blue-metalic",
+        "driveType": "",
+        "fuelSupply": "diesel",
+        "itemCondition": "demo",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-q6-etron-suv-quattro",
@@ -14798,7 +15408,21 @@
         "MMI experience pro"
       ],
       "localDocument": "documents/price-lists/q6.pdf",
-      "vehicleStatus": "Demo"
+      "vehicleStatus": "Demo",
+      "csvAttributes": {
+        "vendor": "Audi Approve Plus",
+        "type": "Q4 E-tron",
+        "tags": [
+          "Audiapproveplus",
+          "Demo"
+        ],
+        "bodyColor": "ascari-blue-metallic",
+        "driveType": "",
+        "fuelSupply": "electric; ev",
+        "itemCondition": "demo",
+        "transmissionType": "automatic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-a1-sb-30tfsi-advance-stronic-3",
@@ -14869,7 +15493,21 @@
         "Accent surfaces in Silver Gray diamond paint"
       ],
       "localDocument": "documents/price-lists/a1.pdf",
-      "vehicleStatus": "Demo"
+      "vehicleStatus": "Demo",
+      "csvAttributes": {
+        "vendor": "Audi Approve Plus",
+        "type": "A1 SB",
+        "tags": [
+          "Audiapproveplus",
+          "Demo"
+        ],
+        "bodyColor": "cliff-gray",
+        "driveType": "",
+        "fuelSupply": "petrol",
+        "itemCondition": "demo",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-a5-limousine-tfsi-stronic-150kw",
@@ -14932,7 +15570,21 @@
         "Interior S with sport seats in Dinamica microfiber/leather comb., Black, color. stitching in Red, Audi Sport GmbH"
       ],
       "localDocument": "documents/price-lists/a5limousine.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "AUDI",
+        "type": "A5",
+        "tags": [
+          "80anniversary",
+          "test-drive-car"
+        ],
+        "bodyColor": "magnetic-tech-grey-metallic",
+        "driveType": "fwd",
+        "fuelSupply": "petrol",
+        "itemCondition": "test-drive-car",
+        "transmissionType": "automatic; tiptronic"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-audi-a1-sb-30tfsi-advance-stronic-2",
@@ -14989,7 +15641,21 @@
         "Accent surfaces, diamond paint finish, Silver Gray"
       ],
       "localDocument": "documents/price-lists/a1.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "AUDI",
+        "type": "A1 SB",
+        "tags": [
+          "80anniversary",
+          "new"
+        ],
+        "bodyColor": "arrow-gray-pearlescent",
+        "driveType": "fwd",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "automatic; dsg"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-seat-leon-nf-fr-1-5tsi-mhev-dsg",
@@ -15012,7 +15678,7 @@
       "images": [
         {
           "src": "assets/ehub/seat-leon-nf-fr-1-5tsi-mhev-dsg-1.webp",
-          "alt": "SEAT Leon FR 1.5eTSI DSG 150BHP exterior view",
+          "alt": "SEAT LEON midnight-black NF FR 1.5TSI MHEV DSG Cyprus Unicars",
           "fit": "cover",
           "caption": "Indicative eHub listing image · New car"
         }
@@ -15045,7 +15711,21 @@
         "12.9-inch navigation system Plus"
       ],
       "localDocument": "documents/price-lists/newleon.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "SEAT",
+        "type": "LEON",
+        "tags": [
+          "80anniversary",
+          "new"
+        ],
+        "bodyColor": "magnetic-tech-met-midnight-black",
+        "driveType": "",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "automatic; dsg"
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-golf-life-ehybrid-dsg-110kw",
@@ -15103,7 +15783,21 @@
         "Privacy glass for rear side windows and rear window"
       ],
       "localDocument": "documents/price-lists/newgolf.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "GOLF",
+        "tags": [
+          "80anniversary",
+          "test-drive-car"
+        ],
+        "bodyColor": "white",
+        "driveType": "",
+        "fuelSupply": "petrol",
+        "itemCondition": "test-drive-car",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-golf-life-ehybrid-dsg-110kw-2",
@@ -15159,7 +15853,21 @@
         "Lights & Vision package incl. high-beam control Light Assist"
       ],
       "localDocument": "documents/price-lists/newgolf.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "GOLF",
+        "tags": [
+          "80anniversary",
+          "test-drive-car"
+        ],
+        "bodyColor": "white",
+        "driveType": "",
+        "fuelSupply": "petrol",
+        "itemCondition": "test-drive-car",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-cupra-ateca-1-5-tsi-dsg-150hp",
@@ -15182,13 +15890,13 @@
       "images": [
         {
           "src": "assets/ehub/cupra-ateca-1-5-tsi-dsg-150hp-1.webp",
-          "alt": "CUPRA Born High 231BHP 59kWh exterior view",
+          "alt": "CUPRA BORN silver HIGH 231BHP 59kWh Cyprus Unicars",
           "fit": "cover",
           "caption": "Indicative eHub listing image · Test-drive car"
         },
         {
           "src": "assets/ehub/cupra-ateca-1-5-tsi-dsg-150hp-2.webp",
-          "alt": "CUPRA Born High 231BHP 59kWh listing view 2",
+          "alt": "CUPRA BORN silver HIGH 231BHP 59kWh Cyprus Unicars",
           "fit": "cover",
           "caption": "Indicative eHub listing image · Test-drive car"
         }
@@ -15216,7 +15924,22 @@
         "Navigation System"
       ],
       "localDocument": "documents/price-lists/cupra_born.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "CUPRA",
+        "type": "BORN",
+        "tags": [
+          "80anniversary",
+          "electric",
+          "test-drive-car"
+        ],
+        "bodyColor": "",
+        "driveType": "",
+        "fuelSupply": "electric",
+        "itemCondition": "test-drive-car",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-id-3",
@@ -15239,13 +15962,13 @@
       "images": [
         {
           "src": "assets/ehub/vw-id-3-1.webp",
-          "alt": "Volkswagen ID BUZZ Cargo 150KW 77kWh exterior view",
+          "alt": "VW ID BUZZ candy-white Cargo 150KW 77kWh Cyprus Unicars",
           "fit": "cover",
           "caption": "Indicative eHub listing image · Test-drive car"
         },
         {
           "src": "assets/ehub/vw-id-3-2.webp",
-          "alt": "Volkswagen ID BUZZ Cargo 150KW 77kWh listing view 2",
+          "alt": "VW ID BUZZ candy-white Cargo 150KW 77kWh Cyprus Unicars",
           "fit": "cover",
           "caption": "Indicative eHub listing image · Test-drive car"
         }
@@ -15270,7 +15993,23 @@
       ],
       "equipment": [],
       "localDocument": "documents/price-lists/idbuzz_cargo.pdf",
-      "vehicleStatus": "Test Drive Car"
+      "vehicleStatus": "Test Drive Car",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "ID",
+        "tags": [
+          "80anniversary",
+          "ID",
+          "ID Buzz",
+          "test-drive-car"
+        ],
+        "bodyColor": "",
+        "driveType": "",
+        "fuelSupply": "electric",
+        "itemCondition": "test-drive-car",
+        "transmissionType": ""
+      },
+      "imported": "2026-12-04"
     },
     {
       "id": "ehub-vw-taigo-life-1-0tsi-95ps-dsg1",
@@ -15293,13 +16032,13 @@
       "images": [
         {
           "src": "assets/ehub/vw-taigo-life-1-0tsi-95ps-dsg1-1.webp",
-          "alt": "Volkswagen Taigo Life 1.0TSI 70kw exterior view",
+          "alt": "VW Taigo black Life 1.0TSI 70kw Cyprus Unicars",
           "fit": "cover",
           "caption": "Indicative eHub listing image · New car"
         },
         {
           "src": "assets/ehub/vw-taigo-life-1-0tsi-95ps-dsg1-2.webp",
-          "alt": "Volkswagen Taigo Life 1.0TSI 70kw listing view 2",
+          "alt": "VW Taigo black Life 1.0TSI 70kw Cyprus Unicars",
           "fit": "cover",
           "caption": "Indicative eHub listing image · New car"
         }
@@ -15336,8 +16075,24 @@
         "Preparation for We Connect and We Connect Plus or VW Connect and VW Connect Plus"
       ],
       "localDocument": "documents/price-lists/taigo.pdf",
-      "vehicleStatus": "New"
+      "vehicleStatus": "New",
+      "csvAttributes": {
+        "vendor": "VW",
+        "type": "TAIGO",
+        "tags": [
+          "80anniversary",
+          "new",
+          "Taigo"
+        ],
+        "bodyColor": "",
+        "driveType": "",
+        "fuelSupply": "petrol",
+        "itemCondition": "new",
+        "transmissionType": "manual"
+      },
+      "imported": "2026-12-04"
     }
   ],
-  "searchModelFamilies": 82
+  "searchModelFamilies": 82,
+  "ehubImported": "2026-12-04"
 }

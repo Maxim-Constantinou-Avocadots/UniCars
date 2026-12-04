@@ -1,0 +1,25 @@
+{
+  "source": "Client-supplied eHub vehicle CSV",
+  "imported": "2026-12-04",
+  "sourceFile": "data-imports/ehub-catalogue.csv",
+  "sha256": "3e44e3330f0359658e9f5b59d455984312c2dc54098b09652ca5bfc18777706b",
+  "csvRows": 97,
+  "cars": 54,
+  "images": 97,
+  "brands": {
+    "Volkswagen": 19,
+    "Audi": 20,
+    "SEAT": 8,
+    "CUPRA": 3,
+    "Škoda": 4
+  },
+  "conditions": {
+    "New car": 27,
+    "Test-drive car": 23,
+    "Audi Approved": 4
+  },
+  "missingReferences": [
+    "vw-t-roc-cabrio-style-1-5tsi-dsg-1"
+  ],
+  "availability": "Requires confirmation; CSV inventory is untracked and does not establish live stock."
+}
