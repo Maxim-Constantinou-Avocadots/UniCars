@@ -38,7 +38,7 @@ test('Product pages keep the shared header stable while other pages retain its s
 
 test('The actual page router opens the refined experience for collection and search links', () => {
  const source=readFileSync('dist/app.js','utf8');
- const router=source.slice(source.indexOf('function render(id)'),source.indexOf('function updateLocations()'));
+ const router=source.slice(source.indexOf('function render(id)'),source.indexOf("const dialog=$('#requestDialog')"));
  const main={},mobile={},calls=[];
  const context={closeMenus(){},current:'',act(){return ''},document:{body:{classList:{toggle(){}}}},$:selector=>selector==='#main'?main:mobile,window:{unmountUniID3(){},scrollTo(){},renderUniID3:route=>{calls.push(route);return '<div id="id3ProductRoot"></div>';},renderUniRangeVehicle(){throw Error('Neo reached the old catalogue renderer');}}};
  vm.createContext(context);vm.runInContext(router,context);
