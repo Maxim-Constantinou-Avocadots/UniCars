@@ -19,3 +19,21 @@ export function activeFilterCount(s){return Number(s.brand!=='all')+s.engines.le
 export function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 export function collectionModels(models,brand){return brand?models.filter(m=>m.brand===brand):models;}
+
+// Range categories from the "Explore the range" menu. A category is a fixed scope of the page:
+// visitors can narrow within it (for example plug-in hybrids only) but never filter outside it.
+export const rangeCategories={
+ electric:{label:'Electric cars',engines:['electric']},
+ hybrid:{label:'Hybrid cars',engines:['mild_hybrid','full_hybrid','plug_in_hybrid']},
+ suv:{label:'SUVs',bodies:['SUV']},
+ commercial:{label:'Commercial vehicles',bodies:['Van','Pick-up','MPV']}
+};
+export function scopedFilters(state,scope){
+ if(!scope)return state;
+ const narrow=(chosen,allowed)=>{if(!allowed)return chosen;const kept=chosen.filter(v=>allowed.includes(v));return kept.length?kept:allowed;};
+ return {...state,engines:narrow(state.engines,scope.engines),bodies:narrow(state.bodies,scope.bodies)};
+}
+export function scopeModels(models,scope){
+ if(!scope)return models;
+ return filterModels(models,{...defaultFilters,engines:scope.engines||[],bodies:scope.bodies||[]}).map(m=>models.find(x=>x.id===m.id));
+}

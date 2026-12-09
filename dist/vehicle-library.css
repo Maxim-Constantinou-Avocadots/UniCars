@@ -11,3 +11,12 @@
 @media(max-width:540px){.vl-card .vl-button{--button-icon-size:34px;--button-height:50px}}
 
 .vl-source-bar>.vl-bundle-action{display:block;max-width:300px}.vl-bundle-action .button{width:100%;justify-content:space-between;font-size:14px}.vl-bundle-action>p{font-size:12px;line-height:1.5;margin-top:8px}.vl-bundle-action>p:empty{display:none}.vl-bundle-download:disabled{opacity:.65;cursor:wait}@media(max-width:760px){.vl-source-bar>.vl-bundle-action{max-width:none}}
+
+/* Explore-the-range navigation: All models, Electric, Hybrid, SUVs, Commercial, Virtual showroom */
+.vl-range-nav{display:flex;gap:6px;margin:-6px 0 26px;overflow-x:auto;scrollbar-width:none}
+.vl-range-nav::-webkit-scrollbar{display:none}
+.vl-range-nav a{flex-shrink:0;padding:10px 16px;border-radius:999px;color:var(--vl-muted);font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s}
+.vl-range-nav a:hover{color:var(--vl-ink);background:#f0f4f8}
+.vl-range-nav a[aria-current=page]{color:var(--vl-ink);background:#e8eef4;font-weight:600}
+.vl-range-nav a:focus-visible{outline:3px solid #0058df;outline-offset:2px}
+@media(max-width:760px){.vl-range-nav{margin:-4px -16px 20px;padding:0 16px;gap:4px}.vl-range-nav a{padding:9px 13px;font-size:14px}}
