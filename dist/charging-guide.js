@@ -47,12 +47,46 @@
 
   const SOURCES=['https://www.unicars.com/en/unicars-ev-charging-faq.php','https://www.unicars.com/en/chargermap.php'];
 
-  function picker(){
+  const MAX_DC=Math.max(...MODELS.map(m=>m.dc[1])),MAX_BATTERY=100,PLUG_IN=22,WINDOW=10;
+  const clock=h=>{const t=(PLUG_IN+h)%24,hh=Math.floor(t),mm=Math.round((t-hh)*60);return `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;};
+  const hours=m=>[half(m.battery[0]/m.ac),half(m.battery[1]/m.ac)];
+
+  function selector(){
+    return `<div class="cg-selector" role="radiogroup" aria-label="Choose a model">${MODELS.map(x=>`<button type="button" role="radio" class="cg-model" data-cg-model="${x.id}" aria-checked="${x.id===selected}" tabindex="${x.id===selected?0:-1}"><img src="${esc(asset(x.image))}" alt="" loading="lazy"><span><small>${esc(x.brand)}</small><strong>${esc(x.model)}</strong></span></button>`).join('')}</div>`;
+  }
+
+  function stage(){
     const m=MODELS.find(x=>x.id===selected)||MODELS[0];
-    return `<div class="cg-picker-models" role="radiogroup" aria-label="Choose a model">${MODELS.map(x=>`<button type="button" role="radio" class="cg-model" data-cg-model="${x.id}" aria-checked="${x.id===m.id}"><small>${esc(x.brand)}</small><span>${esc(x.model)}</span></button>`).join('')}</div>
-    <div class="cg-picker-result" aria-live="polite"><div class="cg-picker-car"><img src="${esc(asset(m.image))}" alt="${esc(m.brand+' '+m.model)}" loading="lazy"><p><small>${esc(m.brand)}</small><strong>${esc(m.model)}</strong></p></div>
-      <dl class="cg-specs"><div><dt>${icons.battery}Battery (net)</dt><dd>${span(m.battery,'kWh')}</dd></div><div><dt>${icons.home}Max AC charging</dt><dd>${m.ac} kW</dd></div><div><dt>${icons.bolt}Max DC fast charging</dt><dd>${m.dc[0]===m.dc[1]?'':'up to '}${m.dc[1]} kW</dd></div><div class="cg-spec-wide"><dt>${icons.clock}Full charge at max AC power</dt><dd>≈ ${fullAc(m)}</dd></div></dl>
-      <p class="cg-picker-note">Figures vary by battery and version. Charge time is an estimate (battery ÷ AC power) from empty to full; real times depend on the charger, the battery’s charge level and temperature. <a href="${m.source}" target="_blank" rel="noopener">Open the ${esc(m.model)} price list</a> · <a href="#range-${m.id}">View the model</a></p></div>`;
+    const [lo,hi]=hours(m),pct=h=>Math.min(100,h/WINDOW*100);
+    const battery=`<div class="cg-gauge" aria-hidden="true"><span class="cg-gauge-body"><i class="cg-gauge-min" style="--w:${m.battery[0]/MAX_BATTERY*100}"></i><i class="cg-gauge-max" style="--w:${m.battery[1]/MAX_BATTERY*100}"></i></span><span class="cg-gauge-cap"></span></div>`;
+    const bar=(label,icon,value,text,cls)=>`<div class="cg-power ${cls}"><div class="cg-power-head"><span>${icons[icon]}${label}</span><strong>${text}</strong></div><div class="cg-power-track" aria-hidden="true"><i style="--w:${Math.max(2,value/MAX_DC*100)}%"></i></div></div>`;
+    const ticks=[0,2,4,6,8,10].map(h=>`<span style="left:${h/WINDOW*100}%">${clock(h)}</span>`).join('');
+    return `<article class="cg-stage" aria-live="polite">
+      <div class="cg-stage-car"><p class="cg-stage-brand">${esc(m.brand)}</p><h3>${esc(m.model)}</h3><div class="cg-stage-image"><img src="${esc(asset(m.image))}" alt="${esc(m.brand+' '+m.model)}"></div>
+        <div class="cg-stage-links"><a href="#range-${m.id}">View the model${icons.arrow}</a><a href="${m.source}" target="_blank" rel="noopener">${icons.document}Price list (PDF)</a></div></div>
+      <div class="cg-stage-data">
+        <div class="cg-night"><p class="cg-night-label">${icons.home}Charging overnight at home</p><p class="cg-night-headline">Plug in at ${clock(0)}.<br>Full by about <strong>${lo===hi?clock(lo):`${clock(lo)}–${clock(hi)}`}</strong>.</p>
+          <div class="cg-night-track" aria-hidden="true"><i class="cg-night-solid" style="--w:${pct(lo)}%"></i>${hi>lo?`<i class="cg-night-range" style="--l:${pct(lo)}%;--w:${pct(hi)-pct(lo)}%"></i>`:''}<span class="cg-night-plug"></span></div><div class="cg-night-ticks" aria-hidden="true">${ticks}</div>
+          <p class="cg-night-note">From empty at the car’s ${m.ac} kW maximum AC power: about ${fullAc(m)}.</p></div>
+        <div class="cg-battery"><div><span>${icons.battery}Battery (net)</span><strong>${span(m.battery,'kWh')}</strong></div>${battery}</div>
+        ${bar('Max AC charging','home',m.ac,`${m.ac} kW`,'cg-power-ac')}
+        ${bar('Max DC fast charging','bolt',m.dc[1],`${m.dc[0]===m.dc[1]?'':'up to '}${m.dc[1]} kW`,'cg-power-dc')}
+        <p class="cg-power-scale">Power bars share one scale across all nine models (0–${MAX_DC} kW).</p>
+      </div>
+    </article>`;
+  }
+
+  function picker(){
+    return `${selector()}<div id="cgStage">${stage()}</div><p class="cg-picker-note">Figures vary by battery and version. Charge times are estimates (battery ÷ AC power) from empty to full; real times depend on your home supply, the charger, the battery’s charge level and temperature.</p>`;
+  }
+
+  function choose(id,focus){
+    selected=id;
+    const root=document.getElementById('cgPicker');if(!root)return;
+    root.querySelectorAll('[data-cg-model]').forEach(b=>{const on=b.dataset.cgModel===id;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;});
+    root.querySelector('#cgStage').innerHTML=stage();
+    const active=root.querySelector(`[data-cg-model="${id}"]`);
+    if(active){const row=active.parentElement;if(row.scrollWidth>row.clientWidth)row.scrollTo({left:active.offsetLeft-(row.clientWidth-active.offsetWidth)/2,behavior:'smooth'});if(focus)active.focus({preventScroll:true});}
   }
 
   function render(){
@@ -115,18 +149,13 @@
 
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-cg-model]');
-    if(!b)return;
-    selected=b.dataset.cgModel;
-    const root=document.getElementById('cgPicker');
-    if(root){root.innerHTML=picker();root.querySelector(`[data-cg-model="${selected}"]`)?.focus();}
+    if(b)choose(b.dataset.cgModel,false);
   });
   document.addEventListener('keydown',e=>{
     const b=e.target.closest?.('[data-cg-model]');
     if(!b||!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key))return;
     e.preventDefault();
     const i=MODELS.findIndex(m=>m.id===b.dataset.cgModel),step=e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1;
-    selected=MODELS[(i+step+MODELS.length)%MODELS.length].id;
-    const root=document.getElementById('cgPicker');
-    if(root){root.innerHTML=picker();root.querySelector(`[data-cg-model="${selected}"]`)?.focus();}
+    choose(MODELS[(i+step+MODELS.length)%MODELS.length].id,true);
   });
 })();
