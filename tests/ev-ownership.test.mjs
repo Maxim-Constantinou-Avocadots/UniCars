@@ -61,3 +61,13 @@ test('Charging frequency reads as plain English',()=>{
  assert.equal(often(10,5),'about once every 2 weeks');
  for(let d=1;d<=60;d++)for(const days of [5,6,7])assert.doesNotMatch(often(d,days),/\b1 times\b|undefined/);
 });
+
+test('Model picker is a branded listbox with every planner model',()=>{
+ const w=load(),html=w.renderUniEvOwnership();
+ assert.doesNotMatch(html,/<select/);
+ assert.match(html,/id="evoModel"[^>]*aria-haspopup="listbox"/);
+ assert.equal((html.match(/role="option"/g)||[]).length,w.uniEvOwnership.MODELS.length);
+ assert.equal((html.match(/role="group"/g)||[]).length,4);
+ for(const m of w.uniEvOwnership.MODELS)assert.match(html,new RegExp(`assets/range/${m.id}\\.webp`));
+ assert.match(readFileSync('dist/ev-ownership.css','utf8'),/\.evo-seg button\{--button-radius:8px/);
+});

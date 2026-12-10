@@ -16,9 +16,14 @@
     temp:svg('<path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0Z"/>'),
     pin:svg('<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/>'),
     home:svg('<path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>'),
+    check:svg('<path d="m5 12 5 5L20 7"/>'),
+    chevron:svg('<path d="m7 10 5 5 5-5"/>'),
     wheel:svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7m-7.8 6.5 6-3.5m11.6 3.5-6-3.5"/>')
   };
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const asset=p=>(window.uniAsset||(x=>x))(p);
+  const logo={'Volkswagen':'volkswagen','Škoda':'skoda','CUPRA':'cupra','Audi':'audi'};
+  const thumb=m=>asset(`assets/range/${m.id}.webp`);
   const link=(label,href,kind='secondary',icon='arrow')=>`<a class="button ${kind} sp-button" href="${esc(href)}"><span>${label}</span><span class="action-icon">${icons[icon]}</span></a>`;
 
   // range = combined WLTP range across versions (km); use = combined WLTP consumption (kWh/100 km).
@@ -106,10 +111,13 @@
       <dl class="evo-figures">${figs.map(([t,v,s])=>`<div><dt>${t}</dt><dd>${v}</dd>${s?`<small>${s}</small>`:''}</div>`).join('')}</dl>`;
   }
 
+  function trigger(){const m=find(state.model);return `<span class="evo-pick-thumb"><img src="${esc(thumb(m))}" alt=""></span><span class="evo-pick-name"><small>${esc(m.brand)}</small><strong>${esc(m.model)}</strong></span><span class="evo-pick-chevron">${icons.chevron}</span>`;}
+
   function planner(){
     const groups=[...new Set(MODELS.map(m=>m.brand))];
     return `<div class="evo-planner"><form class="evo-inputs" onsubmit="return false">
-        <label class="evo-field"><span>Your car</span><select id="evoModel">${groups.map(g=>`<optgroup label="${esc(g)}">${MODELS.filter(m=>m.brand===g).map(m=>`<option value="${m.id}"${m.id===state.model?' selected':''}>${esc(m.brand)} ${esc(m.model)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+        <div class="evo-field evo-pick-field"><span id="evoModelLabel">Your car</span><div class="evo-pick" id="evoPick"><button type="button" class="evo-pick-trigger" id="evoModel" aria-haspopup="listbox" aria-expanded="false" aria-controls="evoPickList" aria-labelledby="evoModelLabel evoModel">${trigger()}</button>
+          <div class="evo-pick-panel" id="evoPickPanel" hidden><div class="evo-pick-list" role="listbox" id="evoPickList" tabindex="-1" aria-labelledby="evoModelLabel">${groups.map(g=>`<div class="evo-pick-group" role="group" aria-labelledby="evoGrp-${logo[g]}"><p class="evo-pick-brand" id="evoGrp-${logo[g]}"><img src="${esc(asset(`assets/brands/${logo[g]}.svg`))}" alt="" width="40" height="28">${esc(g)}</p>${MODELS.filter(m=>m.brand===g).map(m=>`<div class="evo-pick-option" role="option" id="evoOpt-${m.id}" data-evo-pick="${m.id}" aria-selected="${m.id===state.model}"><span class="evo-pick-thumb"><img src="${esc(thumb(m))}" alt="" loading="lazy"></span><span class="evo-pick-name"><strong>${esc(m.model)}</strong><small>${span(m.range,'km')} WLTP</small></span><span class="evo-pick-check">${icons.check}</span></div>`).join('')}</div>`).join('')}</div></div></div></div>
         <label class="evo-field"><span>Distance per driving day <output id="evoDailyOut">${state.daily} km</output></span><input type="range" id="evoDaily" min="10" max="200" step="5" value="${state.daily}" aria-valuetext="${state.daily} kilometres"></label>
         <fieldset class="evo-field"><legend>Driving days per week</legend><div class="evo-seg">${[5,6,7].map(d=>`<button type="button" data-evo-days="${d}" aria-pressed="${state.days===d}">${d} days</button>`).join('')}</div></fieldset>
         <label class="evo-field"><span>Your electricity rate <small>optional</small></span><div class="evo-price"><b>€</b><input type="text" inputmode="decimal" id="evoPrice" placeholder="per kWh" value="${esc(state.price)}" autocomplete="off"></div></label>
@@ -161,7 +169,8 @@
     const f=document.getElementById('evoFacts');if(f)f.innerHTML=facts();
     document.querySelectorAll('[data-evo-model]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.evoModel===state.model));
     document.querySelectorAll('[data-evo-days]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.evoDays)===state.days));
-    const sel=document.getElementById('evoModel');if(sel&&sel.value!==state.model)sel.value=state.model;
+    const t=document.getElementById('evoModel');if(t&&t.dataset.model!==state.model){t.dataset.model=state.model;t.innerHTML=trigger();}
+    document.querySelectorAll('[data-evo-pick]').forEach(o=>o.setAttribute('aria-selected',o.dataset.evoPick===state.model));
   }
 
   window.renderUniEvOwnership=()=>{queueMicrotask(()=>refresh());return render();};
@@ -171,9 +180,39 @@
     if(e.target.id==='evoDaily'){state.daily=Number(e.target.value);e.target.setAttribute('aria-valuetext',`${state.daily} kilometres`);const o=document.getElementById('evoDailyOut');if(o)o.textContent=`${state.daily} km`;refresh();}
     else if(e.target.id==='evoPrice'){state.price=e.target.value;refresh();}
   });
-  document.addEventListener('change',e=>{if(e.target.id==='evoModel'){state.model=e.target.value;refresh();}});
+  // Branded model picker: a button that opens a listbox (ARIA select-only combobox pattern).
+  const pick={
+    els(){return {t:document.getElementById('evoModel'),panel:document.getElementById('evoPickPanel'),list:document.getElementById('evoPickList')};},
+    opts(){return [...document.querySelectorAll('[data-evo-pick]')];},
+    isOpen(){const {panel}=this.els();return panel&&!panel.hidden;},
+    setActive(o){const {list}=this.els();this.opts().forEach(x=>x.classList.toggle('is-active',x===o));if(o){list.setAttribute('aria-activedescendant',o.id);o.scrollIntoView({block:'nearest'});}},
+    open(){const {t,panel,list}=this.els();if(!t)return;panel.hidden=false;t.setAttribute('aria-expanded','true');list.focus({preventScroll:true});this.setActive(document.getElementById(`evoOpt-${state.model}`));},
+    close(focus=true){const {t,panel}=this.els();if(!panel||panel.hidden)return;panel.hidden=true;t.setAttribute('aria-expanded','false');if(focus)t.focus({preventScroll:true});},
+    choose(id){state.model=id;refresh();this.close();},
+    typed:'',timer:0
+  };
+  document.addEventListener('keydown',e=>{
+    if(e.target.id==='evoModel'&&['ArrowDown','ArrowUp','Enter',' '].includes(e.key)){e.preventDefault();pick.open();return;}
+    if(e.target.id!=='evoPickList')return;
+    const opts=pick.opts(),cur=opts.findIndex(o=>o.classList.contains('is-active'));
+    const go=i=>{e.preventDefault();pick.setActive(opts[Math.max(0,Math.min(opts.length-1,i))]);};
+    if(e.key==='ArrowDown')go(cur+1);else if(e.key==='ArrowUp')go(cur-1);else if(e.key==='Home')go(0);else if(e.key==='End')go(opts.length-1);
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(opts[cur])pick.choose(opts[cur].dataset.evoPick);}
+    else if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();pick.close();}
+    else if(e.key==='Tab')pick.close(false);
+    else if(e.key.length===1&&/\S/.test(e.key)){
+      clearTimeout(pick.timer);pick.typed+=e.key.toLowerCase();pick.timer=setTimeout(()=>pick.typed='',600);
+      const hit=opts.find(o=>{const m=find(o.dataset.evoPick);return `${m.model}`.toLowerCase().startsWith(pick.typed)||`${m.brand} ${m.model}`.toLowerCase().startsWith(pick.typed);});
+      if(hit)pick.setActive(hit);
+    }
+  },true);
+  document.addEventListener('focusout',e=>{if(e.target.id==='evoPickList'&&!document.getElementById('evoPick')?.contains(e.relatedTarget))pick.close(false);});
+  document.addEventListener('mousemove',e=>{const o=e.target.closest?.('[data-evo-pick]');if(o&&!o.classList.contains('is-active'))pick.setActive(o);});
   document.addEventListener('click',e=>{
     if(!document.getElementById('evOwnership'))return;
+    if(e.target.closest('#evoModel')){pick.isOpen()?pick.close():pick.open();return;}
+    const o=e.target.closest('[data-evo-pick]');if(o){pick.choose(o.dataset.evoPick);return;}
+    if(pick.isOpen()&&!e.target.closest('#evoPick'))pick.close(false);
     const d=e.target.closest('[data-evo-days]');if(d){state.days=Number(d.dataset.evoDays);refresh();return;}
     const m=e.target.closest('[data-evo-model]');
     if(m){state.model=m.dataset.evoModel;refresh();document.getElementById('evoPlannerTitle')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
