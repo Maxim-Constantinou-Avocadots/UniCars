@@ -60,35 +60,50 @@
 
   const dur=h=>h<1?`${Math.max(5,Math.round(h*12)*5)} min`:`${fmt(Math.round(h*2)/2,(Math.round(h*2)/2)%1?1:0)} h`;
 
-  function calendar(p){
-    const names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-    let used=0,cells='';
-    for(let i=0;i<14;i++){
-      const dow=i%7,drive=dow<state.days;
-      let charge=false;
-      if(drive){used+=state.daily;if(used+state.daily>p.m.range[0]){charge=true;used=0;}}
-      cells+=`<li class="${drive?'is-drive':'is-rest'}${charge?' is-charge':''}"><small>${names[dow]}</small><span>${charge?icons.plug:drive?icons.car:''}</span></li>`;
+  const durRange=([a,b])=>{if(a<1)return `≈ ${dur(a)}–${dur(b)}`;const x=dur(a),y=dur(b);return x===y?`≈ ${y}`:`≈ ${x.replace(' h','')}–${y}`;};
+
+  // Plain-English charging frequency from driving days per charge.
+  function often(d,days){
+    if(d===1)return 'every evening you drive';
+    const perWeek=days/d;
+    if(perWeek>=1.75){
+      const lo=Math.floor(perWeek),hi=Math.ceil(perWeek),f=perWeek-lo;
+      const times={2:'twice',3:'three times',4:'four times',5:'five times',6:'six times',7:'seven times'};
+      const num={2:'two',3:'three',4:'four',5:'five',6:'six',7:'seven'};
+      if(f<.25||lo===hi)return `about ${times[lo]} a week`;
+      if(f>=.75)return `about ${times[hi]} a week`;
+      return `${num[lo]} or ${num[hi]} times a week`;
     }
-    return `<ol class="evo-calendar" aria-hidden="true">${cells}</ol>`;
+    if(perWeek>1.25)return 'once or twice a week';
+    const weeks=Math.round(d/days);
+    return weeks<=1?'about once a week':`about once every ${weeks} weeks`;
   }
 
-  function headline(p){
-    const d=p.daysPerCharge,weeks=d/state.days;
-    const times=Math.round(state.days/d),word={2:'twice',3:'three times',4:'four times',5:'five times',6:'six times'};
-    const often=d===1?'every driving day':weeks<1?`about ${word[times]||times+' times'} a week`:weeks<2?'about once a week':`about once every ${Math.floor(weeks)} weeks`;
-    return `A full battery covers about <strong>${d} driving day${d===1?'':'s'}</strong>, so you’d charge <strong>${often}</strong>.`;
+  function calendar(p){
+    let used=0,rows='';
+    for(let w=0;w<2;w++){
+      let cells='';
+      for(let dow=0;dow<7;dow++){
+        const drive=dow<state.days;let charge=false;
+        if(drive){used+=state.daily;if(used+state.daily>p.m.range[0]){charge=true;used=0;}}
+        cells+=`<li class="${drive?'is-drive':'is-rest'}${charge?' is-charge':''}">${charge?icons.plug:''}</li>`;
+      }
+      rows+=`<div class="evo-week"><span>Week ${w+1}</span><ol>${cells}</ol></div>`;
+    }
+    return `<div class="evo-calendar" aria-hidden="true"><div class="evo-week evo-days"><span></span><ol>${['M','T','W','T','F','S','S'].map(d=>`<li>${d}</li>`).join('')}</ol></div>${rows}<p class="evo-cal-key"><i></i>Charge that evening</p></div>`;
   }
 
   function results(){
-    const p=plan();
-    return `<div class="evo-result-head"><p class="evo-result-label">${icons.bolt}Your week with the ${esc(p.m.model)}</p><p class="evo-headline">${headline(p)}</p></div>
-      ${calendar(p)}<div class="evo-legend" aria-hidden="true"><span><i class="is-drive"></i>Driving day</span><span><i class="is-charge"></i>Charge that evening</span><span><i class="is-rest"></i>Not driving</span></div>
-      <dl class="evo-figures">
-        <div><dt>Weekly distance</dt><dd>${fmt(p.weekly)} km</dd></div>
-        <div><dt>Energy per week</dt><dd>${p.energy[0].toFixed(0)===p.energy[1].toFixed(0)?fmt(p.energy[0]):`${fmt(p.energy[0])}–${fmt(p.energy[1])}`} kWh</dd></div>
-        <div><dt>Home wallbox, per week</dt><dd>≈ ${dur(p.hours[0])}–${dur(p.hours[1])}</dd><small>at 11 kW / 7.4 kW</small></div>
-        <div><dt>Weekly energy cost</dt><dd>${p.cost?`€${p.cost[0].toFixed(2)}${p.cost[0].toFixed(2)!==p.cost[1].toFixed(2)?`–€${p.cost[1].toFixed(2)}`:''}`:'<span class="evo-muted">Add your rate</span>'}</dd></div>
-      </dl>`;
+    const p=plan(),d=p.daysPerCharge;
+    const figs=[
+      ['Distance a week',`${fmt(p.weekly)} km`],
+      ['Energy a week',`up to ${fmt(p.energy[1])} kWh`],
+      ['Home charging a week',durRange(p.hours),'11 kW / 7.4 kW wallbox']
+    ];
+    if(p.cost)figs.push(['Energy cost a week',`up to €${p.cost[1].toFixed(2)}`]);
+    return `<div class="evo-result-head"><p class="evo-result-label">${icons.bolt}Your week with the ${esc(p.m.model)}</p><p class="evo-headline">You’d charge <strong>${often(d,state.days)}</strong>.</p><p class="evo-sub">A full battery covers about ${d} driving day${d===1?'':'s'} at ${state.daily} km a day.</p></div>
+      ${calendar(p)}
+      <dl class="evo-figures">${figs.map(([t,v,s])=>`<div><dt>${t}</dt><dd>${v}</dd>${s?`<small>${s}</small>`:''}</div>`).join('')}</dl>`;
   }
 
   function planner(){
@@ -102,7 +117,7 @@
       </form><div class="evo-result" id="evoResult" aria-live="polite">${results()}</div></div>`;
   }
 
-  function facts(){const m=find(state.model);return `${icons.gauge}<span><strong>${esc(m.model)}</strong> · WLTP range ${span(m.range,'km')} · ${span(m.use,'kWh/100 km',1)}. The planner uses the shortest range and highest consumption.</span><a href="#range-${m.id}">View model${icons.arrow}</a>`;}
+  function facts(){const m=find(state.model);return `${icons.gauge}<span><strong>WLTP</strong> · range ${span(m.range,'km')} · ${span(m.use,'kWh/100 km',1)}</span><a href="#range-${m.id}">View model${icons.arrow}</a>`;}
 
   function chart(){
     const list=[...MODELS].sort((a,b)=>b.range[1]-a.range[1]);
@@ -117,7 +132,7 @@
         <aside class="sp-coverage evo-battery" aria-label="High-voltage battery warranty"><p class="sp-coverage-label">High-voltage battery warranty</p><div class="sp-coverage-figures"><div><strong>8</strong><span>years</span></div><em>or</em><div><strong>160,000</strong><span>kilometres</span></div></div><p class="sp-coverage-note">Whichever comes first, as listed for Volkswagen, Škoda and CUPRA electric models.</p><div class="evo-battery-art" aria-hidden="true"><span><i></i></span><b></b></div></aside></section>
 
       <section class="sp-block evo-plan" aria-labelledby="evoPlannerTitle"><div class="sp-section-heading"><h2 id="evoPlannerTitle">Will it fit my week?</h2><p>Tell us how you drive. We’ll show how often you’d charge and how much energy you’d use.</p></div>${planner()}
-        <p class="evo-note">Estimates only. WLTP figures come from a standardised test; real-world range and consumption vary with speed, temperature, climate control, load and driving style. Wallbox time uses the week’s energy at 11 kW (three-phase) and 7.4 kW (single-phase), the maximum home wallbox rates listed in the CUPRA price list; your car and supply set the real speed.</p></section>
+        <p class="evo-note">Estimates only, using each model’s shortest WLTP range and highest WLTP consumption. WLTP figures come from a standardised test; real-world range and consumption vary with speed, temperature, climate control, load and driving style. Wallbox time uses the week’s energy at 11 kW (three-phase) and 7.4 kW (single-phase), the maximum home wallbox rates listed in the CUPRA price list; your car and supply set the real speed.</p></section>
 
       <section class="sp-block" aria-labelledby="evoRangeTitle"><div class="evo-range-head"><div class="sp-section-heading"><h2 id="evoRangeTitle">Range across the line-up</h2><p>Combined WLTP range for each model’s versions. Select a model to plan with it.</p></div><div class="evo-range-key" aria-hidden="true"><span><i class="k-min"></i>Shortest version</span><span><i class="k-span"></i>Up to the longest</span></div></div>${chart()}</section>
 
@@ -150,7 +165,7 @@
   }
 
   window.renderUniEvOwnership=()=>{queueMicrotask(()=>refresh());return render();};
-  window.uniEvOwnership={MODELS,state,plan};
+  window.uniEvOwnership={MODELS,state,plan,often};
 
   document.addEventListener('input',e=>{
     if(e.target.id==='evoDaily'){state.daily=Number(e.target.value);e.target.setAttribute('aria-valuetext',`${state.daily} kilometres`);const o=document.getElementById('evoDailyOut');if(o)o.textContent=`${state.daily} km`;refresh();}

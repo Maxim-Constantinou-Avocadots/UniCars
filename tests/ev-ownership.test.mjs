@@ -50,3 +50,14 @@ test('The planner is conservative and scales with distance',()=>{
 test('Router sends #ev-ownership to the module',()=>{
  assert.match(readFileSync('dist/app.js','utf8'),/else if\(id==='ev-ownership'\)\{html=window\.renderUniEvOwnership\(\);\}/);
 });
+
+test('Charging frequency reads as plain English',()=>{
+ const {often}=load().uniEvOwnership;
+ assert.equal(often(1,5),'every evening you drive');
+ assert.equal(often(2,5),'two or three times a week');
+ assert.equal(often(3,6),'about twice a week');
+ assert.equal(often(5,7),'once or twice a week');
+ assert.equal(often(7,7),'about once a week');
+ assert.equal(often(10,5),'about once every 2 weeks');
+ for(let d=1;d<=60;d++)for(const days of [5,6,7])assert.doesNotMatch(often(d,days),/\b1 times\b|undefined/);
+});
