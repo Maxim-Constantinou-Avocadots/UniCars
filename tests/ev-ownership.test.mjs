@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+
+function load(){
+ const window={};
+ const context={window,document:{addEventListener(){},getElementById:()=>null,querySelectorAll:()=>[]},queueMicrotask(){},matchMedia:()=>({matches:false})};
+ vm.createContext(context);
+ vm.runInContext(readFileSync('dist/ev-ownership.js','utf8'),context);
+ return window;
+}
+const docText=name=>JSON.parse(readFileSync(`dist/data/documents/${name}.json`,'utf8')).pages.map(p=>p.text||'').join('\n').replace(/\s+/g,' ');
+
+test('Living with an electric car is a designed page with a planner',()=>{
+ const w=load(),html=w.renderUniEvOwnership();
+ assert.match(html,/id="evOwnership"/);
+ assert.match(html,/Will it fit my week\?/);
+ assert.match(html,/id="evoModel"/);
+ assert.equal((html.match(/data-evo-model=/g)||[]).length,w.uniEvOwnership.MODELS.length);
+});
+
+test('Range figures match the published WLTP values',()=>{
+ const models=load().uniEvOwnership.MODELS;
+ const files={'volkswagen-id-3-neo':'id3neo','volkswagen-id-4':'id4','skoda-elroq':'elroq','cupra-born':'cupra_born','volkswagen-id-polo':'id-polo'};
+ for(const [id,file] of Object.entries(files)){
+  const m=models.find(x=>x.id===id),t=docText(file);
+  for(const km of m.range)assert.ok(t.includes(String(km)),`${id} ${km}`);
+  assert.match(t,/8-year or 160 000 km warranty whichever comes first, on high[\s•]*voltage[\s•]*battery/);
+ }
+});
+
+test('The planner is conservative and scales with distance',()=>{
+ const w=load(),{state,plan}=w.uniEvOwnership;
+ Object.assign(state,{model:'volkswagen-id-3-neo',daily:40,days:5,price:''});
+ let p=plan();
+ assert.equal(p.weekly,200);
+ assert.equal(p.daysPerCharge,Math.floor(410/40));
+ assert.equal(Math.round(p.energy[1]*10)/10,28.8);
+ assert.equal(p.cost,null);
+ assert.equal(Math.round(p.hours[0]*100)/100,Math.round(p.energy[1]/11*100)/100);
+ assert.equal(Math.round(p.hours[1]*100)/100,Math.round(p.energy[1]/7.4*100)/100);
+ assert.match(docText('cupra_born'),/7,4kW for 1-phase, 11kW for 3-phase/);
+ state.price='0.30';
+ assert.equal(plan().cost[1].toFixed(2),'8.64');
+ Object.assign(state,{daily:200,price:''});
+ assert.equal(plan().daysPerCharge,2);
+});
+
+test('Router sends #ev-ownership to the module',()=>{
+ assert.match(readFileSync('dist/app.js','utf8'),/else if\(id==='ev-ownership'\)\{html=window\.renderUniEvOwnership\(\);\}/);
+});
