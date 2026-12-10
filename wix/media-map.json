@@ -3043,5 +3043,29 @@
     "status": "READY",
     "source": "https://www.unicars.com/gr/images/ohimage2.jpg",
     "sha256": "b89a5940e2c672d8beebb64d6905ce92e5a32a065576c37bd2ed466299764b38"
+  },
+  "assets/ev-charging-film.mp4": {
+    "url": "https://video.wixstatic.com/video/2ea7da_f4d5f90d18f0486fbe4c0269d9df897b/file",
+    "id": "2ea7da_f4d5f90d18f0486fbe4c0269d9df897b",
+    "mediaType": "VIDEO",
+    "status": "READY",
+    "source": "https://raw.githubusercontent.com/Maxim-Constantinou-Avocadots/UniCars/b7df59aa2f076de24d86bfaa916fc6bb36cac8ab/dist/assets/ev-charging-film.mp4",
+    "sha256": "9d88f1ea494a47f3b9954791fcbb5b01d27a1f7dc516c1d1d8a38b6ac3119f6d"
+  },
+  "assets/ev-charging-film-mobile.mp4": {
+    "url": "https://video.wixstatic.com/video/2ea7da_73962ff103304dc494a692e4c07cce64/file",
+    "id": "2ea7da_73962ff103304dc494a692e4c07cce64",
+    "mediaType": "VIDEO",
+    "status": "READY",
+    "source": "https://raw.githubusercontent.com/Maxim-Constantinou-Avocadots/UniCars/b7df59aa2f076de24d86bfaa916fc6bb36cac8ab/dist/assets/ev-charging-film-mobile.mp4",
+    "sha256": "1273cbecf0ca6d63c0dfd880c85758df56338de81837295e3a46dd45c4e7e828"
+  },
+  "assets/ev-charging-poster.jpg": {
+    "url": "https://static.wixstatic.com/media/2ea7da_d2fe0cf4404f40468b03105d413c767a~mv2.jpg",
+    "id": "2ea7da_d2fe0cf4404f40468b03105d413c767a~mv2.jpg",
+    "mediaType": "IMAGE",
+    "status": "READY",
+    "source": "https://raw.githubusercontent.com/Maxim-Constantinou-Avocadots/UniCars/b7df59aa2f076de24d86bfaa916fc6bb36cac8ab/dist/assets/ev-charging-poster.jpg",
+    "sha256": "3ce837a4ac58351cf9f48a4bae9a9d4071b3179f46ea016c8dadfafd4cf22d63"
   }
 }

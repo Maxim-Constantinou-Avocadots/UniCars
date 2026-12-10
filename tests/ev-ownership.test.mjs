@@ -71,3 +71,21 @@ test('Model picker is a branded listbox with every planner model',()=>{
  for(const m of w.uniEvOwnership.MODELS)assert.match(html,new RegExp(`assets/range/${m.id}\\.webp`));
  assert.match(readFileSync('dist/ev-ownership.css','utf8'),/\.evo-seg button\{--button-radius:8px/);
 });
+
+test('Hero follows the homepage layout with a mapped, looping charging film',()=>{
+ const html=load().renderUniEvOwnership();
+ assert.match(html,/class="evo-hero"/);
+ assert.match(html,/class="evo-pill"/);
+ assert.equal((html.match(/<li>[^]*?<strong>/g)||[]).length>=3,true);
+ assert.match(html,/<video class="evo-hero-film" muted playsinline loop preload="none" poster="assets\/ev-charging-poster\.jpg"[^>]*data-src="assets\/ev-charging-film\.mp4" data-mobile-src="assets\/ev-charging-film-mobile\.mp4"/);
+ assert.match(html,/8 years or 160,000 km/);
+ const media=JSON.parse(readFileSync('wix/media-map.json','utf8'));
+ for(const f of ['ev-charging-film.mp4','ev-charging-film-mobile.mp4','ev-charging-poster.jpg']){
+  const item=media['assets/'+f];
+  assert.ok(item&&item.status==='READY'&&item.url.startsWith('https://'),f);
+ }
+ const src=JSON.parse(readFileSync('dist/assets/ev-charging-film.source.json','utf8'));
+ assert.match(src.processing,/Seamless/);
+ const css=readFileSync('dist/ev-ownership.css','utf8');
+ assert.match(css,/prefers-reduced-motion:reduce\)\{\.evo-hero-copy>\*/);
+});
