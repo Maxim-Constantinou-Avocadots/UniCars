@@ -136,8 +136,17 @@
   function render(){
     return `<div class="support-page ev-ownership" id="evOwnership" data-support="ev-ownership"><div class="sp-wrap">
       <nav class="sp-breadcrumb" aria-label="Breadcrumb"><a href="#home">Home</a><span aria-hidden="true">/</span><a href="#electric-hub">Electric</a><span aria-hidden="true">/</span><span aria-current="page">Living with an electric car</span></nav>
-      <section class="sp-hero" aria-labelledby="spTitle"><div class="sp-hero-copy"><p class="sp-eyebrow">Living with an electric car</p><h1 id="spTitle">Everyday electric,<br>explained.</h1><p class="sp-description">How far you’ll go, how often you’ll charge and how your car is looked after. Plan a week with your car using the official range figures.</p><div class="sp-actions"><button type="button" class="button primary sp-button" data-sp-scroll="evoPlannerTitle"><span>Plan your week</span><span class="action-icon">${icons.bolt}</span></button>${link('Explore electric cars','#electric','secondary','car')}</div><p class="sp-hero-note">Range figures are combined WLTP values from each model’s published price list.</p></div>
-        <aside class="sp-coverage evo-battery" aria-label="High-voltage battery warranty"><p class="sp-coverage-label">High-voltage battery warranty</p><div class="sp-coverage-figures"><div><strong>8</strong><span>years</span></div><em>or</em><div><strong>160,000</strong><span>kilometres</span></div></div><p class="sp-coverage-note">Whichever comes first, as listed for Volkswagen, Škoda and CUPRA electric models.</p><div class="evo-battery-art" aria-hidden="true"><span><i></i></span><b></b></div></aside></section>
+      <section class="evo-hero" aria-labelledby="spTitle"><div class="evo-hero-copy">
+        <p class="evo-pill"><span class="evo-pill-icon">${icons.bolt}</span><span>Living with an electric car</span></p>
+        <h1 id="spTitle">Everyday electric.<br>Explained.</h1>
+        <p class="evo-hero-description">How far you’ll go, how often you’ll charge and how your car is looked after. Plan a week with your car using the official range figures for ${MODELS.length} electric models.</p>
+        <ul class="evo-assurance" aria-label="Electric ownership at Unicars"><li>${icons.gauge}<strong>Official WLTP range</strong></li><li>${icons.home}<strong>Charge at home</strong></li><li>${icons.wrench}<strong>EV servicing in Latsia</strong></li></ul>
+        <div class="evo-hero-actions"><button type="button" class="evo-hero-btn is-primary" data-sp-scroll="evoPlannerTitle"><span>Plan your week</span><span class="evo-hero-btn-icon">${icons.arrow}</span></button><a class="evo-hero-btn" href="#electric"><span>Explore electric cars</span><span class="evo-hero-btn-icon">${icons.arrow}</span></a></div>
+        <div class="evo-proof"><div class="evo-proof-brands" aria-hidden="true">${['volkswagen','skoda','cupra'].map(b=>`<span><img src="${esc(asset(`assets/brands/${b}.svg`))}" alt="" width="22" height="22"></span>`).join('')}</div><p class="evo-proof-pill" aria-label="High-voltage battery warranty of 8 years or 160,000 km, whichever comes first, on Volkswagen, Škoda and CUPRA electric models">${icons.battery}<span><strong>8 years or 160,000 km</strong> battery warranty</span></p></div>
+      </div>
+      <div class="evo-hero-visual"><video class="evo-hero-film" muted playsinline loop preload="none" poster="assets/ev-charging-poster.jpg" tabindex="-1" aria-hidden="true" data-src="assets/ev-charging-film.mp4" data-mobile-src="assets/ev-charging-film-mobile.mp4"></video>
+        <p class="evo-hero-status" aria-hidden="true"><i></i>Charging at home</p>
+        <div class="evo-hero-caption"><p>Charge where you park.</p><strong>Plug in tonight.<br>Wake up ready.</strong><span>Home charging at up to 11 kW on most of our electric models.</span></div></div></section>
 
       <section class="sp-block evo-plan" aria-labelledby="evoPlannerTitle"><div class="sp-section-heading"><h2 id="evoPlannerTitle">Will it fit my week?</h2><p>Tell us how you drive. We’ll show how often you’d charge and how much energy you’d use.</p></div>${planner()}
         <p class="evo-note">Estimates only, using each model’s shortest WLTP range and highest WLTP consumption. WLTP figures come from a standardised test; real-world range and consumption vary with speed, temperature, climate control, load and driving style. Wallbox time uses the week’s energy at 11 kW (three-phase) and 7.4 kW (single-phase), the maximum home wallbox rates listed in the CUPRA price list; your car and supply set the real speed.</p></section>
@@ -173,7 +182,16 @@
     document.querySelectorAll('[data-evo-pick]').forEach(o=>o.setAttribute('aria-selected',o.dataset.evoPick===state.model));
   }
 
-  window.renderUniEvOwnership=()=>{queueMicrotask(()=>refresh());return render();};
+  // Hero film: loads only when visible, pauses off-screen, skipped for reduced motion and data saver.
+  function heroFilm(){
+    const v=document.querySelector('.evo-hero-film');if(!v)return;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    const play=()=>{if(!v.src)v.src=matchMedia('(max-width: 800px)').matches?v.dataset.mobileSrc:v.dataset.src;v.muted=true;v.play().catch(()=>{});};
+    if(!('IntersectionObserver' in window)){if(!reduced.matches)play();return;}
+    new IntersectionObserver(([e],o)=>{if(!v.isConnected){o.disconnect();return;}if(e.isIntersecting){if(!reduced.matches&&!navigator.connection?.saveData)play();}else v.pause();},{threshold:.1}).observe(v);
+  }
+
+  window.renderUniEvOwnership=()=>{queueMicrotask(()=>{refresh();heroFilm();});return render();};
   window.uniEvOwnership={MODELS,state,plan,often};
 
   document.addEventListener('input',e=>{
