@@ -1,0 +1,23 @@
+/* Info tips: fine print collapsed into a small "i" button with a popover (see info-tips.js). */
+.info-tip{position:relative;display:block;width:fit-content;max-width:100%;font-size:13px;line-height:1.6}
+.info-tip-btn{--button-radius:999px;display:inline-flex;align-items:center;gap:7px;min-height:0;margin:0;padding:4px 10px 4px 4px;border:0;border-radius:999px;background:transparent;color:#5b6f82;font:500 13px/1.3 Figtree,Arial,sans-serif;cursor:pointer;transition:background-color .2s,color .2s}
+.info-tip-btn:hover,.info-tip-btn[aria-expanded="true"]{background:rgb(0 88 223 / 8%);color:#0058df}
+.info-tip-btn:focus-visible{outline:3px solid #0058df;outline-offset:2px}
+.info-tip-i{display:grid;place-items:center;width:22px;height:22px;flex-shrink:0;border-radius:50%;background:rgb(0 88 223 / 10%);color:#0058df}
+.info-tip-i svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.info-tip-pop{text-shadow:none;letter-spacing:0;position:absolute;z-index:40;top:calc(100% + 8px);left:0;width:max-content;max-width:min(380px,calc(100vw - 32px));padding:14px 16px;border:1px solid #dce4ec;border-radius:12px;background:#fff;color:#435769;font:400 13px/1.6 Figtree,Arial,sans-serif;text-align:left;box-shadow:0 18px 40px -12px rgb(16 35 54 / 24%),0 2px 6px rgb(16 35 54 / 6%);animation:info-tip-in .16s ease-out both}
+.info-tip-pop[hidden]{display:none}
+.info-tip-pop.is-right{left:auto;right:0}
+.info-tip-pop.is-up{top:auto;bottom:calc(100% + 8px)}
+.info-tip-pop a{color:#0058df;text-decoration:underline;text-underline-offset:2px}
+.info-tip-pop svg{width:14px;height:14px;vertical-align:-2px}
+@keyframes info-tip-in{from{opacity:0;transform:translateY(-4px)}}
+/* Notes that sat on dark backgrounds keep a light button */
+[data-nav-tone="dark"] .info-tip-btn,.cro-hero .info-tip-btn{color:#c7d5e2}
+.smart-demo-note.info-tip{margin-inline:auto!important;text-shadow:none}
+.smart-demo-note .info-tip-btn{padding-right:12px;background:rgb(10 20 32 / 34%);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.smart-demo-note .info-tip-btn:hover,.smart-demo-note .info-tip-btn[aria-expanded="true"]{background:rgb(10 20 32 / 50%);color:#fff}
+.smart-demo-note .info-tip-i{background:rgb(255 255 255 / 18%);color:#fff}
+.smart-demo-note .info-tip-pop{left:50%;translate:-50% 0;text-align:left}
+.smart-demo-note .info-tip-pop.is-right{left:50%;right:auto}
+@media(prefers-reduced-motion:reduce){.info-tip-pop{animation:none}}
