@@ -1,0 +1,105 @@
+/* Electric vehicle guides: extends support-pages.css. */
+
+/* featured guide (hero aside) */
+.evg-feature{position:relative;display:flex;flex-direction:column;padding:38px 40px;border-radius:var(--radius-surface);background:var(--sp-ink);color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .3s,box-shadow .3s}
+.evg-feature::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgb(0 88 223 / 50%),transparent 70%);z-index:-1;pointer-events:none}
+.evg-feature:hover{transform:translateY(-3px);box-shadow:0 24px 50px -18px rgb(16 35 54 / 45%)}
+.evg-feature:focus-visible{outline:3px solid var(--sp-blue);outline-offset:4px}
+.evg-feature-label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a9bdd0;margin:0 0 22px}
+.evg-feature-label svg{width:16px;height:16px;color:#8fb8ff}
+.evg-feature h2{font-family:Archivo,Figtree,sans-serif;font-size:clamp(30px,2.8vw,40px);line-height:1.08;letter-spacing:-.045em;font-weight:500;margin:0 0 12px;max-width:420px}
+.evg-feature>p:not(.evg-feature-label){font-size:16px;line-height:1.6;color:#c7d5e2;margin:0;max-width:360px}
+.evg-feature-stage{position:relative;display:grid;place-items:center;height:190px;margin:26px 0 22px;border-radius:calc(var(--radius-surface) - 6px);background:linear-gradient(180deg,#fff 30%,#e3ebf3);overflow:hidden}
+.evg-feature-stage img{width:78%;max-height:150px;object-fit:contain;mix-blend-mode:multiply;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.evg-feature:hover .evg-feature-stage img{transform:translateX(-8px)}
+.evg-feature-stage small{position:absolute;left:14px;bottom:10px;font-size:11px;color:var(--sp-muted)}
+.evg-feature-cta{display:inline-flex;align-items:center;gap:12px;margin-top:auto;font-size:15px;font-weight:600}
+.evg-feature-cta span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sp-blue)}
+.evg-feature-cta svg{width:18px;height:18px;transition:transform .2s}
+.evg-feature:hover .evg-feature-cta svg{transform:translateX(3px)}
+
+/* library */
+.evg-library{margin-top:72px;padding-top:56px;border-top:1px solid var(--sp-line)}
+.evg-library-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.evg-library-head .sp-section-heading{margin-bottom:0}
+.evg-chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px;border:1px solid var(--sp-line);border-radius:var(--radius-inset);background:#fff}
+.evg-chips button{--button-radius:8px;display:inline-flex;align-items:center;gap:8px;min-height:0;padding:10px 14px;border:0;border-radius:8px;background:transparent;font:600 14px Figtree,Arial,sans-serif;color:var(--sp-muted);cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s}
+.evg-chips button span{font-size:12px;font-weight:600;min-width:20px;padding:1px 6px;border-radius:6px;background:var(--sp-soft);color:var(--sp-muted);font-variant-numeric:tabular-nums}
+.evg-chips button:hover{color:var(--sp-ink)}
+.evg-chips button[aria-pressed=true]{background:var(--sp-ink);color:#fff}
+.evg-chips button[aria-pressed=true] span{background:rgb(255 255 255 / 16%);color:#fff}
+.evg-chips button:focus-visible{outline:3px solid var(--sp-blue);outline-offset:2px}
+.evg-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.evg-card[hidden]{display:none}
+.evg-card{animation:evg-in .35s ease both}
+.evg-card>a{display:flex;flex-direction:column;height:100%;padding:28px;border:1px solid var(--sp-line);border-radius:var(--radius-surface);background:#fff;color:var(--sp-ink);text-decoration:none;transition:border-color .25s,box-shadow .25s,transform .25s}
+.evg-card>a:hover{border-color:#b7c5d3;box-shadow:0 18px 40px rgb(23 35 45 / 8%);transform:translateY(-3px)}
+.evg-card>a:focus-visible{outline:3px solid var(--sp-blue);outline-offset:3px}
+.evg-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+.evg-card-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--sp-tint);color:var(--sp-blue)}
+.evg-card-icon svg{width:22px;height:22px}
+.evg-format{font-size:12px;font-weight:600;color:var(--sp-muted);padding:5px 10px;border-radius:999px;background:var(--sp-soft);white-space:nowrap}
+.evg-tag{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sp-blue);margin:0 0 8px}
+.evg-card h3{font-family:Archivo,Figtree,sans-serif;font-size:23px;line-height:1.18;letter-spacing:-.03em;font-weight:500;margin:0 0 10px}
+.evg-summary{font-size:15px;line-height:1.6;color:var(--sp-muted);margin:0 0 20px}
+.evg-inside{list-style:none;margin:0 0 24px;padding:18px 0 0;border-top:1px solid var(--sp-line);display:grid;gap:9px;flex:1;align-content:start}
+.evg-inside li{display:flex;gap:10px;font-size:14px;line-height:1.45;color:var(--sp-ink)}
+.evg-inside svg{width:16px;height:16px;flex-shrink:0;margin-top:2px;color:var(--sp-blue);stroke-width:2}
+.evg-read{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--sp-blue)}
+.evg-read svg{width:18px;height:18px;transition:transform .2s}
+.evg-card>a:hover .evg-read svg{transform:translateX(4px)}
+.evg-footnote{font-size:13px;color:var(--sp-muted);margin:16px 0 0}
+@keyframes evg-in{from{opacity:0;transform:translateY(8px)}}
+
+/* drive types */
+.evg-drives{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.evg-drive{display:flex;flex-direction:column;padding:12px 12px 24px;border-radius:var(--radius-surface);background:var(--sp-soft)}
+.evg-drive-image{position:relative;display:grid;place-items:center;height:170px;margin-bottom:22px;border-radius:calc(var(--radius-surface) - 8px);background:linear-gradient(180deg,#fff 35%,#eaf0f5);overflow:hidden}
+.evg-drive-count{position:absolute;top:10px;right:10px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff;color:var(--sp-ink);box-shadow:0 1px 3px rgb(23 35 45 / 10%)}
+.evg-drive-image img{width:84%;height:120px;object-fit:contain;mix-blend-mode:multiply}
+.evg-drive-image small{position:absolute;left:12px;bottom:10px;font-size:11px;color:var(--sp-muted)}
+.evg-drive-electric .evg-drive-image{background:linear-gradient(180deg,#fff 35%,#dfeafb)}
+.evg-drive-electric .evg-drive-count{background:var(--sp-blue);color:#fff}
+.evg-drive h3{font-family:Archivo,Figtree,sans-serif;font-size:24px;line-height:1.15;letter-spacing:-.035em;font-weight:500;margin:0 12px 8px}
+.evg-drive>p{font-size:15px;line-height:1.55;color:var(--sp-muted);margin:0 12px 18px;min-height:3.1em}
+.evg-drive dl{margin:0 12px 20px;display:grid;flex:1;align-content:start}
+.evg-drive dl>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--sp-line)}
+.evg-drive dt{font-size:14px;color:var(--sp-muted)}
+.evg-drive dd{margin:0;font-size:14px;font-weight:600;text-align:right}
+.evg-yes,.evg-no,.evg-some{display:inline-flex;align-items:center;gap:5px}
+.evg-yes{color:#0a7a46}
+.evg-no{color:#8193a5}
+.evg-some{color:var(--sp-ink)}
+.evg-yes svg,.evg-no svg{width:15px;height:15px;stroke-width:2.2}
+.evg-drive>a{display:inline-flex;align-items:center;gap:8px;margin:0 12px;font-size:15px;font-weight:600;color:var(--sp-blue);text-decoration:none}
+.evg-drive>a svg{width:18px;height:18px;transition:transform .2s}
+.evg-drive>a:hover svg{transform:translateX(4px)}
+
+/* terms */
+.evg-term-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border:1px solid var(--sp-line);border-radius:var(--radius-surface);overflow:hidden}
+.evg-term-grid>div{padding:24px 26px;border-right:1px solid var(--sp-line);border-bottom:1px solid var(--sp-line)}
+.evg-term-grid>div:nth-child(4n){border-right:0}
+.evg-term-grid>div:nth-last-child(-n+4){border-bottom:0}
+.evg-term-grid dt{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.evg-term-grid dt strong{font-family:Archivo,Figtree,sans-serif;font-size:22px;letter-spacing:-.03em;font-weight:500;color:var(--sp-blue)}
+.evg-term-grid dt small{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--sp-muted)}
+.evg-term-grid dd{margin:0;font-size:14px;line-height:1.6;color:var(--sp-muted)}
+
+/* help band */
+.evg-help-actions{display:grid;gap:12px}
+.evg-help-card{--button-radius:var(--radius-inset);display:flex;align-items:center;gap:18px;width:100%;padding:22px 24px;border:1px solid rgb(255 255 255 / 12%);border-radius:var(--radius-inset);background:rgb(255 255 255 / 6%);color:#fff;font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s}
+.evg-help-card:hover{background:rgb(255 255 255 / 11%);border-color:rgb(255 255 255 / 22%)}
+.evg-help-card:focus-visible{outline:3px solid #8fb8ff;outline-offset:3px}
+.evg-help-card>span{display:grid;place-items:center;width:46px;height:46px;flex-shrink:0;border-radius:50%;background:rgb(0 88 223 / 35%);color:#cfe0ff}
+.evg-help-card>span svg{width:21px;height:21px}
+.evg-help-card>div{flex:1}
+.evg-help-card h3{font-size:17px;font-weight:600;letter-spacing:-.02em;margin:0 0 4px}
+.evg-help-card p{font-size:14px;line-height:1.5;color:#c7d5e2;margin:0}
+.evg-help-card>svg{width:20px;height:20px;flex-shrink:0;color:#cfe0ff;transition:transform .2s}
+.evg-help-card:hover>svg{transform:translateX(4px)}
+.evg-help .sp-dark-copy>p:not(.sp-eyebrow){margin-bottom:0}
+
+@media(max-width:1280px){.evg-grid,.evg-drives{grid-template-columns:repeat(2,minmax(0,1fr))}.evg-term-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.evg-term-grid>div:nth-child(4n){border-right:1px solid var(--sp-line)}.evg-term-grid>div:nth-child(2n){border-right:0}.evg-term-grid>div:nth-last-child(-n+4){border-bottom:1px solid var(--sp-line)}.evg-term-grid>div:nth-last-child(-n+2){border-bottom:0}}
+@media(max-width:1100px){.evg-library-head{flex-direction:column;align-items:flex-start}}
+@media(max-width:600px){.evg-library{margin-top:48px;padding-top:40px}.evg-feature{padding:28px 22px}.evg-feature-stage{height:160px}.evg-chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.evg-chips::-webkit-scrollbar{display:none}.evg-grid,.evg-drives{grid-template-columns:1fr;gap:14px}.evg-card>a{padding:22px}.evg-card-top{margin-bottom:18px}.evg-inside{display:none}.evg-summary{margin-bottom:16px}.evg-card h3{font-size:21px}.evg-drive>p{min-height:0}.evg-term-grid{grid-template-columns:1fr}.evg-term-grid>div{border-right:0!important;border-bottom:1px solid var(--sp-line)!important;padding:20px}.evg-term-grid>div:last-child{border-bottom:0!important}.evg-help-card{padding:18px}}
+@media(prefers-reduced-motion:reduce){.evg-card{animation:none}.evg-feature,.evg-feature-stage img,.evg-card>a{transition:none}}
