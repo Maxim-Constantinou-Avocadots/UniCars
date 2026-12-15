@@ -149,7 +149,7 @@
         <div class="evo-hero-caption"><p>Charge where you park.</p><strong>Plug in tonight.<br>Wake up ready.</strong><span>Home charging at up to 11 kW on most of our electric models.</span></div></div></section>
 
       <section class="sp-block evo-plan" aria-labelledby="evoPlannerTitle"><div class="sp-section-heading"><h2 id="evoPlannerTitle">Will it fit my week?</h2><p>Tell us how you drive. We’ll show how often you’d charge and how much energy you’d use.</p></div>${planner()}
-        <p class="evo-note">Estimates only, using each model’s shortest WLTP range and highest WLTP consumption. WLTP figures come from a standardised test; real-world range and consumption vary with speed, temperature, climate control, load and driving style. Wallbox time uses the week’s energy at 11 kW (three-phase) and 7.4 kW (single-phase), the maximum home wallbox rates listed in the CUPRA price list; your car and supply set the real speed.</p></section>
+        <p class="evo-note">Estimates only, using each model’s shortest WLTP range and highest WLTP consumption. WLTP figures come from a standardised test; real-world range and consumption vary with speed, temperature, climate control, load and driving style. Wallbox time uses the week’s energy at 11 kW (three-phase) and 7.4 kW (single-phase), typical home wallbox speeds; your car and supply set the real speed. The Audi Q4, Q6 and A6 e-tron aren’t in this planner.</p></section>
 
       <section class="sp-block" aria-labelledby="evoRangeTitle"><div class="evo-range-head"><div class="sp-section-heading"><h2 id="evoRangeTitle">Range across the line-up</h2><p>Combined WLTP range for each model’s versions. Select a model to plan with it.</p></div><div class="evo-range-key" aria-hidden="true"><span><i class="k-min"></i>Shortest version</span><span><i class="k-span"></i>Up to the longest</span></div></div>${chart()}</section>
 
@@ -169,7 +169,6 @@
         ].map(([i,t,d])=>`<li><span>${icons[i]}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ul></section>
 
       <section class="sp-related" aria-labelledby="spRelatedTitle"><h2 id="spRelatedTitle">Keep exploring electric</h2><div class="sp-related-grid cg-related">${[['electric-hub','Electric mobility hub','Start with the essentials','bolt'],['charging','Charging guide','Home, public and fast charging','plug'],['electric','Electric cars','Every electric model we sell','car'],['test-drive','Book a test drive','Try electric for yourself','wheel']].map(([r,t,d,i])=>`<a href="#${r}" class="sp-related-card">${icons[i]}<span><strong>${t}</strong><small>${d}</small></span>${icons.arrow}</a>`).join('')}</div></section>
-      <p class="sp-source">Range and consumption are combined WLTP figures from each model’s Unicars price list; battery warranty as listed in the Volkswagen, Škoda and CUPRA price lists. Warranty, servicing and roadside information as published by Unicars, checked 9 December 2026. Audi Q4, Q6 and A6 e-tron price lists don’t publish range figures, so those models aren’t in the planner.</p>
     </div></div>`;
   }
 

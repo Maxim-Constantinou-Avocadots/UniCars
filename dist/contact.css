@@ -87,7 +87,6 @@
 .uc-contact .button.secondary:hover{background:#e3edfc;color:#0047b6;border-color:#8dadd5}
 .uc-no-locations{grid-column:1/-1;background:#f2f5f8;padding:26px;border-radius:var(--radius-surface)}
 .uc-no-locations h3{font-size:25px;margin:0 0 14px}.uc-no-locations p{font-size:16px;line-height:1.6;margin:0 0 22px;max-width:580px;color:#526b80}
-.uc-contact-source{font-size:14px;line-height:1.6;color:#61778a;max-width:850px;margin:26px 0 0}
 .uc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 .uc-contact .button:focus-visible,.uc-office-details summary:focus-visible{outline:3px solid #0058df;outline-offset:4px}
 @media(max-width:1100px){.uc-contact-grid{grid-template-columns:.85fr 1.15fr;gap:30px;padding-block:40px 52px}.uc-contact h1{font-size:66px}.uc-contact-description{font-size:18px}.uc-enquiry{padding:24px}.uc-form-fields{gap:16px 12px}.uc-form-heading h2{font-size:26px}.uc-topic-options label>span{font-size:14px;padding:12px}.uc-form-submit{flex-direction:column;align-items:stretch}.uc-form-submit>span br{display:none}.uc-contact-photo>div{left:20px;right:20px;bottom:20px}.uc-contact-photo p{font-size:24px}.uc-location-heading{align-items:start}.uc-location-actions{flex-direction:column;align-items:stretch;width:100%}}

@@ -56,13 +56,13 @@ function harness() {
   return {ui:context.window.test,window:context.window,root,handlers,elements,brands,selects};
 }
 
-test('All 67 rows have the correct original PDF action, accessible model name, metadata and source warnings', async () => {
+test('All 67 rows have the correct original PDF action, accessible model name, and metadata without internal source warnings', async () => {
   const h=harness();await h.ui.mount();
   assert.equal((h.elements.plResults.innerHTML.match(/<article /g)||[]).length,67);
   for(const m of data.models) {
     const row=h.ui.row(m);assert.ok(row.includes(m.document));assert.ok(row.includes('target="_blank" rel="noopener"'));
     assert.ok(row.includes('Opens in a new tab'));assert.ok(row.includes('aria-labelledby="pl-name-'+m.id+'"'));
-    assert.ok(!row.includes('undefined'));if(m.dateNeedsConfirmation)assert.ok(row.includes('Source date needs confirmation'));
+    assert.ok(!row.includes('undefined'));assert.ok(!row.includes('Source date'));if(m.dateNeedsConfirmation)assert.ok(!row.includes(m.issued));
   }
 });
 

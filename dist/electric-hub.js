@@ -98,7 +98,7 @@
 
         <section class="evh-drive" aria-labelledby="evhDriveTitle"><div><p class="sp-eyebrow">Test drive</p><h2 id="evhDriveTitle">Feel the difference on the road.</h2><p>Quiet, instant and smooth. Request a test drive and the team will contact you to arrange it.</p></div><div class="sp-actions">${link('Book a test drive','#test-drive','primary','wheel')}${link('Find a showroom','#showrooms','secondary','pin')}</div></section>
 
-        <p class="sp-source">Models and starting prices from Unicars’ published price lists (snapshot); confirm prices and availability with our sales team. Charging, warranty and after-sales information as published by Unicars, checked 9 December 2026.</p>
+        <p class="sp-price-note">Starting prices include VAT, registration and road tax. Our sales team confirms the final price and availability.</p>
       </div></div>`;
   }
 

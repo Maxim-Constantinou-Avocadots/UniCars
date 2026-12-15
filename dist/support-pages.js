@@ -1,6 +1,12 @@
 (() => {
   // Service information, Genuine parts, Warranty information and Recall campaigns.
-  // Facts come from Unicars' published after-sales pages (see SOURCES); checked 9 December 2026.
+  // Facts come from Unicars' published after-sales pages, checked 9 December 2026:
+  //   https://www.unicars.com/en/5yw.php
+  //   https://www.unicars.com/en/onehub.php
+  //   https://www.unicars.com/en/recallcampaigns.php
+  //   https://www.unicars.com/en/sinergeia.php
+  //   https://www.unicars.com/en/spareparts.php
+  //   https://www.unicars.com/en/warranty-booklets.php
   const svg=path=>`<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
   const icons={
     arrow:svg('<path d="M5 12h14m-6-6 6 6-6 6"/>'),
@@ -40,12 +46,6 @@
 
   const HUB={name:'Unicars After-Sales Hub',address:'144 Yiannou Kranidioti Ave.',locality:'2235 Latsia, Nicosia',phone:'+35722204222',display:'+357 22 204 222'};
   const WORKSHOP_HOURS=[['Monday–Thursday',['07:30–13:00','13:30–16:15']],['Friday',['07:30–13:45']]];
-  const SOURCES={
-    service:['https://www.unicars.com/en/sinergeia.php','https://www.unicars.com/en/onehub.php'],
-    parts:['https://www.unicars.com/en/spareparts.php','https://www.unicars.com/en/onehub.php'],
-    warranty:['https://www.unicars.com/en/5yw.php','https://www.unicars.com/en/warranty-booklets.php','https://www.unicars.com/en/sinergeia.php'],
-    recalls:['https://www.unicars.com/en/recallcampaigns.php','https://www.unicars.com/en/sinergeia.php']
-  };
   const RELATED=[
     ['service','Service information','Maintenance, inspections & care','wrench'],
     ['bodywork','Body & paint repairs','Specialist care for your bodywork','sparkle'],
@@ -64,7 +64,6 @@
   const hours=(title,rows,note='')=>`<div class="sp-hours"><h3>${title}</h3><dl>${rows.map(([d,t])=>`<div><dt>${d}</dt><dd>${t.map(x=>`<span>${x}</span>`).join('')}</dd></div>`).join('')}</dl>${note?`<p>${note}</p>`:''}</div>`;
   const faqs=(title,text,items,action)=>`<section class="sp-faqs" aria-labelledby="spFaqTitle"><div class="sp-faq-intro"><h2 id="spFaqTitle">${title}</h2><p>${text}</p>${action||''}</div><div class="sp-faq-list">${items.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${q}<span>${icons.chevron}</span></summary><p>${a}</p></details>`).join('')}</div></section>`;
   const related=current=>`<section class="sp-related" aria-labelledby="spRelatedTitle"><h2 id="spRelatedTitle">More support for your car</h2><div class="sp-related-grid">${RELATED.filter(([r])=>r!==current).map(([r,t,d,i])=>`<a href="#${r}" class="sp-related-card">${icons[i]}<span><strong>${t}</strong><small>${d}</small></span>${icons.arrow}</a>`).join('')}</div></section>`;
-  const source=(key,text)=>`<p class="sp-source">${text} Sources: ${SOURCES[key].map(u=>`<a href="${u}" target="_blank" rel="noopener">${u.replace('https://www.','')}</a>`).join(', ')}.</p>`;
   const page=(key,body)=>`<div class="support-page" id="supportPage" data-support="${key}"><div class="sp-wrap">${body}</div></div>`;
 
   /* ---------- Service information ---------- */
@@ -93,7 +92,7 @@
       <div><span class="sp-card-icon">${icons.book}</span><h3>Your service book</h3><p>Every job is recorded in your service book, a complete history that supports your car’s resale value.</p></div>
     </div></section>
     <section class="sp-panel" aria-labelledby="spHub"><div class="sp-panel-copy"><p class="sp-eyebrow">After-Sales Hub · Latsia</p><h2 id="spHub">The largest After-Sales Hub in Cyprus.</h2><p>Fully operational since 19 October 2020 and serving Volkswagen, Audi, SEAT, CUPRA, Škoda and Lamborghini customers.</p><ul class="sp-facilities">${facilities.map(f=>`<li>${icons.check}<span>${f}</span></li>`).join('')}</ul><div class="sp-contact">${icons.pin}<div><h3>${HUB.name}</h3><address>${HUB.address}<br>${HUB.locality}</address></div></div><div class="sp-panel-actions">${link(HUB.display,'tel:'+HUB.phone,'primary','phone')}${link('All service centres','#centres','secondary','pin')}</div></div>
-      <div class="sp-panel-side">${hours('Service & Body & Paint hours',WORKSHOP_HOURS,'Winter opening hours as published by Unicars.')}${hours('Pick-up & drop-off with security',[['Nicosia · Mon–Thu',['06:00–09:00','16:00–22:00']],['Nicosia · Friday',['06:00–09:00','13:00–22:00']],['Limassol · Mon–Thu',['16:00–20:00']],['Limassol · Friday',['13:00–20:00']],['Sunday · both hubs',['16:00–20:00']]])}</div></section>
+      <div class="sp-panel-side">${hours('Service & Body & Paint hours',WORKSHOP_HOURS,'Winter opening hours.')}${hours('Pick-up & drop-off with security',[['Nicosia · Mon–Thu',['06:00–09:00','16:00–22:00']],['Nicosia · Friday',['06:00–09:00','13:00–22:00']],['Limassol · Mon–Thu',['16:00–20:00']],['Limassol · Friday',['13:00–20:00']],['Sunday · both hubs',['16:00–20:00']]])}</div></section>
     ${faqs('Service questions','Quick answers before you book.',[
       ['Do I need an appointment?','Not for Express Service work that takes up to 60 minutes. For everything else, send a service request and the team will contact you to arrange a time.'],
       ['Will my car be checked for recalls?','Yes. Every service includes a check for open manufacturer recalls.'],
@@ -101,8 +100,7 @@
       ['Can you collect and return my car?','Yes, as a paid service. The fee depends on your area, so book it together with your service appointment.'],
       ['What if I break down?','Call 24-hour roadside assistance on 77 771 111. It’s free during your car’s warranty and renewable by annual subscription afterwards.']
     ],request('Request a service appointment','service','secondary','wrench'))}
-    ${related('service')}
-    ${source('service','Service details, guarantees and hours as published by Unicars, checked 9 December 2026. Confirm your appointment, prices and availability with the service team.')}`);
+    ${related('service')}`);
   }
 
   /* ---------- Genuine parts ---------- */
@@ -128,8 +126,7 @@
       ['Are genuine parts guaranteed?','Yes, for two years, including the work associated with fitting them.'],
       ['What details should I include?','Your model and registration, or the VIN, and a description of the part you need.']
     ],request('Ask about a part','parts','secondary','box'))}
-    ${related('parts')}
-    ${source('parts','Parts information as published by Unicars, checked 9 December 2026. Availability and prices are confirmed by the parts team.')}`);
+    ${related('parts')}`);
   }
 
   /* ---------- Warranty information ---------- */
@@ -152,8 +149,7 @@
       ['What happens when the warranty ends?','Roadside assistance can be renewed by annual subscription, and workshop work and genuine parts keep their two-year guarantee.'],
       ['Where do I find my warranty booklet?','Download it for your brand in the warranty booklets section of this page.']
     ],request('Ask about your warranty','warranty','secondary','chat'))}
-    ${related('warranty')}
-    ${source('warranty','Warranty summary and booklets as published by Unicars, checked 9 December 2026. The booklet for your brand is the definitive statement of cover.')}`);
+    ${related('warranty')}`);
   }
 
   /* ---------- Recall campaigns ---------- */
@@ -179,8 +175,7 @@
       ['Is my car checked for recalls at its service?','Yes. Every Unicars service includes a check for open manufacturer recalls.'],
       ['How much is a no-recall certificate?','€25 including VAT. Request it online; processing may take some time.']
     ],link('Call the recall line','tel:+35722880080','secondary','phone'))}
-    ${related('recalls')}
-    ${source('recalls','Recall campaigns and links as published by Unicars, checked 9 December 2026. The brand and manufacturer checkers are external sites.')}`);
+    ${related('recalls')}`);
   }
 
   const RENDER={service,parts,warranty,recalls};

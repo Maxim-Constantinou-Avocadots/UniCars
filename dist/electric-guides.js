@@ -114,8 +114,6 @@
 
       <section class="sp-dark evg-help" data-nav-tone="dark" aria-labelledby="evgHelpTitle"><div class="sp-dark-copy"><p class="sp-eyebrow sp-eyebrow-light">Still deciding?</p><h2 id="evgHelpTitle">Ask us, or try one for yourself.</h2><p>Our team can help with charging at home, choosing between electric and hybrid, or anything these guides don’t cover.</p></div>
         <div class="evg-help-actions"><button type="button" class="evg-help-card" data-action="general"><span>${icons.chat}</span><div><h3>Ask a question</h3><p>Send our team a message through the contact form.</p></div>${icons.arrow}</button><a class="evg-help-card" href="#test-drive"><span>${icons.wheel}</span><div><h3>Request a test drive</h3><p>Request a drive in an electric or hybrid model.</p></div>${icons.arrow}</a></div></section>
-
-      <p class="sp-source">Guide summaries repeat what each linked page publishes from Unicars price lists, the Unicars EV Charging Network FAQ, the charger map and the Unicars warranty and service pages. Model counts come from the published model range. Drive-type descriptions are general; equipment and electric range vary by model and version.</p>
     </div></div>`;
   }
 

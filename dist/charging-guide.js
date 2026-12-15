@@ -45,7 +45,7 @@
   const fullAc=m=>{const lo=half(m.battery[0]/m.ac),hi=half(m.battery[1]/m.ac);return lo===hi?`${lo} h`:`${lo}–${hi} h`;};
   let selected=MODELS[1].id;
 
-  const SOURCES=['https://www.unicars.com/en/unicars-ev-charging-faq.php','https://www.unicars.com/en/chargermap.php'];
+  // Public charging facts (checked 9 December 2026): unicars.com/en/unicars-ev-charging-faq.php and /en/chargermap.php
 
   const MAX_DC=Math.max(...MODELS.map(m=>m.dc[1])),MAX_BATTERY=100,PLUG_IN=22,WINDOW=10;
   const clock=h=>{const t=(PLUG_IN+h)%24,hh=Math.floor(t),mm=Math.round((t-hh)*60);return `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;};
@@ -116,9 +116,9 @@
         <figure class="sp-hero-photo"><div><img src="${esc(asset('assets/ev.jpg'))}" alt="Volkswagen ID.3 Neo charging outside a family home" style="object-position:center 62%" fetchpriority="high"></div><figcaption><span>Charging at home</span><strong>Plug in overnight. Wake up ready.</strong></figcaption></figure></section>
 
       <section class="cg-ways" aria-label="Ways to charge">${ways.map(([i,t,sub,d,big,small])=>`<article class="cg-way"><span class="cg-way-icon">${icons[i]}</span><p class="cg-way-sub">${sub}</p><h2>${t}</h2><p>${d}</p><div class="cg-way-figure"><strong>${big}</strong><span>${small}</span></div></article>`).join('')}</section>
-      <p class="cg-caveat">Actual charging times and range depend on the vehicle, battery size, current charge level and conditions.</p>
+      <p class="cg-caveat">Actual charging times and range depend on the vehicle, battery size, current charge level and conditions. Prices and fees are set by each charging site.</p>
 
-      <section class="sp-block cg-models" aria-labelledby="cgModels"><div class="sp-section-heading"><h2 id="cgModels">How fast can your car charge?</h2><p>Choose a model to see its battery and maximum charging power, as published in its price list.</p></div><div class="cg-picker" id="cgPicker">${picker()}</div></section>
+      <section class="sp-block cg-models" aria-labelledby="cgModels"><div class="sp-section-heading"><h2 id="cgModels">How fast can your car charge?</h2><p>Choose a model to see its battery and maximum charging power.</p></div><div class="cg-picker" id="cgPicker">${picker()}</div></section>
 
       <section class="sp-dark" data-nav-tone="dark" aria-labelledby="cgNetwork"><div class="sp-dark-copy"><p class="sp-eyebrow sp-eyebrow-light">The Unicars charging network</p><h2 id="cgNetwork">Charge across Cyprus.</h2><p>The largest privately owned, publicly accessible EV charging network in Cyprus, at hotels, malls and marinas from Paphos to Ayia Napa, with more charging points planned.</p><div class="cg-dark-actions">${link('Find a charger','#chargers','primary','pin')}</div></div>
         <div class="cg-hubs"><p class="cg-hubs-title">${icons.bolt}DC fast-charging hubs in Nicosia</p>
@@ -149,7 +149,6 @@
       <section class="sp-faqs" id="cgFaq" aria-labelledby="spFaqTitle"><div class="sp-faq-intro"><h2 id="spFaqTitle">Charging network FAQs</h2><p>Everything you need for the Unicars network.</p><div class="cg-support">${icons.phone}<div><span>pcharge Technical Support</span><a href="tel:+35770071071">70 071 071</a></div></div></div><div class="sp-faq-list">${faqs.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${q}<span>${icons.chevron}</span></summary><p>${a}</p></details>`).join('')}</div></section>
 
       <section class="sp-related" aria-labelledby="spRelatedTitle"><h2 id="spRelatedTitle">Keep exploring electric</h2><div class="sp-related-grid cg-related">${[['chargers','Find a charger','Search stations across Cyprus','pin'],['electric','Electric cars','Every electric model we sell','bolt'],['test-drive','Book a test drive','Try electric for yourself','car'],['service','Service information','EV servicing at the After-Sales Hub','shield']].map(([r,t,d,i])=>`<a href="#${r}" class="sp-related-card">${icons[i]}<span><strong>${t}</strong><small>${d}</small></span>${icons.arrow}</a>`).join('')}</div></section>
-      <p class="sp-source">Public charging information as published by Unicars, checked 9 December 2026; model figures from each model’s Unicars price list. Prices and fees are set by each charging site. Sources: ${SOURCES.map(u=>`<a href="${u}" target="_blank" rel="noopener">${u.replace('https://www.','')}</a>`).join(', ')}.</p>
     </div></div>`;
   }
 

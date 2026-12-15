@@ -124,8 +124,7 @@
   function visit(){
     return `<section class="loc-visit" aria-labelledby="visitTitle"><div class="loc-visit-intro"><p class="loc-eyebrow">Plan your visit</p><h2 id="visitTitle">Not sure where to go?</h2><p>Our head office can point you to the right showroom, workshop or parts team.</p></div>
     <div class="loc-visit-item">${icons.clock}<div><h3>Head office hours</h3><dl><div><dt>Monday–Thursday</dt><dd>08:30–13:30 · 14:00–17:15</dd></div><div><dt>Friday</dt><dd>08:30–13:30</dd></div></dl><p>144 Yiannou Kranidioti Ave., 2235 Latsia, Nicosia</p></div></div>
-    <div class="loc-visit-item">${icons.chat}<div><h3>Talk to us</h3><p>Call or email and we’ll connect you with the right team.</p><div class="loc-visit-actions">${button(HEAD_OFFICE.display,`href="tel:${HEAD_OFFICE.phone}"`,'secondary','phone')}${button('Contact us','href="#contact"','secondary','arrow')}</div></div></div></section>
-    <p class="loc-source">Addresses and phone numbers checked against Unicars’ published contact directory on 19 November 2026. Opening hours for individual locations are not published; please call ahead.</p>`;
+    <div class="loc-visit-item">${icons.chat}<div><h3>Talk to us</h3><p>Call or email and we’ll connect you with the right team.</p><div class="loc-visit-actions">${button(HEAD_OFFICE.display,`href="tel:${HEAD_OFFICE.phone}"`,'secondary','phone')}${button('Contact us','href="#contact"','secondary','arrow')}</div></div></div></section>`;
   }
 
   function centreCity(){

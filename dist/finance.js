@@ -64,7 +64,6 @@
       <section class="sp-faqs" aria-labelledby="spFaqTitle"><div class="sp-faq-intro"><h2 id="spFaqTitle">Finance questions</h2><p>What we can tell you now, and what the bank confirms.</p></div><div class="sp-faq-list">${FAQS.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}<span>${icons.chevron}</span></summary><p>${a}</p></details>`).join('')}</div></section>
 
       <section class="sp-related" aria-labelledby="spRelatedTitle"><h2 id="spRelatedTitle">Keep looking</h2><div class="sp-related-grid fin-related">${[['prices','Price lists','Prices and brochures by brand','tag'],['cars','All new models','Compare the full range','car'],['available','eHub cars','Available cars and offers','star'],['showrooms','Showrooms','Talk it through in person','pin']].map(([r,t,d,i])=>`<a href="#${r}" class="sp-related-card">${icons[i]}<span><strong>${t}</strong><small>${d}</small></span>${icons.arrow}</a>`).join('')}</div></section>
-      <p class="sp-source">Finance information as published on the Unicars finance page, checked 15 December 2026. Car prices come from the current Unicars price lists.</p>
     </div></div>`;
   }
 

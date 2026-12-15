@@ -1,13 +1,9 @@
 (() => {
-  // Info tips: long fine-print notes (sources, estimates, price qualifications) collapse into a small
+  // Info tips: long fine-print notes (estimates, price qualifications) collapse into a small
   // "i" button that opens a popover. The note's full text and links stay in the page; nothing is removed.
   // Booking, enquiry and form notes are deliberately not listed here: they stay visible before submitting.
   const NOTES = {
-    '.sp-source': 'Sources',
-    '.bw-source-note': 'Sources',
-    '.cp-source-note': 'Sources',
-    '.uc-contact-source': 'Sources',
-    '.loc-source': 'Sources',
+    '.sp-price-note': 'About prices',
     '.evo-note': 'About these estimates',
     '.cg-picker-note': 'About these estimates',
     '.cg-caveat': 'About charging times',
