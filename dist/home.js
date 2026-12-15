@@ -29,7 +29,56 @@ function campaignCard(c){return `<article class="campaign-card" data-brand="${c.
 
 function faqMarkup(topic){return homeFaq[topic].map(([q,a])=>`<details><summary>${q}<span aria-hidden="true">+</span></summary><p>${a}</p></details>`).join('')}
 let campaignOpener=null;
-function openCampaign(id){campaignOpener=document.activeElement;const c=window.uniCampaigns.find(c=>c.id===id);if(!c)return;let d=document.getElementById('campaignDialog');if(!d){d=document.createElement('dialog');d.id='campaignDialog';document.body.append(d);d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{document.body.classList.remove('campaign-modal-open');campaignOpener?.focus()});}d.innerHTML=`<button class="campaign-close" aria-label="Close offer">×</button><div class="campaign-dialog-grid"><div class="dialog-poster"><img src="${window.uniAsset('assets/'+c.image)}" alt="Original ${c.brand} ${c.model} campaign poster"><a href="${c.source}" target="_blank" rel="noopener">View published campaign ${homeArrow}</a></div><div class="campaign-enquiry"><p>${c.brand}</p><h2>${c.model}</h2><p>${c.detail}</p><small>Published campaign. The team must confirm final pricing, eligibility, terms and availability.</small><div data-wix-form="campaign" data-wix-context="${JSON.stringify({offer:c.brand+' '+c.model, page:c.source}).replace(/&/g,'&amp;').replace(/&quot;/g,'&amp;quot;').replace(/"/g,'&quot;')}"></div></div></div>`;d.querySelector('.campaign-close').onclick=()=>d.close();document.body.classList.add('campaign-modal-open');d.showModal();}
+const campaignBenefits = {
+  tiguan: 'From €29,900, including a €6,000 anniversary bonus',
+  taigo: 'Up to €4,000 off eligible versions',
+  kodiaq: 'Selection Package from €32,900',
+  audiq3: 'Signature Package at €37,900',
+  raval: 'Explore the all-electric CUPRA Raval'
+};
+function openCampaign(id) {
+  const car = window.uniCampaigns.find(item => item.id === id);
+  if (!car) return;
+  campaignOpener = document.activeElement;
+  let dialog = document.getElementById('campaignDialog');
+  if (!dialog) {
+    dialog = document.createElement('dialog');
+    dialog.id = 'campaignDialog';
+    dialog.setAttribute('aria-labelledby', 'offerModel');
+    document.body.append(dialog);
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog || event.target.closest('.offer-close, .uf-success a')) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      document.body.classList.remove('campaign-modal-open');
+      campaignOpener?.focus({preventScroll:true});
+    });
+  }
+  dialog.innerHTML = `
+    <div class="offer-layout">
+      <button class="offer-close" type="button" aria-label="Close offer" autofocus>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <section class="offer-story">
+        <img src="${window.uniAsset('assets/'+car.image)}" alt="${car.brand} ${car.model} offer">
+        <div class="offer-caption">
+          <p>${car.brand}</p>
+          <h2 id="offerModel">${car.model}</h2>
+          <p>${campaignBenefits[id] || car.detail}</p>
+          <a href="${car.source}" target="_blank" rel="noopener">View campaign
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+          </a>
+        </div>
+      </section>
+      <div class="offer-body"><div data-wix-form="campaign"></div></div>
+    </div>`;
+  dialog.querySelector('[data-wix-form]').dataset.wixContext = JSON.stringify({
+    intent:"Ask about this offer", offer:car.brand+' '+car.model, page:car.source
+  });
+  document.body.classList.add('campaign-modal-open');
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
 document.addEventListener('click',e=>{const campaign=e.target.closest('[data-campaign]');if(campaign){openCampaign(campaign.dataset.campaign);return;}const scroll=e.target.closest('[data-home-scroll]');if(scroll){e.preventDefault();document.getElementById(scroll.dataset.homeScroll)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});return;}const filter=e.target.closest('[data-offer-filter]');if(filter){document.querySelectorAll('[data-offer-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===filter)));let n=0;document.querySelectorAll('#campaignGallery article').forEach(a=>{a.hidden=filter.dataset.offerFilter!=='All offers'&&a.dataset.brand!==filter.dataset.offerFilter;if(!a.hidden)n++});document.getElementById('offerCount').textContent=n+' campaign'+(n===1?'':'s');document.getElementById('campaignGallery').scrollTo({left:0,behavior:'instant'});requestAnimationFrame(updateCampaignNavigation);return;}const faq=e.target.closest('[data-faq-topic]');if(faq){document.querySelectorAll('[data-faq-topic]').forEach(b=>b.setAttribute('aria-pressed',String(b===faq)));document.getElementById('homeFaqItems').innerHTML=faqMarkup(faq.dataset.faqTopic);}const ev=e.target.closest('[data-ev-topic]');if(ev){document.querySelectorAll('[data-ev-topic]').forEach(b=>b.setAttribute('aria-pressed',String(b===ev)));const topics={daily:['Start with your routine.','Think about your daily distance, longer journeys and parking. Our team can help you explore a model that suits your needs.','Explore electric ownership','ev-ownership'],home:['Make charging part of home.','Explore installation requirements, electricity costs and compatible charging options before choosing your setup.','Learn about home charging','charging'],away:['Know where to plug in.','Find Unicars charging locations and plan charging stops around your journey.','Find a charger','chargers']};const [h,p,l,r]=topics[ev.dataset.evTopic];document.getElementById('evTopic').innerHTML=`<h3>${h}</h3><p>${p}</p><a class="home-text-link" href="#${r}">${l}${homeArrow}</a>`;}});
 function finderMatches(form){const f=new FormData(form),budget=f.get('budget');return window.uniCampaigns.filter(c=>(f.get('brand')==='any'||c.brand===f.get('brand'))&&(budget==='any'||c.price&&(budget==='over'?c.price>35000:c.price<=35000)))}
 document.addEventListener('change',e=>{const form=e.target.closest('#homeFinder');if(!form)return;const count=finderMatches(form).length;form.querySelector('.finder-submit span').textContent=count?'Show '+count+' offer'+(count===1?'':'s'):'Explore options';document.getElementById('finderResults').innerHTML=''});

@@ -44,7 +44,7 @@ test('The live schema controls required phone, email, consent and the date windo
 
 test('Owner-added fields and renamed labels render with validation and escaped content',()=>{
  const f={...schemas.contact.fields.find(f=>f.control==='textarea'),target:'owner_added',label:'<script>New label</script>',required:true};
- const ui={id:'test',definition:{hints:{}},models,search:{},month:{}};
+ const ui={id:'test',root:{dataset:{wixForm:'contact'}},definition:{hints:{}},models,search:{},month:{}};
  const html=fieldMarkup(f,{form:schemas.contact,values:{owner_added:'<img src=x onerror=alert(1)>'}},ui);
  assert.match(html,/name="owner_added"/);assert.match(html,/&lt;script&gt;New label/);assert.match(html,/&lt;img/);assert.ok(!html.includes('<script>'));
  assert.equal(escapeFormText('"<>&'),'&quot;&lt;&gt;&amp;');

@@ -5,9 +5,9 @@
   let modules;
   function load() {
     return modules ||= Promise.all([
-      import('./id3-product-core.mjs'),
+      import('./car-data.mjs'),
       import('./id3-product/assets/index-Cur0LnY2.js'),
-      import('./id3-product/assets/routes-DWs6PPHP.js'),
+      import('./car-view.mjs'),
       import('./id3-product/enhance.js')
     ]).catch(error => { modules = null; throw error; });
   }
@@ -27,7 +27,7 @@
     window.uniID3Selection = null;
     document.body.classList.remove('has-id3-product');
   };
-  window.renderUniID3 = function (route) {
+  window.renderCarPage = function (route, quote) {
     document.body.classList.add('has-id3-product');
     document.querySelector('.header')?.classList.remove('is-hidden', 'is-scrolled', 'is-on-dark');
     const request = generation;
@@ -36,6 +36,11 @@
       if (!root) return;
       try {
         const [core, runtime, page] = await load();
+        const car = await core.getCar(route);
+        if (!car) {
+          root.innerHTML='<div class="id3-load-state"><h1>This vehicle is no longer listed.</h1><a href="'+(/ehub-/.test(route)?'#available':'#cars')+'">Browse vehicles</a></div>';
+          return;
+        }
         if (request !== generation || !root.isConnected) return;
         product = root;
         const headers = ['.prototype-bar', '.header'].map(selector => document.querySelector(selector)).filter(Boolean);
@@ -52,18 +57,24 @@
         });
         const React = runtime.r();
         reactRoot = runtime.productReactDOM.createRoot(root);
-        reactRoot.render(React.createElement(page.component, { initialSelection: core.id3SelectionFromRoute(route) }));
-      } catch (error) {
-        if (request === generation && root.isConnected) root.innerHTML = '<div class="id3-load-state"><h1>The ID.3 Neo page couldn’t load.</h1><p>Please refresh, or explore the model range.</p><a class="button secondary" href="#cars">Explore vehicles</a></div>';
+        let selected = car.selected
+        function notify(v,kind){
+          if(!root.isConnected)return
+          selected=v
+          if(kind==='select'){
+            if(!car.offer)history.replaceState(history.state,'','#range-'+car.id+'?version='+encodeURIComponent(v.id))
+            return
+          }
+          const label=[car.brand,car.model,v.trim,car.offer?car.reference:''].filter(Boolean).join(' · ')
+          if(kind==='testdrive')window.startUniTestDrive(car.offer?'ehub-car-'+car.id:'smart-vehicle-'+v.id,{page:location.href,notes:'I’m interested in '+label+'.'})
+          else quote(label)
+        }
+        root.cpTest=()=>notify(selected,'testdrive')
+        reactRoot.render(React.createElement(page.createPage(car,notify)));
+      } catch (error) {console.error(error);
+        if (request === generation && root.isConnected) root.innerHTML = '<div class="id3-load-state"><h1>The vehicle page couldn’t load.</h1><p>Please refresh, or explore the model range.</p><a class="button secondary" href="#cars">Explore vehicles</a></div>';
       }
     });
-    return '<div id="id3ProductRoot" class="id3-product"><div class="id3-load-state" role="status">Preparing your ID.3 Neo…</div></div>';
+    return '<div id="id3ProductRoot" class="id3-product"><div class="id3-load-state" role="status">Loading vehicle details…</div></div>';
   };
-  window.addEventListener('unicars:id3-selection', async event => {
-    if (!product?.isConnected) return;
-    const [core] = await load();
-    if (!product?.isConnected) return;
-    const hash = '#range-' + core.ID3_MODEL + '?version=' + core.id3VersionId(event.detail);
-    history.replaceState(history.state, '', location.pathname + location.search + hash);
-  });
 })();

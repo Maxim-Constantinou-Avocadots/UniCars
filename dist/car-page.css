@@ -1,0 +1,90 @@
+#id3ProductRoot .car-content :is(h1,h2,h3,dd,strong,small,summary,.decision-selection){overflow-wrap:anywhere}
+#id3ProductRoot .car-content [hidden]{display:none!important}
+#id3ProductRoot .car-content .decision-option-grid{max-height:215px;overflow:auto;padding:2px;scroll-padding:4px}
+#id3ProductRoot .car-content .decision-option-grid label{min-width:0}
+#id3ProductRoot .car-content .decision-selection strong{white-space:normal}
+#id3ProductRoot .car-content .decision-price strong{white-space:nowrap}
+#id3ProductRoot .car-content .decision-card{max-height:calc(100dvh - var(--id3-shell-height,130px) - 96px);overflow:auto}
+#id3ProductRoot .car-content .decision-card-footer{position:sticky;bottom:0;background:#fff;z-index:2}
+#id3ProductRoot .car-content .decision-line-description:empty{display:none}
+#id3ProductRoot .car-content .car-table{overflow:auto;max-width:100%;margin:16px 0}
+#id3ProductRoot .car-content .car-table table{width:100%;border-collapse:collapse;font-size:15px}
+#id3ProductRoot .car-content .car-table :is(td,th){padding:15px 12px;text-align:left;border-bottom:1px solid #d6dde4;min-width:135px}
+#id3ProductRoot .car-content .car-equipment{padding:16px 0}
+#id3ProductRoot .car-content .car-equipment h4{font-weight:600;margin:18px 0 8px}
+#id3ProductRoot .car-content .car-equipment a{font-weight:600;display:inline-block;margin:15px 0}
+#id3ProductRoot .car-content .decision-mobile>div{min-width:0}
+#id3ProductRoot .car-content .decision-mobile span:first-child{max-width:44vw;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#id3ProductRoot .car-studio :is(#features,#warranty,#charging,.decision-context,#gallery) img{object-fit:contain;background:#fff}
+#id3ProductRoot .car-studio #overview img{object-fit:contain;mix-blend-mode:multiply}
+#id3ProductRoot .car-studio #overview .bg-hero-fade{background:linear-gradient(90deg,#f7f9fa 0%,#f7f9fa 28%,transparent 55%)}
+#id3ProductRoot .car-studio #charging .text-6xl{font-size:clamp(28px,3.8vw,60px)}
+#id3ProductRoot .car-content .decision-details-heading{gap:16px}
+#id3ProductRoot .car-content .decision-comparison select{max-width:100%}
+@media(min-width:768px){
+#id3ProductRoot .car-studio #overview img{width:61%;margin-left:auto}
+#id3ProductRoot .car-studio #overview h1{font-size:clamp(42px,4.7vw,76px)}
+#id3ProductRoot .car-studio #overview .md\:w-\[46\%\]{padding:clamp(24px,3vw,54px)}
+}
+@media(max-width:900px),(max-height:860px){
+#id3ProductRoot .car-content .decision-card{max-height:none;overflow:visible}
+#id3ProductRoot .car-content .decision-card-footer{position:static}
+}
+@media(max-width:900px){
+#id3ProductRoot .car-content .decision-layout{grid-template-columns:minmax(0,1fr)}
+#id3ProductRoot .car-content .decision-card{min-width:0;width:100%}
+#id3ProductRoot .car-content .decision-details-heading{flex-wrap:wrap}
+#id3ProductRoot .car-content .decision-details{min-width:0}
+#id3ProductRoot .car-content .decision-option-grid{max-height:295px}
+}
+#id3ProductRoot .car-content .decision-card-footer,#id3ProductRoot .car-content .decision-selection strong{color:#17232e!important}
+#id3ProductRoot .car-content .decision-card-footer{position:static;background:#f8f9fa}
+#id3ProductRoot .car-content .decision-option-grid:has(label:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#id3ProductRoot .car-content .decision-option-grid:has(label:nth-child(4)) strong{font-size:15px}
+#id3ProductRoot .car-content .decision-option-grid:has(label:nth-child(4)) label{padding:10px}
+#id3ProductRoot .car-content .decision-mobile strong{color:#17232e}
+#id3ProductRoot .car-content .decision-text-link{max-width:100%}
+#id3ProductRoot .car-content .decision-tab-content{min-width:0}
+#id3ProductRoot .car-content .decision-facts dd{overflow-wrap:anywhere}
+@media(min-width:901px) and (min-height:861px){
+#id3ProductRoot .car-content .decision-card{display:flex;flex-direction:column;overflow:hidden}
+#id3ProductRoot .car-content .decision-card-footer,#id3ProductRoot .car-content .decision-tabs{flex:none}
+#id3ProductRoot .car-content .decision-tab-content{min-height:0;overflow:auto;scrollbar-width:thin}
+}
+@media(min-width:768px) and (max-width:1100px){
+#id3ProductRoot .car-content #overview h1{font-size:44px}
+#id3ProductRoot .car-content #overview .md\:w-\[46\%\]{padding:24px}
+}
+#id3ProductRoot .car-content :is(summary,button,input,select){scroll-margin-block:calc(var(--id3-shell-height,130px) + 84px) 90px}
+#id3ProductRoot .car-content .decision-option-grid input{scroll-margin:4px}
+
+/* Responsive version choices: full labels, no nested scrolling. */
+#id3ProductRoot .car-content .decision-option-grid{max-height:none;overflow:visible;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))!important;gap:10px}
+#id3ProductRoot .car-content .decision-option-grid label{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px!important;height:100%;min-height:84px;white-space:normal}
+#id3ProductRoot .car-content .decision-option-grid label strong{font-size:15px!important;line-height:1.35;overflow-wrap:normal;word-break:normal}
+#id3ProductRoot .car-content .decision-option-grid label small{font-size:13px;line-height:1.4;margin-top:auto}
+/* Pin the shared configurator within its story column. */
+@media(min-width:901px){
+ #id3ProductRoot .car-content .decision-card{
+  position:sticky;align-self:start;top:calc(var(--id3-shell-height,130px) + 84px);
+  display:flex;flex-direction:column;min-height:0;
+  max-height:calc(100dvh - var(--id3-shell-height,130px) - 100px);
+  overflow:hidden;
+ }
+ #id3ProductRoot .car-content .decision-card :is(.decision-tabs,.decision-card-footer){flex:none}
+ #id3ProductRoot .car-content .decision-card .decision-tab-content{min-height:0;overflow:auto;scrollbar-width:thin}
+}
+@media(min-width:901px) and (max-height:900px){
+ #id3ProductRoot .car-content .decision-card-footer{padding:12px 20px!important}
+ #id3ProductRoot .car-content .decision-selection{margin-bottom:10px}
+ #id3ProductRoot .car-content .decision-card-footer>p{margin-top:7px;line-height:1.35}
+ #id3ProductRoot .car-content .decision-tabs{margin-top:12px}
+ #id3ProductRoot .car-content .decision-tab-content{padding-block:16px}
+}
+@media(min-width:901px) and (max-height:640px){
+ #id3ProductRoot .car-content .decision-card{display:block;overflow:auto;scrollbar-width:thin}
+ #id3ProductRoot .car-content .decision-card .decision-tab-content{overflow:visible}
+}
+@media(min-width:901px) and (max-height:440px){
+ #id3ProductRoot .car-content .decision-card{position:static;max-height:none;overflow:visible}
+}

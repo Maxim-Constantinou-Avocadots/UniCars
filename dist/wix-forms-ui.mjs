@@ -8,7 +8,7 @@ const button = (text, action, secondary=false, name='arrow') => `<button type="$
 let resources;
 const mounted = new Map();
 async function loadResources() {
-  return resources ||= Promise.all(['wix-forms','vehicle-library','ehub'].map(name => fetch(`data/${name}.json`).then(r => {if(!r.ok)throw Error('Form setup could not load.');return r.json();}))).then(([config, library, stock]) => ({
+  return resources ||= Promise.all(['wix-forms','vehicle-library','ehub'].map(name => name==='vehicle-library' ? import('./car-data.mjs').then(m=>m.range()).then(models=>({models})).catch(()=>({models:[]})) : name==='ehub' ? import('./stock.mjs').then(m=>m.stock()).catch(()=>({models:[]})) : fetch(`data/${name}.json`).then(r => {if(!r.ok)throw Error('Form setup could not load.');return r.json();}))).then(([config, library, stock]) => ({
     config,
     models:[...library.models,...stock.models.map(m=>({...m,id:'offer-'+m.id,model:m.displayModel||m.model,offer:true}))],
   })).catch(error => {resources=null;throw error;});
@@ -31,6 +31,10 @@ export function contextPrefills(form, definition, context, models) {
     if(selected&&hint.role==='brand')value=selected.brand;
     if(selected&&hint.role==='model'&&hint.brand===selected.brand)value=selected.id;
     if(value==null)continue;
+    if(selected?.offer&&hint.role==='model'&&hint.brand===selected.brand&&!field.choices.some(c=>c.value===value)){
+      const range=models.find(m=>!m.offer&&m.brand===selected.brand&&m.model.toLowerCase()===selected.model.toLowerCase()&&field.choices.some(c=>c.value===m.id));
+      if(range)value=range.id;
+    }
     if(field.choices.length&&!field.choices.some(c=>c.value===value))continue;
     values[field.target]=value;
   }
@@ -42,11 +46,15 @@ export function fieldMarkup(field, state, ui) {
   const value=state.values[field.target], hint=ui.definition.hints[field.target]||{}, v=field.validation||{}, id=ui.id+'-'+field.target;
   const attrs=`id="${id}" name="${e(field.target)}" aria-required="${field.required?'true':'false'}" ${field.readOnly?'disabled':''} aria-describedby="${id}-description ${id}-error"`;
   // The originating page is submission context, not a question for the visitor.
-  if(hint.role==='page')return `<div class="uf-context" hidden><input type="hidden" id="${id}" name="${e(field.target)}" value="${e(value)}"></div>`;
+  if(hint.role==='page'||(ui.root.dataset.wixForm==='campaign'&&hint.role==='offer'&&value))return `<div class="uf-context" hidden><input type="hidden" id="${id}" name="${e(field.target)}" value="${e(value)}"></div>`;
   const required=field.required?(state.form.requiredIndicator==='NONE'?'':state.form.requiredIndicator==='TEXT'?' (required)':' *'):'';
   const title=`<label class="uf-label ${field.showLabel?'':'uf-sr'}" for="${id}">${e(field.label+required)}</label>`;
   let control='';
-  const choices=field.choices.concat(field.otherOption?[{value:'__uf_other__',label:field.otherOption.label}]:[]);
+  const choices=field.choices.filter(c=>hint.role!=='model'||!String(c.value).startsWith('offer-')||ui.models.some(m=>m.id===c.value&&m.brand===hint.brand)).map(c=>{
+    if(hint.role!=='model')return c;
+    const offer=ui.models.find(m=>m.offer&&m.id===c.value);
+    return offer?{...c,label:[offer.model,offer.trim,offer.reference].filter(Boolean).join(' · '),imageUrl:offer.images[0].src}:c;
+  }).concat(field.otherOption?[{value:'__uf_other__',label:field.otherOption.label}]:[]);
   if(['radio','checkboxGroup','tags'].includes(field.control)){
     const style=hint.role==='brand'?'uf-brands':hint.role==='model'?'uf-models':hint.role==='showroom'?'uf-showrooms':'uf-options';
     const query=ui.search[field.target]||'',shown=hint.role==='model'?choices.filter(c=>c.label.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase().includes(query.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase())):choices;
@@ -139,6 +147,50 @@ async function mount(root){
   }catch(error){if(root.isConnected)root.innerHTML=`<p class="uf-error" role="alert">The form could not load. Please try again, or <a href="tel:+35722204222">call +357 22 204 222</a>.</p>`;}
 }
 
+function arrangeOffer(root) {
+  const form = root.querySelector('.uf-form');
+  const heading = form.querySelector('.uf-heading');
+  heading.innerHTML = '<h3>How can we help?</h3>';
+  const fields = form.querySelector('.uf-fields');
+  const intent = fields.querySelector('.uf-role-intent');
+  const choices = intent.querySelector('.uf-options');
+  choices.setAttribute('role','radiogroup');
+  choices.setAttribute('aria-label','What would you like to do?');
+  const labels = choices.querySelectorAll('strong');
+  labels[0].textContent = 'Offer details';
+  labels[1].textContent = 'Test drive';
+  const hint = document.createElement('p');
+  hint.className = 'offer-hint';
+  intent.after(hint);
+  const optional = document.createElement('details');
+  optional.className = 'offer-extra';
+  optional.innerHTML = '<summary>Add a city or message <span>(optional)</span></summary>';
+  fields.querySelector('.uf-role-consent').before(optional);
+  for (const role of ['city','message']) {
+    const field = fields.querySelector('.uf-role-'+role);
+    if (field && !field.querySelector('[aria-required=true]')) optional.append(field);
+  }
+  const phone = fields.querySelector('.uf-role-phone');
+  if (phone && !phone.querySelector('[aria-required=true]')) {
+    phone.querySelector('.uf-label').textContent = 'Phone (optional)';
+  }
+  const name = fields.querySelector('.uf-role-name input');
+  if (name) name.autocomplete = 'name';
+  form.querySelector('.uf-data-note').textContent = 'Unicars will confirm the final price, eligibility and availability.';
+}
+
+function updateOffer(root, loading) {
+  const drive = root.querySelectorAll('.uf-role-intent input')[1]?.checked;
+  const hint = root.querySelector('.offer-hint');
+  const text = drive ? 'Our team will contact you to agree on a showroom and time.' :
+    'Our team will contact you with pricing and available versions.';
+  if (hint.textContent !== text) hint.textContent = text;
+  if (!loading) root.querySelector('[type=submit] span').textContent =
+    drive ? 'Request a test drive' : 'Get offer details';
+  const optional = root.querySelector('.offer-extra');
+  if (optional.querySelector('[aria-invalid=true]')) optional.open = true;
+}
+
 function render(state,ui){
   const {root,store}=ui;if(!root.isConnected)return;
   if(state.form&&ui.seeded<2){ui.seeded++;store.setValues({...state.values,...contextPrefills(state.form,ui.definition,ui.context,ui.models)});return;}
@@ -153,6 +205,7 @@ function render(state,ui){
     const progress=form.steps.length>1?`<nav class="uf-progress" aria-label="Request progress">${form.steps.map((s,i)=>`<button type="button" data-uf-step="${i}" ${i>ui.furthest?'disabled':''} ${i===state.step?'aria-current="step"':''}><span>${i<state.step?icon('check'):i+1}</span><strong>${e(s.name||'Step '+(i+1))}</strong></button>`).join('')}</nav>`:'';
     const review=fields.length===0&&form.steps.length>1?`<div class="uf-review">${form.steps.slice(0,state.step).map((s,i)=>`<section><header><h3>${e(s.name||'Your details')}</h3><button type="button" class="button secondary uf-edit" data-uf-step="${i}">Edit<span class="action-icon">${icon('arrow')}</span></button></header><dl>${form.fields.filter(f=>f.stepId===s.id).map(f=>`<div><dt>${e(f.label)}</dt><dd>${e(Array.isArray(state.values[f.target])?state.values[f.target].map(x=>choiceLabel(f,x)).join(', '):f.control==='checkbox'?(state.values[f.target]?'Agreed':'Not selected'):choiceLabel(f,state.values[f.target])||'Not provided')}</dd></div>`).join('')}</dl></section>`).join('')}</div>`:'';
     root.innerHTML=`${progress}<form class="uf-form" novalidate><header class="uf-heading"><p>${form.steps.length>1?'STEP '+(state.step+1)+' OF '+form.steps.length:'LET’S MAKE THE INTRODUCTION'}</p><h2 class="uf-step-title" tabindex="-1">${e(step.name||(root.dataset.wixForm==='newsletter'?'Stay in the loop.':root.dataset.wixForm==='feedback'?'We’re listening.':'Tell us a little more.'))}</h2>${root.dataset.wixForm==='testDrive'?'<span>Your preferred car and appointment are subject to confirmation.</span>':''}</header><div class="uf-fields">${fields.map(f=>fieldMarkup(f,state,ui)).join('')}</div>${review}<p class="uf-form-error uf-error" role="alert"></p><div class="uf-actions">${state.step>0?button(form.previousText||'Back','back',true,'back'):''}${button(state.step<form.steps.length-1?form.nextText||'Continue':form.submitText||'Send enquiry','submit')}</div><p class="uf-data-note">Your details will be sent securely to Unicars to handle this request.</p></form>`;
+    if(root.dataset.wixForm==='campaign') arrangeOffer(root);
     restoreFocus(root,saved);
   }
   root.setAttribute('aria-busy',String(state.loading));
@@ -160,6 +213,7 @@ function render(state,ui){
   root.querySelectorAll('[name]').forEach(input=>{const invalid=!!state.errors[input.name];input.setAttribute('aria-invalid',String(invalid));if(invalid)input.setAttribute('aria-describedby',ui.id+'-'+input.name+'-error');});
   const error=root.querySelector('.uf-form-error');error.textContent=state.errors[FORM_ERROR]||'';error.hidden=!error.textContent;
   const submit=root.querySelector('[type=submit]');submit.disabled=state.loading;submit.querySelector('span').textContent=state.loading?'Sending…':state.step<form.steps.length-1?form.nextText||'Continue':form.submitText||'Send enquiry';
+  if(root.dataset.wixForm==='campaign') updateOffer(root,state.loading);
   const modelField=form.fields.find(f=>ui.definition.hints[f.target]?.role==='model'&&state.values[f.target]);
   const model=modelField&&ui.models.find(m=>m.id===state.values[modelField.target]);
   const selection=root.closest('.td-layout')?.querySelector('[data-uf-selection]');

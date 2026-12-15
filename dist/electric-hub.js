@@ -1,6 +1,6 @@
 (() => {
   // Electric mobility hub (#electric-hub). Built on the support-page design system.
-  // Model list and prices come from data/vehicle-library.json (published price lists).
+  // Model list and prices come from the Wix CMS (Car Pages and Car Versions).
   // Charging and after-sales facts: Unicars EV charging FAQ, workshop and After-Sales Hub pages.
   const svg=path=>`<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
   const icons={
@@ -69,13 +69,13 @@
 
   function load(){
     if(models)return Promise.resolve(models);
-    loading=loading||fetch('data/vehicle-library.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>(models=electricModels(d))).catch(()=>{loading=null;const t=document.getElementById('evhRail');if(t)t.innerHTML='<div class="evh-rail-loading">The electric range couldn’t load. <a href="#electric">Open the model library</a>.</div>';});
+    loading=loading||import('./car-data.mjs').then(m=>m.range()).then(d=>(models=electricModels({models:d}))).catch(()=>{loading=null;const t=document.getElementById('evhRail');if(t)t.innerHTML='<div class="evh-rail-loading">The electric range couldn’t load. <a href="#electric">Open the model library</a>.</div>';});
     return loading;
   }
 
   function render(){
     const path=[
-      ['car','01','Choose your electric car','Compare 23 electric models across Volkswagen, Škoda, CUPRA and Audi, with published prices and price lists.','#electric','Explore electric cars'],
+      ['car','01','Choose your electric car','Compare the electric models across Volkswagen, Škoda, CUPRA and Audi, with published prices and price lists.','#electric','Explore electric cars'],
       ['home','02','Plan your charging','How home, public AC and DC fast charging work, and how fast your car can charge.','#charging','Read the charging guide'],
       ['pin','03','Charge on the go','Find chargers at hotels, malls and marinas across Cyprus, plus our DC hubs in Nicosia.','#chargers','Find a charger']
     ];

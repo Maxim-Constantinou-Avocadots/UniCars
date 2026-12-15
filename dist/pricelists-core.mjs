@@ -16,3 +16,20 @@ export function filterPriceLists(models, input = {}) {
     state.sort === 'price-high' ? (b.price ?? -Infinity) - (a.price ?? -Infinity) || a.order - b.order :
     state.sort === 'name' ? `${a.brand} ${a.model}`.localeCompare(`${b.brand} ${b.model}`) : a.order - b.order);
 }
+
+// The CMS decides which models are listed and their price and PDF. The stored list adds the issue
+// date and file size, but only while the CMS still points at that same PDF.
+export function livePriceLists(stored, cars) {
+  const asset = path => globalThis.window?.uniAsset?.(path) || path;
+  return cars.map((car, index) => {
+    const known = stored.find(model => model.id === car.id) || {};
+    const same = known.document && asset(known.document) === car.document;
+    return {
+      ...known, id:car.id, brand:car.brand, model:car.model, body:car.body, price:car.price,
+      category:/^(van|mpv|pick-up)$/i.test(car.body) ? 'vans' : 'cars', sourceTitle:car.title,
+      image:car.images[0].src, document:car.document, order:index,
+      issued:same ? known.issued : '', documentBytes:same ? known.documentBytes : null,
+      dateNeedsConfirmation:!!(same && known.dateNeedsConfirmation)
+    };
+  });
+}

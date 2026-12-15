@@ -79,7 +79,7 @@ The generated `wix-site.zip` has `index.html` at its root. Publish that ZIP to s
 
 When an asset changes, upload the original replacement to Wix Media and update its URL and source SHA-256 in `wix/media-map.json`. The build rejects missing/stale mappings and enforces Wix static hosting limits. If the all-PDF archive changes, upload the reconstructed archive and update `archiveUrl` and `archiveSha256` in `wix/site.json`.
 
-Wix Forms is connected. The catalogue remains a static snapshot; a live inventory feed, CMS and LLM are not connected. Visual browser QA was unavailable during migration; automated source, build and published-file verification are separate from visual review.
+Wix Forms and the Wix CMS are connected. Car pages, listings and prices are edited in the CMS: see `CMS-CARS.md`. A live inventory feed and LLM are not connected. Visual browser QA was unavailable during migration; automated source, build and published-file verification are separate from visual review.
 
 The retained `.openai/hosting.json` identifies the existing Site. It contains no credentials. Do not add API keys or tokens to Git; use runtime environment variables for a future production integration.
 

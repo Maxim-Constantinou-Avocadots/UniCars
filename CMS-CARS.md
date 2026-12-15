@@ -1,0 +1,40 @@
+# Cars in the Wix CMS
+
+Every car page, listing, count and starting price on the site is read from the Wix CMS when a visitor opens the page. Edit a record, save, refresh the site: no code, no deployment.
+
+Open https://manage.wix.com/dashboard/7f793d65-03fd-425a-a784-58a0d3f114f0/database
+
+| Collection | What it holds | Product page |
+| --- | --- | --- |
+| **Car Pages** | One record per model from the price-list page | Product Page A (`#range-<model key>`) |
+| **Car Versions** | One record per version and price. Linked to its car by *Model key* | Product Page A, version selector |
+| **e-Hub Cars** | One record per individual e-Hub car | Product Page B (`#ehub-car-<handle>`) |
+
+A car's collection decides its product page. The rule lives in `dist/product-pages.js`. Product Page B is not designed yet, so e-Hub cars borrow the Page A layout until `renderProductPageB` is replaced.
+
+## Everyday edits
+
+- **Change anything:** edit the field and save.
+- **Hide a car:** untick *Show on website*. **Remove it for good:** delete the record.
+- **Photos and PDFs:** click the field and pick from, or upload to, the Media Manager. In *Gallery*, each photo's Title is the tab (Exterior, Interior or Detail) and its Description is the caption.
+- **Empty field:** the page uses a general text in its place, so a new car can start with just the basics.
+
+## Add a car to Product Page A
+
+1. Car Pages: fill in Title, Brand, Model, Model key (for example `audi-a6-allroad`, unique, no spaces), Body style, Hero photo, Price list PDF, and tick *Show on website*.
+2. Car Versions: add at least one record with the same Model key, a Version name and a Price, and tick *Show on website*. A car with no priced version stays hidden.
+
+## Add an e-Hub car
+
+Fill in Title, Brand, Model, Version, Offer price, Photo and Web address name, set Status to `active` and tick *Show on website*.
+
+## Fields with several entries
+
+One entry per line, parts separated by ` | `. The format is shown in each field's name and description.
+
+## For developers
+
+- `dist/car-data.mjs` reads Car Pages and Car Versions; `dist/stock.mjs` reads e-Hub Cars; `dist/cms-values.mjs` converts CMS values (photos, PDFs, free-typed brands and engine types).
+- `dist/data/vehicle-library.json`, `ehub.json` and `vehicles.json` are the original import snapshots. They no longer drive any car page or listing. Do not edit cars there.
+- `data-imports/cms-backup-2026-12-15/` holds all records as they were before photo and PDF fields became pickers.
+- `dist/car-view.mjs` is the compiled Product Page A template. It was recovered from the live site on 15 December 2026; its uncompiled source is not in this repository.

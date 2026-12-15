@@ -1,0 +1,1782 @@
+[
+ {
+  "feature3Image": "https://cdn.skoda-storyboard.com/2026/08/105_Skoda_Epiq_First_Edition_04d19855-1440x960.jpg",
+  "feature2Label": "Interior",
+  "rangeKm": 436,
+  "feature1Label": "Electric drive",
+  "dcMinutes": 24,
+  "feature1Image": "https://cdn.skoda-storyboard.com/2026/08/076_Skoda_Epiq_First_Edition_4c760b02-1440x960.jpg",
+  "feature2List": "Loft upholstery and ambient lighting\nDAB radio and USB-C connectivity\nHeated front seats and steering wheel on Selection",
+  "heroImage": "https://cdn.skoda-storyboard.com/2026/08/063_Skoda_Epiq_ae699490-1440x960.jpg",
+  "warrantyImage": "https://cdn.skoda-storyboard.com/2026/08/012_Skoda_Epiq_ac7d025b-1440x960.jpg",
+  "chargingOptions": "Home wallbox | Up to 11 kW AC | Charging at home | At 11 kW, allow around 4 hours for a full charge on the Epiq 40 and 5 hours 30 minutes on the Epiq 55. | 11\nPublic AC charging | Up to 11 kW AC | Mode 3 charging cable included | Both trims include a 16 A Mode 3 cable for compatible AC charging points. Charging speed depends on the available power. | 11\nDC rapid charging | Up to 105 kW | From 10% to 80% in 23–24 minutes | The Epiq 40 takes around 23 minutes at up to 88 kW. The Epiq 55 takes around 24 minutes at up to 105 kW under ideal conditions. | 105",
+  "priceNote": "November 2026 Unicars prices include 19% VAT, registration and road tax. Prices and equipment may change.",
+  "included": "Mode 3 charging cable (16 A)\nLED headlights and rear lights\nAdaptive cruise control\n13-inch infotainment with wireless smartphone integration\nBlack roof rails and front and rear floor mats",
+  "model": "Epiq",
+  "faqs": "How much does the Škoda Epiq cost in Cyprus? | The Epiq 40 Essence starts at €27,900. The 40 Selection costs €29,900 and the 55 Selection costs €36,500. November 2026 prices include 19% VAT, registration and road tax.\nWhich battery should I choose? | The Epiq 40 has 37 kWh of usable capacity and 327 km of combined WLTP range. The 55 has 52 kWh and 436 km. Actual range varies with equipment, weather and driving style.\nWhat does Selection add? | Selection adds 18-inch alloy wheels, heated front seats, dual-zone climate control, a reversing camera and wireless phone charging. The Epiq 55 comes in Selection only.\nHow long does a full charge take at home? | With an 11 kW wallbox, allow around four hours for the 40 or five and a half hours for the 55.\nIs First Edition a separate version? | First Edition is an optional package for the Epiq 55 Selection only. See the price list for equipment and ordering conditions.\nWhat cover comes with the battery? | The high-voltage battery warranty runs for eight years or 160,000 km, whichever comes first. Ask Unicars for full terms.",
+  "feature2Image": "https://cdn.skoda-storyboard.com/2026/08/068_Skoda_Epiq_5ae5f3e2-1440x960.jpg",
+  "description": "Choose the Epiq 40 for 327 km of combined WLTP range or the Epiq 55 for longer journeys. Both come with adaptive cruise control and a 13-inch touchscreen.",
+  "_id": "c0561e56-8591-497f-a439-89c655fed8e6",
+  "_createdDate": {
+   "$date": "2026-12-14T13:14:29.535Z"
+  },
+  "published": true,
+  "priceList": "https://www.unicars.com/gr/docs/pl/epiq.pdf",
+  "warranty": "5 years | Vehicle warranty up to 100,000 km\n8 years | High-voltage battery warranty up to 160,000 km\n5 years | 24-hour roadside assistance\n12 years | Anti-corrosion warranty\n3 years | Paintwork warranty",
+  "feature3List": "Adaptive cruise control\nFront cross-traffic assist\nLED headlights with high-beam control",
+  "closingImage": "https://cdn.skoda-storyboard.com/2026/08/021_Skoda_Epiq__Skoda_Epiq_First_Edition_cb1d88fe-1440x960.jpg",
+  "feature3Title": "A clearer view when reversing",
+  "feature3Text": "Rear parking sensors come as standard. Selection adds front sensors, a reversing camera and folding mirrors that lower the passenger-side mirror when reversing.",
+  "_updatedDate": {
+   "$date": "2026-12-14T13:14:29.535Z"
+  },
+  "feature1List": "Epiq 40 · 99 kW (135 PS) · 0–100 km/h in 9.9 s\nEpiq 55 · 155 kW (211 PS) · 0–100 km/h in 7.1 s\nTop speed of 160 km/h on both versions",
+  "brand": "Škoda",
+  "heroAlt": "White Škoda Epiq driving through an Alpine valley",
+  "gallery": "https://cdn.skoda-storyboard.com/2026/08/001_Skoda_Epiq_3d05a69d-1440x960.jpg | Exterior | Škoda Epiq in white, front three-quarter view\nhttps://cdn.skoda-storyboard.com/2026/08/025_Skoda_Epiq_bc2b887a-1440x960.jpg | Exterior | Epiq side profile with black roof rails\nhttps://cdn.skoda-storyboard.com/2026/08/008_Skoda_Epiq_4d9cbd0e-1440x960.jpg | Exterior | Rear lights and tailgate\nhttps://cdn.skoda-storyboard.com/2026/08/068_Skoda_Epiq_5ae5f3e2-1440x960.jpg | Interior | Front sports seats and centre console\nhttps://cdn.skoda-storyboard.com/2026/08/119_Skoda_Epiq_a7ac5516-1440x960.jpg | Interior | 13-inch infotainment display\nhttps://cdn.skoda-storyboard.com/2026/08/070_Skoda_Epiq_0d950462-1440x960.jpg | Interior | Rear bench with split-folding backrest\nhttps://cdn.skoda-storyboard.com/2026/08/112_Skoda_Epiq_7762f19a-1440x960.jpg | Exterior | Red Škoda Epiq on a mountain road\nhttps://cdn.skoda-storyboard.com/2026/08/004_Skoda_Epiq_96e03da0-1440x960.jpg | Detail | LED headlamp and front grille",
+  "modelKey": "skoda-epiq",
+  "feature1Title": "327 km or 436 km of range",
+  "feature3Label": "Driver assistance",
+  "feature1Text": "The Epiq 40 delivers 264 Nm of torque. The Epiq 55 raises that to 290 Nm and reaches 100 km/h from rest in 7.1 seconds.",
+  "feature2Title": "A 13-inch screen on every Epiq",
+  "drivingTitle": "How far can you go on one charge?",
+  "drivingImage": "https://cdn.skoda-storyboard.com/2026/08/058_Skoda_Epiq_c7d758b6-1440x960.jpg",
+  "sortOrder": 46.5,
+  "eyebrow": "Škoda · Compact electric SUV",
+  "intro": "Two batteries. Up to 436 km on a charge.",
+  "drivingText": "The Epiq 40 pairs a 37 kWh LFP battery with 327 km of combined WLTP range. The Epiq 55 adds 109 km with a 52 kWh NMC battery. Both are rated at 13.8 kWh/100 km. Speed, weather and equipment affect real-world range.",
+  "equipment": "Wheels | 17-inch GUAN steel | 18-inch PLOVER alloy\nClimate control | Single-zone | Dual-zone\nParking | Rear sensors | Front and rear sensors, reversing camera\nFront seats | Sports comfort | Heated sports comfort\nSteering wheel | Multifunction | Heated multifunction\nWindows | Standard | Tinted rear windows\nMirrors | Heated and adjustable | Heated, adjustable and power-folding\nKeyless access | Keyless Go | Keyless Advanced and Digital Key\nAudio | Front speakers | Front and rear speakers\nPhone charging | USB-C | USB-C and wireless charging\nBidirectional charging | AC preparation only | AC and DC",
+  "dcPower": 105,
+  "bodyStyle": "SUV",
+  "feature2Text": "Connect your phone wirelessly for maps and music. Both trims include height-adjustable sports seats and a split-folding rear backrest.",
+  "title": "Škoda Epiq",
+  "storyImage": "https://cdn.skoda-storyboard.com/2026/08/051_Skoda_Epiq_d11b5688-1440x961.jpg",
+  "imageFit": "cover"
+ },
+ {
+  "feature3Image": "https://assets.volkswagen.com/is/image/volkswagenag/golf-keyless-access-16x9-2500x1406?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTE0MDYmaGVpPTE0MDYmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmYWIyOQ==",
+  "feature2Label": "Interior",
+  "feature1Label": "Hybrid driving",
+  "feature1Image": "https://assets.volkswagen.com/is/image/volkswagenag/golf-image-02-16x9-2500x1406?Zm10PXdlYnAtYWxwaGEmcWx0PTc5JndpZD0xOTIwJmJmYz1vZmYmYzQ5Nw==",
+  "feature2List": "Wireless phone charging\nDAB+ digital radio\n10 ambient colours on Life, 30 on Style, R-Line and GTE",
+  "heroImage": "https://uploads.vw-mms.de/system/production/images/vwn/083/006/images/6292c8d5e11ae74b332bac8ac40e419a0d019cee/DB2024AU01745_web_1600.jpg",
+  "warrantyImage": "https://assets.volkswagen.com/is/image/volkswagenag/golf-image-05-16x9-2500x1406?Zm10PXdlYnAtYWxwaGEmcWx0PTc5JndpZD0xMjgwJmJmYz1vZmYmNzU0YQ==",
+  "priceNote": "December 2026 Unicars prices include 19% VAT, registration and road tax. Prices and equipment may change.",
+  "included": "12.9-inch touchscreen and Digital Cockpit Pro\nWireless Apple CarPlay and Android Auto\nAdaptive cruise control\nFront and rear parking sensors with reversing camera\nPower-folding heated mirrors",
+  "model": "Golf",
+  "faqs": "How much does the Golf cost in Cyprus? | The Golf Life 1.5 eTSI with 116 PS starts at €27,500. Prices include 19% VAT, registration and road tax, according to the December 2026 Unicars price list.\nWhich Golf hybrids need plugging in? | The eTSI mild hybrid and full hybrid need no external charging. The eHybrid and GTE can be plugged in to make the most of electric driving.\nHow far can the Golf drive on electricity? | Volkswagen lists 132–142 km for the eHybrid and 131 km for the GTE. Actual range depends on equipment, speed and driving conditions.\nHow long does charging take? | Both plug-in models take around 2 hours 30 minutes for a full charge at 11 kW AC, or 12 hours at 2.3 kW. At up to 40 kW DC, charging from 10% to 80% takes around 26 minutes.\nWhich Golf has four-wheel drive? | The 204 PS Golf 2.0 TSI R-Line has 4MOTION all-wheel drive and a DSG gearbox.\nWhich versions have battery cover? | The high-voltage battery on the full hybrid, eHybrid and GTE is covered for eight years or 160,000 km, whichever comes first.",
+  "feature2Image": "https://assets.volkswagen.com/is/image/volkswagenag/GL6245_Golf_interior_co-driver_view_at_HMI_16-9-1?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTEwODAmaGVpPTEwODAmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmNmIyMQ==",
+  "description": "Choose from 12 versions. Every Golf includes a 12.9-inch touchscreen, adaptive cruise control and a reversing camera.",
+  "_id": "8aa940be-19a3-4f96-8737-b2a13e2b9dc7",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.057Z"
+  },
+  "published": true,
+  "priceList": "https://www.unicars.com/gr/docs/pl/newgolf.pdf",
+  "warranty": "5 years | Vehicle warranty up to 100,000 km\n5 years | Roadside assistance\n8 years | High-voltage battery up to 160,000 km on HEV, PHEV and GTE only\n12 years | Anti-corrosion warranty\n3 years | Paintwork warranty",
+  "feature3List": "Adaptive cruise control\nLane Assist and Side Assist\nRear Traffic Alert and exit warning",
+  "closingImage": "https://assets.volkswagen.com/is/image/volkswagenag/golf-fleet-company-cars-16x9-2500x1406-1?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTEyODAmaGVpPTc2OCZhbGlnbj0wLjAwLDAuMDAmYmZjPW9mZiZlYTYz",
+  "feature3Title": "A better view when parking",
+  "feature3Text": "Every Golf pairs a reversing camera with front and rear parking sensors. Style and GTE add Park Assist Plus with a memory function.",
+  "_updatedDate": {
+   "$date": "2026-12-14T14:03:32.407Z"
+  },
+  "feature1List": "Full hybrid · 136 or 170 PS\nPlug-in hybrids · 19.7 kWh usable battery\n11 kW AC · around 2 hours 30 minutes from 0 to 100%\n40 kW DC · around 26 minutes from 10 to 80%",
+  "brand": "Volkswagen",
+  "heroAlt": "White Volkswagen Golf eHybrid on a country road",
+  "gallery": "https://assets.volkswagen.com/is/image/volkswagenag/golf-image-02-16x9-2500x1406?Zm10PXdlYnAtYWxwaGEmcWx0PTc5JndpZD0xOTIwJmJmYz1vZmYmYzQ5Nw== | Exterior | Volkswagen Golf in white on a city street\nhttps://assets.volkswagen.com/is/image/volkswagenag/golf-image-05-16x9-2500x1406?Zm10PXdlYnAtYWxwaGEmcWx0PTc5JndpZD0xMjgwJmJmYz1vZmYmNzU0YQ== | Exterior | Rear three-quarter view of the Golf\nhttps://assets.volkswagen.com/is/image/volkswagenag/GL6245_Golf_interior_co-driver_view_at_HMI_16-9-1?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTEwODAmaGVpPTEwODAmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmNmIyMQ== | Interior | Golf cockpit with central touchscreen\nhttps://assets.volkswagen.com/is/image/volkswagenag/new_cars-new_golf-interior-GL6293_interior_seats_16-9?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTEwODAmaGVpPTEwODAmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmNmIyMQ== | Interior | Front sports seats and rear bench\nhttps://assets.volkswagen.com/is/image/volkswagenag/golf-image-04-16x9-2500x1406?Zm10PXdlYnAtYWxwaGEmcWx0PTc5JndpZD0xMjgwJmJmYz1vZmYmNzU0YQ== | Interior | Multifunction steering wheel\nhttps://assets.volkswagen.com/is/image/volkswagenag/GL6435_Golf_exterieur_IQ-Light_1-1-1?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTEwODAmaGVpPTEwODAmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmNmIyMQ== | Detail | IQ.LIGHT LED matrix headlight\nhttps://assets.volkswagen.com/is/image/volkswagenag/golf-keyless-access-16x9-2500x1406?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTE0MDYmaGVpPTE0MDYmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmYWIyOQ== | Detail | Golf tailgate and rear lighting\nhttps://uploads.vw-mms.de/system/production/images/vwn/083/006/images/6292c8d5e11ae74b332bac8ac40e419a0d019cee/DB2024AU01745_web_1600.jpg | Exterior | Golf eHybrid on the road",
+  "modelKey": "volkswagen-golf",
+  "feature1Title": "With or without a plug",
+  "feature3Label": "Driver assistance",
+  "feature1Text": "The full hybrid charges as you drive. If you can plug in regularly, the 204 PS eHybrid offers 132–142 km of electric range. The 272 PS GTE offers 131 km.",
+  "feature2Title": "Your maps and music, wirelessly",
+  "drivingTitle": "How much fuel does the Golf use?",
+  "drivingImage": "https://assets.volkswagen.com/is/image/volkswagenag/golf-two-drive-systems-1x1-1254x1254?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTEyNTQmaGVpPTEyNTQmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmMjBiNQ==",
+  "sortOrder": 0,
+  "eyebrow": "Volkswagen · Golf",
+  "intro": "From the 116 PS eTSI to the 272 PS GTE.",
+  "drivingText": "The 136 PS full hybrid uses 4.5 L/100 km on the combined WLTP cycle. The 204 PS 4MOTION uses 6.9 L/100 km. For plug-in models, fuel use depends on how often you charge. The fuel calculator excludes electricity costs.",
+  "equipment": "Headlights | LED | LED Plus | LED Plus | IQ.LIGHT LED matrix\nFront seats | Comfort | Sports comfort | Premium sports | Premium sports\nHeated front seats | No | Yes | Yes | Yes\nSteering wheel | Multifunction | Heated multifunction | Sports | Sports\nAmbient lighting | 10 colours | 30 colours | 30 colours | 30 colours\nPark Assist Plus with memory | No | Yes | No | Yes\nRear camera | Standard | Standard | Standard | Standard\nDigital Cockpit Pro | Standard | Standard | Standard | Standard\nRear lights | LED | LED | LED | 3D LED with dynamic indicators",
+  "bodyStyle": "Hatchback",
+  "feature2Text": "Connect your phone through Apple CarPlay or Android Auto. Keep navigation on the 12.9-inch display and choose the information you want behind the wheel in Digital Cockpit Pro.",
+  "title": "Volkswagen Golf",
+  "storyImage": "https://assets.volkswagen.com/is/image/volkswagenag/golf-enhanced-performance-16x9-2500x1406?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTE0MDYmaGVpPTE0MDYmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmYWIyOQ==",
+  "imageFit": "cover"
+ },
+ {
+  "feature3Image": "https://uploads.vw-mms.de/system/production/images/vwn/080/746/images/52f5bdf56ffecc4befadf939bfc9524ce6abf43a/DB2023AU01463_web_1600.jpg",
+  "feature2Label": "Interior",
+  "feature1Label": "Performance",
+  "feature1Image": "https://uploads.vw-mms.de/system/production/images/vwn/082/002/images/5272709c0b381c21c4c2d356b8a759a0e8b96ec5/DB2024AU00845_web_1600.jpg",
+  "feature2List": "Heated sports steering wheel with shift paddles\nThree-zone climate control\n30-colour ambient lighting",
+  "heroImage": "https://uploads.vw-mms.de/system/production/images/vwn/081/694/images/bc8c3d5085ba24670474e806bf81112f1f3fcde4/DB2024AU00700_web_1600.jpg",
+  "warrantyImage": "https://uploads.vw-mms.de/system/production/images/vwn/080/735/images/1bf0a2b13d1a866903a0ba81a1d75c6e17c1b0a9/DB2023AU01452_web_1600.jpg",
+  "priceNote": "November 2026 Unicars prices include 19% VAT, registration and road tax. Prices and equipment may change.",
+  "included": "12.9-inch touchscreen with navigation and Digital Cockpit Pro\n480 W Harman Kardon sound system with subwoofer\nWireless Apple CarPlay, Android Auto and phone charging\nHeated front sports seats and steering wheel\nIQ.LIGHT LED matrix headlights\nArea View and Park Assist Plus with memory",
+  "model": "Golf GTI & R",
+  "faqs": "How much does the Golf GTI cost in Cyprus? | The GTI starts at €42,000, the GTI Clubsport at €48,500 and the Golf R at €57,500. The November 2026 prices include 19% VAT, registration and road tax.\nWhat does the Clubsport add over the GTI? | The Clubsport increases output from 265 to 300 PS and torque from 370 to 400 Nm. It adds 18-inch Richmond alloys, Clubsport bumpers and ArtVelours upholstery.\nWhich version has all-wheel drive? | Only the Golf R has 4MOTION. Both GTI versions drive the front wheels.\nWhich model is quickest to 100 km/h? | The Golf R reaches 100 km/h in 4.6 seconds, compared with 5.6 seconds for the Clubsport and 5.9 seconds for the GTI.\nIs a manual gearbox available? | All three versions in the Cyprus price list come with a DSG automatic gearbox.\nHow long is the vehicle warranty? | Vehicle cover lasts five years or 100,000 km, whichever comes first. Five years of roadside assistance are also included.",
+  "feature2Image": "https://uploads.vw-mms.de/system/production/images/vwn/081/734/images/4081dc3288b1ff98551dd9b14b82a2e5cf760d4b/DB2024AU00749_web_1600.jpg",
+  "description": "Choose the front-wheel-drive GTI or Clubsport, or take the Golf R from 0 to 100 km/h in 4.6 seconds with 4MOTION all-wheel drive.",
+  "_id": "2c48397c-b76e-4e02-8fad-7fc2ccc29518",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.056Z"
+  },
+  "published": true,
+  "priceList": "https://www.unicars.com/gr/docs/pl/golfgti.pdf",
+  "warranty": "5 years | Vehicle warranty up to 100,000 km\n5 years | Roadside assistance\n12 years | Anti-corrosion warranty\n3 years | Paintwork warranty",
+  "feature3List": "3D LED rear lights with dynamic indicators\nPark Assist Plus with memory\nAdaptive cruise control and Travel Assist",
+  "closingImage": "https://uploads.vw-mms.de/system/production/images/vwn/080/755/images_file_en/bd4456e412beab49a35028ac3485d931d2c6e7db/DB2024AU00105_web_1600.jpg",
+  "feature3Title": "A clearer view after dark",
+  "feature3Text": "IQ.LIGHT LED matrix headlights and Dynamic Light Assist come as standard. When you park, Area View and a reversing camera show the space around the car.",
+  "_updatedDate": {
+   "$date": "2026-12-14T14:24:28.712Z"
+  },
+  "feature1List": "GTI · 370 Nm · 0–100 km/h in 5.9 s\nGTI Clubsport · 400 Nm · 0–100 km/h in 5.6 s\nGolf R · 420 Nm · 0–100 km/h in 4.6 s",
+  "brand": "Volkswagen",
+  "heroAlt": "White Volkswagen Golf GTI Clubsport on a wet track",
+  "gallery": "https://uploads.vw-mms.de/system/production/images/vwn/080/735/images/1bf0a2b13d1a866903a0ba81a1d75c6e17c1b0a9/DB2023AU01452_web_1600.jpg | Exterior | Red Volkswagen Golf GTI from the front\nhttps://uploads.vw-mms.de/system/production/images/vwn/081/710/images/60f230bae211ac53b5138b863a98c9cf5b1a0482/DB2024AU00725_web_1600.jpg | Exterior | Golf GTI Clubsport on the starting grid\nhttps://uploads.vw-mms.de/system/production/images/vwn/082/002/images/5272709c0b381c21c4c2d356b8a759a0e8b96ec5/DB2024AU00845_web_1600.jpg | Exterior | Blue Golf R on the pit lane\nhttps://uploads.vw-mms.de/system/production/images/vwn/080/742/images_file_en/8a2e1e94ab4660de68af1928e7618edcb1cff58a/DB2023AU01459_web_1600.jpg | Interior | Golf GTI dashboard and centre touchscreen\nhttps://uploads.vw-mms.de/system/production/images/vwn/081/734/images/4081dc3288b1ff98551dd9b14b82a2e5cf760d4b/DB2024AU00749_web_1600.jpg | Interior | Golf GTI Clubsport sports seats\nhttps://uploads.vw-mms.de/system/production/images/vwn/082/020/images_file_en/d784e5c7f7b0e335a387c00b86ad8982eb46dab9/DB2024AU00864_web_1600.jpg | Interior | Golf R cabin with blue detailing\nhttps://uploads.vw-mms.de/system/production/images/vwn/080/746/images/52f5bdf56ffecc4befadf939bfc9524ce6abf43a/DB2023AU01463_web_1600.jpg | Detail | Golf GTI headlight and grille\nhttps://uploads.vw-mms.de/system/production/images/vwn/080/743/images/b6e47dc0afaa588ce16eb381725e5cffbb331d75/DB2023AU01460_web_1600.jpg | Detail | GTI steering wheel with red stitching\nhttps://uploads.vw-mms.de/system/production/images/vwn/083/045/images/be4128bb3d53f94076831c250cb4ab069cc8cdb2/DB2024AU01712_web_1600.jpg | Exterior | Golf GTI on a country road",
+  "modelKey": "volkswagen-golf-performance-gti-r",
+  "feature1Title": "Front-wheel drive or 4MOTION?",
+  "feature3Label": "Technology",
+  "feature1Text": "The GTI and Clubsport use a mechanical front differential lock to help put power down through the front wheels. The Golf R sends power to all four wheels.",
+  "feature2Title": "Heated sports seats in every version",
+  "drivingTitle": "What does each Golf use on the road?",
+  "drivingImage": "https://uploads.vw-mms.de/system/production/images/vwn/083/045/images/be4128bb3d53f94076831c250cb4ab069cc8cdb2/DB2024AU01712_web_1600.jpg",
+  "sortOrder": 1,
+  "eyebrow": "Volkswagen · Golf Performance",
+  "intro": "GTI, GTI Clubsport or Golf R?",
+  "drivingText": "The GTI uses 7.1 L/100 km on the combined WLTP cycle, compared with 7.4 for the Clubsport and 8.1 for the Golf R. Use the figure for your chosen car in the fuel calculator. Traffic, equipment and driving style affect actual consumption.",
+  "equipment": "Drive | Front-wheel drive | Front-wheel drive | 4MOTION\nTorque | 370 Nm | 400 Nm | 420 Nm\n0–100 km/h | 5.9 s | 5.6 s | 4.6 s\nTop speed | 250 km/h | 250 km/h | 250 km/h\nCombined WLTP | 7.1 L/100 km | 7.4 L/100 km | 8.1 L/100 km\nCO₂ emissions | 161 g/km | 170 g/km | 185 g/km\nAlloy wheels | 17-inch Richmond | 18-inch Richmond | 18-inch Huntsville\nUpholstery | Scale Paper fabric | ArtVelours | R fabric and ArtVelours\nMirror caps | Body colour | Body colour | Matte chrome\nTyre equipment | Space-saving spare | Mobility kit | Mobility kit\nHeated sports seats | Standard | Standard | Standard\nIQ.LIGHT matrix LEDs | Standard | Standard | Standard",
+  "bodyStyle": "Hatchback",
+  "feature2Text": "The GTI pairs its sports seats with Scale Paper fabric. The Clubsport switches to ArtVelours microfleece, while the Golf R combines R fabric with ArtVelours side bolsters.",
+  "title": "Volkswagen Golf GTI & R",
+  "storyImage": "https://uploads.vw-mms.de/system/production/images/vwn/081/701/images/7cb70ff7ce2761ca5668c1a7567f663ad9345ab5/DB2024AU00707_web_1600.jpg",
+  "imageFit": "cover"
+ },
+ {
+  "feature3Image": "https://assets.volkswagen.com/is/image/volkswagenag/polo-business-contract-hire-16x9-2500x1406-1?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTE5MjAmaGVpPTExNTImYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmNzMyMA==",
+  "feature2Label": "Interior",
+  "feature1Label": "Engine and gearbox",
+  "feature1Image": "https://assets.volkswagen.com/is/image/volkswagenag/polo-book-test-drive-1x1-2500x2500?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTEyODAmaGVpPTEyODAmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmZTMyOQ==",
+  "feature2List": "Six speakers and DAB+ digital radio\nTwo USB-C ports in front and two charging sockets in the rear\nSplit-folding rear backrest",
+  "heroImage": "https://assets.volkswagen.com/is/image/volkswagenag/PoloR-Line-16x9-Expires-unlimited-PO50181730886986162IMAGE?Zm10PXdlYnAtYWxwaGEmcWx0PTc5JndpZD0xMjgwJmJmYz1vZmYmNzU0YQ==",
+  "warrantyImage": "https://assets.volkswagen.com/is/image/volkswagenag/polo-motability-scheme-16x9-2500x1406?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTE5MjAmaGVpPTExNTImYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmNzMyMA==",
+  "priceNote": "August 2026 Unicars prices include 19% VAT, registration and road tax. Prices and equipment may change.",
+  "included": "Digital Cockpit and wireless smartphone integration\nLeather multifunction steering wheel\nAir conditioning with activated carbon filter\nHeated, power-folding exterior mirrors\nLane Assist and Front Assist\nSpace-saving spare wheel, tool kit and jack",
+  "model": "Polo",
+  "faqs": "How much does the Volkswagen Polo cost in Cyprus? | The Life 95 PS manual starts at €21,500. DSG versions start at €22,500 for Life, €23,200 for Style and €25,200 for R-Line. The August 2026 prices include 19% VAT, registration and road tax.\nWhich Polo comes with a manual gearbox? | Only the 95 PS Life has a manual option. All other versions use a DSG automatic gearbox.\nHow much more does the 116 PS engine cost? | On Life and Style, the 116 PS DSG costs €1,000 more than the 95 PS DSG. Torque rises from 175 to 200 Nm.\nWhich Polo has front parking sensors? | Front and rear sensors are standard on Style and R-Line. Life includes rear sensors, with front sensors available as an option.\nCan I connect my phone without a cable? | Yes. Wireless Apple CarPlay and Android Auto are standard on all three trims.\nWhat warranty comes with the Polo? | Vehicle cover lasts five years or 100,000 km, whichever comes first. The price list also includes 12 years of anti-corrosion cover and three years of paintwork cover.",
+  "feature2Image": "https://assets.volkswagen.com/is/image/volkswagenag/new_cars-polo-wireless_connect-16_9-1920x1080?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTEwODAmaGVpPTEwODAmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmNmIyMQ==",
+  "description": "Choose a 95 PS manual or a DSG automatic with 95 or 116 PS. Every Polo comes with a Digital Cockpit, wireless smartphone connectivity and parking sensors.",
+  "_id": "41e16bcd-6f86-4b42-8ec8-8634081a0955",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.055Z"
+  },
+  "published": true,
+  "priceList": "https://www.unicars.com/gr/docs/pl/newpolo.pdf",
+  "warranty": "5 years | Vehicle warranty up to 100,000 km\n12 years | Anti-corrosion warranty\n3 years | Paintwork warranty",
+  "feature3List": "Front and rear parking sensors on Style and R-Line\nAdaptive cruise control with Stop & Go on both\nTravel Assist and Lane Assist on both",
+  "closingImage": "https://assets.volkswagen.com/is/image/volkswagenag/polo-hero-16x9-2500x1406?Zm10PXdlYnAmcWx0PTc5JndpZD0xMjgwJmJmYz1vZmYmODcxNQ==",
+  "feature3Title": "What changes with Style and R-Line?",
+  "feature3Text": "Both add sports comfort seats, lumbar support and ambient lighting. Style pairs 15-inch Ronda wheels with dynamic rear indicators. R-Line adds a black spoiler and 16-inch Coventry wheels.",
+  "_updatedDate": {
+   "$date": "2026-12-14T14:27:30.316Z"
+  },
+  "feature1List": "95 PS manual · 0–100 km/h in 10.8 seconds\n95 PS DSG · 0–100 km/h in 11.5 seconds\n116 PS DSG · 0–100 km/h in 9.8 seconds",
+  "brand": "Volkswagen",
+  "heroAlt": "Blue Volkswagen Polo R-Line on a cobbled street",
+  "gallery": "https://assets.volkswagen.com/is/image/volkswagenag/PoloR-Line-16x9-Expires-unlimited-PO50181730886986162IMAGE?Zm10PXdlYnAtYWxwaGEmcWx0PTc5JndpZD0xMjgwJmJmYz1vZmYmNzU0YQ== | Exterior | Volkswagen Polo R-Line in blue\nhttps://assets.volkswagen.com/is/image/volkswagenag/polo-exterior-design-1x1-2500x2500?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTEyODAmaGVpPTEyODAmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmZTMyOQ== | Exterior | Rear three-quarter view of the Polo\nhttps://assets.volkswagen.com/is/image/volkswagenag/PO4866-polo-interior-cockpit-seats?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTExNTImaGVpPTExNTImYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmNTJlOQ== | Interior | Polo steering wheel and front seats\nhttps://assets.volkswagen.com/is/image/volkswagenag/new_cars-polo-digital_cockpit_pro-16_9-1920x1080?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTEwODAmaGVpPTEwODAmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmNmIyMQ== | Interior | Digital instrument display\nhttps://assets.volkswagen.com/is/image/volkswagenag/new_cars-polo-wireless_connect-16_9-1920x1080?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTEwODAmaGVpPTEwODAmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmNmIyMQ== | Interior | Smartphone connected to the Polo infotainment screen\nhttps://assets.volkswagen.com/is/image/volkswagenag/new_cars-new_polo-polo_detail_rim_10_6-1920x1152?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTExNTImaGVpPTExNTImYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmNTJlOQ== | Detail | Polo alloy wheel\nhttps://assets.volkswagen.com/is/image/volkswagenag/new_cars-polo-front_iq_lights_cover-16_9-1920x1080?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTEwODAmaGVpPTEwODAmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmNmIyMQ== | Detail | Headlamp detail at night\nhttps://assets.volkswagen.com/is/image/volkswagenag/polo-fleet-company-cars-16x9-2500x1406-1?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTE5MjAmaGVpPTExNTImYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmNzMyMA== | Exterior | Blue Polo viewed from above",
+  "modelKey": "volkswagen-polo",
+  "feature1Title": "Manual or DSG?",
+  "feature3Label": "Equipment",
+  "feature1Text": "The Polo Life offers a manual gearbox with 95 PS. Choose DSG for automatic shifts and steering wheel paddles. The 116 PS version adds 25 Nm of torque over the 95 PS engine.",
+  "feature2Title": "Your phone connects wirelessly",
+  "drivingTitle": "How much fuel does the Polo use?",
+  "drivingImage": "https://assets.volkswagen.com/is/image/volkswagenag/polo-exterior-design-1x1-2500x2500?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTEyODAmaGVpPTEyODAmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmZTMyOQ==",
+  "sortOrder": 2,
+  "eyebrow": "Volkswagen · Compact hatchback",
+  "intro": "One 1.0 TSI engine. Six ways to drive it.",
+  "drivingText": "The 95 PS manual uses 5.1 L/100 km on the combined WLTP cycle. Both DSG versions use 5.3 L/100 km, so moving up to 116 PS gives you more torque with the same official fuel consumption. Actual use varies with traffic, speed and equipment.",
+  "equipment": "Engine | 95 or 116 PS | 95 or 116 PS | 116 PS\nGearbox | 95 PS manual or DSG, 116 PS DSG | DSG | DSG\nAlloy wheels | 15-inch Essex | 15-inch Ronda | 16-inch Coventry\nFront seats | Standard | Sports comfort | Sports comfort\nLumbar support | No | Yes | Yes\nParking sensors | Rear, front optional | Front and rear | Front and rear\nCruise control | Standard | Adaptive with Stop & Go | Adaptive with Stop & Go\nTravel Assist | Optional | Standard | Standard\nAmbient lighting | No | Yes | Yes\nDynamic Light Assist | Optional | Standard | Optional\nRear indicators | Conventional | Dynamic | Conventional\nAuto-dimming interior mirror | No | Yes | No",
+  "bodyStyle": "Hatchback",
+  "feature2Text": "Bring your maps, music and calls to the dashboard with wireless Apple CarPlay or Android Auto. The Digital Cockpit lets you choose which driving information to keep in view.",
+  "title": "Volkswagen Polo",
+  "storyImage": "https://assets.volkswagen.com/is/image/volkswagenag/polo-fleet-company-cars-16x9-2500x1406-1?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTE5MjAmaGVpPTExNTImYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmNzMyMA==",
+  "imageFit": "cover"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_cf5eae5f7e50413fbaff6334afbc69c7~mv2.webp",
+  "model": "ID. Polo",
+  "description": "Explore the ID. Polo, check equipment and see what your daily journeys could cost.",
+  "_id": "18698ad1-ba6b-47f1-8ea5-585a959c5555",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.054Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_f89dc5823d644ec1b3b634967c693735.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.054Z"
+  },
+  "brand": "Volkswagen",
+  "heroAlt": "Volkswagen ID. Polo exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_cf5eae5f7e50413fbaff6334afbc69c7~mv2.webp | Exterior | Volkswagen ID. Polo exterior model image",
+  "modelKey": "volkswagen-id-polo",
+  "sortOrder": 3,
+  "intro": "Hatchback · 6 versions",
+  "bodyStyle": "Hatchback",
+  "title": "Volkswagen ID. Polo",
+  "imageFit": "contain"
+ },
+ {
+  "feature3Image": "https://static.wixstatic.com/media/2ea7da_9ce7eb2706f44a1a9a9d6581413083e5~mv2.jpg",
+  "feature2Label": "Technology that makes life easier",
+  "rangeKm": 629,
+  "feature1Label": "Everyday comfort",
+  "dcMinutes": 29,
+  "feature1Image": "https://static.wixstatic.com/media/2ea7da_96ba04a2926b4b1ba0e26c6ba35fbf67~mv2.jpg",
+  "feature2List": "12.9\" (32.7 cm) infotainment display\nWireless Apple CarPlay and Android Auto\nIDA voice assistant\nWireless phone charging\n4 USB-C ports (up to 60 W front, 45 W rear)\nOnline software updates",
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_656614908526469180b6603332a976bf~mv2.jpg",
+  "warrantyImage": "https://static.wixstatic.com/media/2ea7da_4d7941880aef44059f3aa2b7db9f5c30~mv2.jpg",
+  "chargingOptions": "Domestic socket | approx. 2.3 kW | Mode 2 cable included (10 A) | A useful backup or for low daily mileage. Slow, but works from a standard outlet. | 2.3\nHome wall box / public AC | typically 7.4–11 kW | Mode 3 Type 2 cable included (32 A) | How most owners charge: plug in at home in the evening and leave with a full battery. Actual speed depends on your installation and the car's on-board charger. | 7.4\nDC rapid charger | up to 183 kW | 10–80% in as little as 29 min | For longer trips. Charging is fastest at lower battery levels and slows as the battery fills — which is why times are quoted to 80%. | 183",
+  "priceNote": "Excludes metallic paint (€750) and optional extras. Prices and availability require confirmation.",
+  "included": "Bidirectional charging (AC and DC; AC discharge with PowerSocket adapter)\nMode 2 charging cable for a domestic socket (10 A)\nMode 3 Type 2 charging cable (32 A)",
+  "model": "ID.3 Neo",
+  "faqs": "Can I charge the ID.3 Neo at home in Cyprus? | Yes. The car comes with a Mode 2 cable for a standard domestic socket (10 A) for occasional top-ups, and a Mode 3 Type 2 cable (32 A) for wall boxes and public AC chargers. For regular overnight charging, most owners install a dedicated wall box. Unicars can advise on suitable home charging options.\nWhat about public charging and longer trips? | On a DC rapid charger the ID.3 Neo accepts up to 183 kW and can charge from 10 to 80% in as little as 29 minutes, depending on battery, battery temperature and the charger. For most journeys within Cyprus, home charging covers everyday needs and rapid charging is only needed occasionally.\nWhat does “up to 629 km” WLTP range mean? | WLTP is the standard European test cycle for comparing vehicles. 629 km is the maximum figure quoted by Volkswagen for the most favourable battery and equipment combination. Real-world range varies with speed, temperature, air conditioning use, terrain and driving style. Ask Unicars for the WLTP figure for the exact version you are considering.\nShould I choose Life or Style? | Both share the same safety systems, infotainment, wireless smartphone integration and charging equipment. Style adds matrix LED headlights, an illuminated light strip, heated seats and steering wheel, navigation, Keyless Access and an alarm. If you mostly drive in daylight and use smartphone navigation, Life covers the essentials.\nWhich battery suits me? | If you charge at home and mainly drive locally, the 50 kWh battery is usually sufficient. The 58 kWh adds headroom and power for a small premium. Choose the 79 kWh if you regularly drive long distances in one day or prefer to charge less often.\nWhat warranty is included? | According to the Unicars equipment list: 5 years or 100,000 km vehicle warranty, 8 years or 160,000 km on the high-voltage battery, 12 years anti-corrosion and 3 years paintwork, whichever comes first where applicable. Please confirm full terms with Unicars.\nHow does a quotation request work? | Choose your preferred version on this page and send a request. A Unicars sales representative contacts you to confirm availability, colour and options, and prepares a personalised quotation. Prices shown here are indicative.\nHow do I book a test drive? | Use “Book a Test Drive”, tell us your preferred date and time of day, and the team will confirm an appointment with you.",
+  "feature2Image": "https://static.wixstatic.com/media/2ea7da_491b79726a80451c8ba113ed5408bf68~mv2.jpg",
+  "description": "Compare batteries and equipment, see what charging really involves, and find the version that fits the way you drive.",
+  "_id": "7626ed55-587b-4d97-9e55-c37ef1b5482b",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.053Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_12bcd81adc36444b889c43ae9d40c34f.pdf",
+  "warranty": "5 years | or 100,000 km vehicle warranty\n8 years | or 160,000 km high-voltage battery warranty\n12 years | anti-corrosion warranty\n3 years | paintwork warranty",
+  "feature3List": "Front Assist emergency braking with pedestrian and cyclist monitoring\nAdaptive cruise control (ACC) and predictive speed limiter\nLane Assist, Side Assist, Rear Traffic Alert and exit warning\nDriver attention monitor with driver-monitoring camera\nFront and rear parking sensors with rear-view camera\nDynamic road sign display",
+  "closingImage": "https://static.wixstatic.com/media/2ea7da_bd4f8767945941e0927b92032a9c22b8~mv2.jpg",
+  "feature3Title": "Safety you don't pay extra for",
+  "feature3Text": "Every ID.3 Neo, Life or Style, comes with a comprehensive set of driver-assistance systems as standard. Additional systems such as an augmented-reality head-up display are available as options.",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.053Z"
+  },
+  "feature1List": "2-zone Air Care Climatronic with stationary air conditioning\nSplit-folding rear seats with load-through hatch\nHeated, power-folding exterior mirrors\nRain sensor and auto-dimming rear-view mirror",
+  "brand": "Volkswagen",
+  "heroAlt": "Blue Volkswagen ID.3 Neo parked in profile in front of a modern building",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_72c8fc1febc54fb3a8c2bbe602c5e936~mv2.jpg | Exterior | Front three-quarter view of the Volkswagen ID.3 Neo with its illuminated light strip\nhttps://static.wixstatic.com/media/2ea7da_d5aad3fb576a4281a51d8f27cbef716b~mv2.jpg | Exterior | A couple getting into a blue ID.3 Neo parked outside a café\nhttps://static.wixstatic.com/media/2ea7da_23b8f061727940a0a0b89aa0b4482b90~mv2.jpg | Exterior | Blue ID.3 Neo driving on a winding mountain road\nhttps://static.wixstatic.com/media/2ea7da_7600e31e8e73439fb413230f92c10e32~mv2.jpg | Exterior | Blue ID.3 Neo parked in front of a detached family house\nhttps://static.wixstatic.com/media/2ea7da_491b79726a80451c8ba113ed5408bf68~mv2.jpg | Interior | Driver using the centre display in the ID.3 Neo cockpit\nhttps://static.wixstatic.com/media/2ea7da_926f833f0aeb4df5950afbe39b6e4b72~mv2.jpg | Interior | Driver at the wheel of the ID.3 Neo with the driver display and centre screen\nhttps://static.wixstatic.com/media/2ea7da_96ba04a2926b4b1ba0e26c6ba35fbf67~mv2.jpg | Interior | Centre console of the ID.3 Neo with armrest and storage\nhttps://static.wixstatic.com/media/2ea7da_9ce7eb2706f44a1a9a9d6581413083e5~mv2.jpg | Detail | Front lighting design of the ID.3 Neo at dusk\nhttps://static.wixstatic.com/media/2ea7da_50ba89777a504e9a8e9cdb216d86dbf7~mv2.jpg | Detail | Centre armrest with wireless phone charging in the ID.3 Neo",
+  "modelKey": "volkswagen-id-3-neo",
+  "feature1Title": "Room for real life",
+  "feature3Label": "Confidence behind the wheel",
+  "feature1Text": "Three rear seats with an asymmetric split-folding backrest and load-through hatch, a centre console with storage and cup holders, and 2-zone Air Care Climatronic that can cool the cabin while parked — welcome in a Cypriot summer.",
+  "feature2Title": "Big screens, real buttons",
+  "drivingTitle": "How far can I drive, and how long does charging take?",
+  "featureNote": "Standard on Life and Style.",
+  "drivingImage": "https://static.wixstatic.com/media/2ea7da_c07123cb8e874f33a3a9224a776c2aba~mv2.jpg",
+  "sortOrder": 4,
+  "eyebrow": "Volkswagen · 100% electric",
+  "intro": "The right kind of new. An everyday electric hatchback, made simple to live with.",
+  "drivingText": "The highest figure quoted by Volkswagen, depending on battery and equipment line. Larger batteries travel further on one charge. Real-world range varies with speed, temperature, air conditioning, terrain and driving style. Ask us for the WLTP value of your exact version.",
+  "equipment": "Headlights | LED headlamps | IQ.LIGHT LED matrix headlamps\nHigh-beam control | Light Assist | Dynamic Light Assist\nFront light strip & illuminated logo | — | Included, with animation\nRear lights | LED | LED with dynamic turn signal\nAmbient lighting | 10 colours | 30 colours with ID. Light\nSeats | Cloth | Comfort seats, ArtVelours Eco\nHeated front seats | Prepared for later activation | Included\nHeated steering wheel | Prepared for later activation | Included\nPedals | Standard | Stainless steel, Play/Pause symbols\nNavigation | Prepared for later activation | Included\nDigital Key (smartphone access) | — | Prepared\nKeyless entry | Keyless Go | Keyless Access with SAFELOCK\nAnti-theft alarm with interior monitoring | — | Included",
+  "dcPower": 183,
+  "bodyStyle": "Hatchback",
+  "feature2Text": "A 12.9-inch centre display, a larger driver display and the return of physical buttons make everyday controls quick to find. Your phone connects wirelessly to Apple CarPlay or Android Auto and charges on the go.",
+  "title": "Volkswagen ID.3 Neo",
+  "storyImage": "https://static.wixstatic.com/media/2ea7da_926f833f0aeb4df5950afbe39b6e4b72~mv2.jpg",
+  "imageFit": "cover"
+ },
+ {
+  "feature3Image": "https://static.wixstatic.com/media/cba4eb_c8abca8e363c41d283d34a7e84a4a51b~mv2.jpg",
+  "feature2Label": "Navigation & connectivity",
+  "rangeKm": 574,
+  "feature1Label": "Everyday comfort",
+  "feature1Image": "https://static.wixstatic.com/media/cba4eb_dd5ca201007e44528fc50d839f5d8463~mv2.webp",
+  "feature2List": "Innovision Pro with navigation\nWireless Apple CarPlay and Android Auto\nWireless phone charging\nTwo USB-C ports in front and two in the rear",
+  "heroImage": "https://static.wixstatic.com/media/cba4eb_62cfd2858bc842308758386577170857~mv2.webp",
+  "warrantyImage": "https://static.wixstatic.com/media/cba4eb_4667b0c693e14aa6a28d61eaa1494299~mv2.webp",
+  "chargingOptions": "Home wallbox | Up to 11 kW AC | Overnight charging | All four versions support 11 kW AC. The optional Volkswagen ID. Charger delivers up to 7.4 kW on a single-phase supply or 11 kW on three phases. | 11\nPublic AC charging | Up to 11 kW AC | Type 2 cable included | Use the supplied Mode 3 cable at compatible AC charging points. The charging rate depends on the power available at the socket. | 11\nDC rapid charging | 105–185 kW DC | Maximum power by version | Pure supports up to 105 kW, Pro and Pro 4MOTION up to 165 kW, and GTX up to 185 kW. Battery temperature, charge level and the station affect charging speed. | 185",
+  "priceNote": "The August 2026 Unicars prices include 19% VAT, registration and road tax. Options cost extra. Confirm current pricing and availability with Unicars.",
+  "included": "Mode 2 Type 2 to Type G cable (10 A)\nMode 3 Type 2 cable (32 A)\nBidirectional AC and DC charging capability. AC discharge requires the PowerSocket adapter.",
+  "model": "ID.4",
+  "faqs": "How much does the Volkswagen ID.4 cost in Cyprus? | The August 2026 Unicars price list starts at €39,900 for Pure. Pro is €47,900, Pro 4MOTION is €50,900 and GTX is €58,900. Prices include VAT, registration and road tax.\nWhich ID.4 has the longest range? | The rear-wheel-drive Pro has the longest WLTP range at up to 574 km. The Pure reaches up to 438 km, the Pro 4MOTION 563 km and the GTX 538 km.\nWhat is the difference between Pro and Pro 4MOTION? | Both use a 77 kWh battery and support up to 165 kW DC charging. Pro has rear-wheel drive and 286 PS. Pro 4MOTION has all-wheel drive and 299 PS.\nWhat makes the GTX different? | The GTX combines all-wheel drive and 340 PS with 20-inch Ystad alloys, GTX fabric and IQ.LIGHT LED matrix headlights. It reaches 100 km/h from rest in 5.4 seconds at maximum power. Available power depends on battery charge and temperature.\nWhat charging equipment comes with the ID.4? | Every version includes a 10 A Mode 2 cable and a 32 A Mode 3 Type 2 cable. Optional home chargers start at €700 in the Unicars price list.\nWhat does the battery warranty cover? | The high-voltage battery has an eight-year or 160,000 km warranty, whichever comes first. The vehicle warranty runs for five years or 100,000 km, whichever comes first. Contact Unicars for full terms.",
+  "feature2Image": "https://static.wixstatic.com/media/cba4eb_a7e39f52fa094744b71903e57a1d8b74~mv2.jpg",
+  "description": "Choose rear-wheel drive for the longest range, or all-wheel drive in the Pro 4MOTION and GTX. All four versions include heated seats, navigation and a rear-view camera.",
+  "_id": "f1ed3a84-f103-4268-9a2b-b111a63bd0a6",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.052Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_459af8538e1f47678df5dc589dd01328.pdf",
+  "warranty": "5 years | Vehicle warranty or 100,000 km, whichever comes first\n8 years | High-voltage battery warranty or 160,000 km, whichever comes first\n12 years | Anti-corrosion warranty\n3 years | Paintwork warranty",
+  "feature3List": "Park Assist Plus and a rear-view camera\nAdaptive cruise control\nLane Assist and Side Assist with exit warning\nFront Assist with pedestrian and cyclist detection",
+  "closingImage": "https://static.wixstatic.com/media/cba4eb_c8abca8e363c41d283d34a7e84a4a51b~mv2.jpg",
+  "feature3Title": "A clearer view when reversing",
+  "feature3Text": "A rear-view camera and front and rear sensors help you judge tight spaces. On the road, adaptive cruise control helps maintain your distance from the vehicle ahead.",
+  "_updatedDate": {
+   "$date": "2026-12-14T14:31:07.753Z"
+  },
+  "feature1List": "Heated front seats and steering wheel\nSplit-folding rear backrest with a centre armrest\nTwo-zone Air Care climate control\nISOFIX points on the outer rear seats and front passenger seat",
+  "brand": "Volkswagen",
+  "heroAlt": "Blue Volkswagen ID.4 driving along a tree-lined road",
+  "gallery": "https://static.wixstatic.com/media/cba4eb_660351b4be3c4e1d91bf32b6b504a8d1~mv2.jpg | Exterior | Volkswagen ID.4 Pro seen from the front quarter\nhttps://static.wixstatic.com/media/cba4eb_22b07559162d46f5a917422a5e78a1df~mv2.jpg | Exterior | ID.4 Pro in profile\nhttps://static.wixstatic.com/media/cba4eb_c8abca8e363c41d283d34a7e84a4a51b~mv2.jpg | Exterior | Rear view of the ID.4 Pro and its full-width light strip\nhttps://static.wixstatic.com/media/cba4eb_62cfd2858bc842308758386577170857~mv2.webp | Exterior | Blue Volkswagen ID.4 on the road\nhttps://static.wixstatic.com/media/cba4eb_53d5a75120f648b18e52d4f96261fbbd~mv2.jpg | Interior | ID.4 front seats and centre console\nhttps://static.wixstatic.com/media/cba4eb_a7e39f52fa094744b71903e57a1d8b74~mv2.jpg | Interior | ID.4 steering wheel, digital instruments and navigation display\nhttps://static.wixstatic.com/media/cba4eb_dd5ca201007e44528fc50d839f5d8463~mv2.webp | Interior | A family inside the ID.4\nhttps://static.wixstatic.com/media/cba4eb_ca9a6cd04c4d4d27a3584a1455d73d56~mv2.webp | Detail | Connecting the ID.4 to a charger",
+  "modelKey": "volkswagen-id-4",
+  "feature1Title": "Space for passengers and longer loads",
+  "feature3Label": "Driver assistance",
+  "feature1Text": "Fold part of the rear backrest for extra room or slide longer items through the centre hatch. You can also cool the cabin while the ID.4 is parked.",
+  "feature2Title": "Your maps and music on a 12.9-inch screen",
+  "drivingTitle": "How far can each ID.4 travel?",
+  "drivingImage": "https://static.wixstatic.com/media/cba4eb_ca9a6cd04c4d4d27a3584a1455d73d56~mv2.webp",
+  "sortOrder": 5,
+  "eyebrow": "Volkswagen · Electric SUV",
+  "intro": "Up to 574 km on a single charge in the ID.4 Pro.",
+  "drivingText": "The Pure has a 58 kWh battery and up to 438 km of WLTP range. With 77 kWh, the Pro reaches 574 km, the Pro 4MOTION 563 km and the GTX 538 km. Actual range varies with speed, temperature, driving style and equipment.",
+  "equipment": "Net battery capacity | 58 kWh LFP | 77 kWh NCM | 77 kWh NCM | 77 kWh NCM\nDrive | Rear-wheel | Rear-wheel | All-wheel | All-wheel\nMaximum power | 140 kW / 190 PS | 210 kW / 286 PS | 220 kW / 299 PS | 250 kW / 340 PS\nWLTP range, up to | 438 km | 574 km | 563 km | 538 km\nWLTP consumption (kWh/100 km) | 15.9–18.1 | 15.4–17.6 | 15.9–18.3 | 16.3–18.2\nMaximum AC charging | 11 kW | 11 kW | 11 kW | 11 kW\nMaximum DC charging | 105 kW | 165 kW | 165 kW | 185 kW\n0–100 km/h at maximum power | 8.5 s | 6.7 s | 6.1 s | 5.4 s\nTop speed | 160 km/h | 180 km/h | 180 km/h | 180 km/h\nStandard wheels | 19-inch steel | 19-inch steel | 19-inch steel | 20-inch Ystad alloys\nSeat inserts | ArtVelours | ArtVelours | ArtVelours | GTX fabric\nStandard headlights | LED | LED | LED | IQ.LIGHT LED matrix\nRear lights | LED | LED | LED | 3D LED with dynamic indicators\nHeated seats and steering wheel | Standard | Standard | Standard | Standard\nPark Assist Plus and rear-view camera | Standard | Standard | Standard | Standard\nOptional Premium package | €1,830 | €3,890 | €3,890 | €7,680\nOptional Pro Premium Plus | — | €8,190 | €8,190 | —",
+  "dcPower": 185,
+  "bodyStyle": "SUV",
+  "feature2Text": "Use the built-in navigation or connect your phone wirelessly. The IDA voice assistant lets you control key functions while keeping your hands on the wheel.",
+  "title": "Volkswagen ID.4",
+  "storyImage": "https://static.wixstatic.com/media/cba4eb_22b07559162d46f5a917422a5e78a1df~mv2.jpg",
+  "imageFit": "cover"
+ },
+ {
+  "feature3Image": "https://static.wixstatic.com/media/cba4eb_6389abd80fa8461a80305522c3433b46~mv2.jpg",
+  "feature2Label": "Connectivity",
+  "rangeKm": 558,
+  "feature1Label": "Interior",
+  "feature1Image": "https://static.wixstatic.com/media/cba4eb_f622dddc1fab47adbf8f0a2ef4cd6a11~mv2.jpg",
+  "feature2List": "Wireless Apple CarPlay and Android Auto\nWireless phone charging\nTwo front and two rear USB-C ports\nDAB digital radio",
+  "heroImage": "https://static.wixstatic.com/media/cba4eb_312eb0a1abee4733a01aa11041b697e9~mv2.jpg",
+  "warrantyImage": "https://static.wixstatic.com/media/cba4eb_511ceaee0f21470b8a9cd2a5f342a29b~mv2.jpg",
+  "chargingOptions": "Home wallbox | Up to 11 kW AC | Overnight charging | All three versions accept up to 11 kW AC from a compatible wallbox. Your home supply and wallbox determine the available power. | 11\nPublic AC charging | Up to 11 kW AC | Type 2 cable included | Connect the supplied Mode 3 cable to a compatible public charging point while you work or shop. | 11\nDC rapid charging | Up to 185 kW DC | Maximum power by version | The Pure accepts up to 145 kW, the Pro up to 135 kW and the GTX up to 185 kW. Charging speed varies with the station, battery temperature and charge level. | 185",
+  "priceNote": "July 2025 Cyprus price list. Prices include 19% VAT, registration and road tax. Prices and equipment may change. Images may show optional equipment.",
+  "included": "Mode 2 Type 2 to Type G charging cable (10 A)\nMode 3 Type 2 charging cable (32 A)",
+  "model": "ID.5",
+  "faqs": "Which ID.5 has the longest range? | The Pro offers up to 558 km on the WLTP cycle. The Pure offers up to 370 km and the GTX up to 534 km. Actual range depends on conditions, equipment and driving style.\nWhat changes with the GTX? | The GTX adds all-wheel drive, 340 PS, sports bumpers, 20-inch Ystad alloys and IQ.LIGHT LED matrix headlights. Its 5.4-second sprint to 100 km/h requires a high battery charge and optimal battery temperature.\nWhich charging cables come with the ID.5? | Every version includes a 10 A Mode 2 cable with a Type G plug and a 32 A Mode 3 Type 2 cable for compatible AC charging points.\nWhat does the Premium package include? | Pure adds the Styling package, illuminated front trim and Hamar wheels. Pro includes the Styling package, illuminated front trim and IQ.DRIVE assistance. GTX includes Infotainment Plus, Interior Top Sport Plus and IQ.DRIVE assistance.\nHow long is the battery warranty? | The high-voltage battery warranty lasts eight years or 160,000 km, whichever comes first.\nWhat is included in the listed price? | The July 2025 Cyprus prices include 19% VAT, registration and road tax. Please confirm current prices and equipment with Unicars.",
+  "feature2Image": "https://static.wixstatic.com/media/cba4eb_c663b895575949f3a9fb8fa0e219e413~mv2.jpg",
+  "description": "A sloping roofline gives the ID.5 its coupé profile. Choose rear-wheel drive in the Pure and Pro or all-wheel drive in the 340 PS GTX.",
+  "_id": "13805eb7-014f-4c46-b772-abb252746ccb",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.051Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_7a33d8c1d51140039d10582c65c4a54c.pdf",
+  "warranty": "5 years | Vehicle warranty or 100,000 km, whichever comes first\n8 years | High-voltage battery warranty or 160,000 km, whichever comes first\n12 years | Anti-corrosion warranty\n3 years | Paintwork warranty",
+  "feature3List": "Park Assist Plus with parking sensors\nLane Assist and Side Assist\nAdaptive cruise control\nFront Assist with pedestrian and cyclist detection",
+  "closingImage": "https://static.wixstatic.com/media/cba4eb_866dedbbcd06421ca7ee16ae4a19da3d~mv2.jpg",
+  "feature3Title": "A clearer view when reversing",
+  "feature3Text": "The rear-view camera shows the space behind you. Rear Traffic Alert helps you spot vehicles crossing your path as you reverse out of a parking space.",
+  "_updatedDate": {
+   "$date": "2026-12-14T14:37:49.501Z"
+  },
+  "feature1List": "Heated, height-adjustable front seats\nHeated multifunction steering wheel\nTwo-zone Air Care Climatronic\n30 colours of ambient lighting",
+  "brand": "Volkswagen",
+  "heroAlt": "Blue Volkswagen ID.5 beside a gold and concrete façade",
+  "gallery": "https://static.wixstatic.com/media/cba4eb_c6b0671bf3504676b65909a0f419ebe9~mv2.jpg | Exterior | Volkswagen ID.5 Pro in silver, front three-quarter view\nhttps://static.wixstatic.com/media/cba4eb_45ac4c17882b4b8d86126288d0b6c374~mv2.jpg | Exterior | The sloping roofline of the ID.5 Pro in profile\nhttps://static.wixstatic.com/media/cba4eb_511ceaee0f21470b8a9cd2a5f342a29b~mv2.jpg | Exterior | Rear spoiler and full-width light strip on the ID.5 Pro\nhttps://static.wixstatic.com/media/cba4eb_866dedbbcd06421ca7ee16ae4a19da3d~mv2.jpg | Exterior | Blue ID.5 on a winding road\nhttps://static.wixstatic.com/media/cba4eb_6389abd80fa8461a80305522c3433b46~mv2.jpg | Interior | ID.5 front cabin and centre console\nhttps://static.wixstatic.com/media/cba4eb_f622dddc1fab47adbf8f0a2ef4cd6a11~mv2.jpg | Interior | Front seats with integrated head restraints\nhttps://static.wixstatic.com/media/cba4eb_c663b895575949f3a9fb8fa0e219e413~mv2.jpg | Detail | The driver’s view of the instruments and navigation display",
+  "modelKey": "volkswagen-id-5",
+  "feature1Title": "Room for longer loads",
+  "feature3Label": "Driver assistance",
+  "feature1Text": "Slide long items through the hatch in the rear armrest or fold down part of the backrest to make space for larger bags.",
+  "feature2Title": "Your route on a 12.9-inch display",
+  "drivingTitle": "How far can you go on a charge?",
+  "drivingImage": "https://static.wixstatic.com/media/cba4eb_a8d403f619a24e79b7c84ed5d75b2f5a~mv2.jpg",
+  "sortOrder": 6,
+  "eyebrow": "Volkswagen · Electric SUV coupé",
+  "intro": "Up to 558 km on a single charge in the ID.5 Pro.",
+  "drivingText": "The 77 kWh Pro goes furthest on a single charge. The 79 kWh GTX trades some range for all-wheel drive and quicker acceleration. Speed, weather and optional equipment can affect your range.",
+  "equipment": "Net battery capacity | 52 kWh | 77 kWh | 79 kWh\nDrive | Rear-wheel | Rear-wheel | All-wheel\nMaximum power | 125 kW / 170 PS | 210 kW / 286 PS | 250 kW / 340 PS\nWLTP range, up to | 370 km | 558 km | 534 km\nWLTP consumption (kWh/100 km) | 16.1 | 15.7 | 16.6\nMaximum AC charging | 11 kW | 11 kW | 11 kW\nMaximum DC charging | 145 kW | 135 kW | 185 kW\n0–100 km/h at maximum power | 8.9 s | 6.7 s | 5.4 s\nTop speed | 160 km/h | 180 km/h | 180 km/h\nStandard wheels | 19-inch steel | 19-inch Hamar alloys | 20-inch Ystad alloys\nSeat inserts | ArtVelours | ArtVelours | GTX fabric\nHeadlights | LED | LED | IQ.LIGHT LED matrix\nRear lights | LED | LED | 3D LED with dynamic indicators\nHeated front seats and steering wheel | Standard | Standard | Standard\nPark Assist Plus and rear-view camera | Standard | Standard | Standard\nOptional Premium package | €8,540 | €8,540 | €10,080\nOptional Comfort Plus | €510 | €510 | €510\nOptional Infotainment Plus | €1,970 | €1,970 | €1,970\nOptional Assistance Plus with IQ.DRIVE | €1,710 | €1,710 | €1,710",
+  "dcPower": 185,
+  "bodyStyle": "SUV",
+  "feature2Text": "Use Discover Pro navigation or connect your phone wirelessly to bring maps, calls and music to the centre screen.",
+  "title": "Volkswagen ID.5",
+  "storyImage": "https://static.wixstatic.com/media/cba4eb_21d103c398a44592855fb964316fbca5~mv2.jpg",
+  "imageFit": "cover"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_308d33cc225f49f3a1884fcd93713583~mv2.webp",
+  "model": "ID.7",
+  "description": "Explore the ID.7, check equipment and see what your daily journeys could cost.",
+  "_id": "1054fa1f-0c77-4b70-8cb0-dbc1a01b1d25",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.050Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_2530b55a5076406e89c61a859733bd6e.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.050Z"
+  },
+  "brand": "Volkswagen",
+  "heroAlt": "Volkswagen ID.7 exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_308d33cc225f49f3a1884fcd93713583~mv2.webp | Exterior | Volkswagen ID.7 exterior model image",
+  "modelKey": "volkswagen-id-7",
+  "sortOrder": 7,
+  "intro": "Saloon · 3 versions",
+  "bodyStyle": "Saloon",
+  "title": "Volkswagen ID.7",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_a81489df158c479cb43e9ebe7724bc7a~mv2.webp",
+  "model": "T-Cross",
+  "description": "Explore the T-Cross, check equipment and see what your daily journeys could cost.",
+  "_id": "0a4eaae1-138d-47b2-a5fb-53f0454b7d76",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.049Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_f48864a0f93145a396fae4f79c0a8ef9.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.049Z"
+  },
+  "brand": "Volkswagen",
+  "heroAlt": "Volkswagen T-Cross exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_a81489df158c479cb43e9ebe7724bc7a~mv2.webp | Exterior | Volkswagen T-Cross exterior model image",
+  "modelKey": "volkswagen-t-cross",
+  "sortOrder": 8,
+  "intro": "SUV · 10 versions",
+  "bodyStyle": "SUV",
+  "title": "Volkswagen T-Cross",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_fdfd80876f8d4a6f8ed03f93d31def9c~mv2.webp",
+  "model": "Taigo",
+  "description": "Explore the Taigo, check equipment and see what your daily journeys could cost.",
+  "_id": "64868d8b-f6e7-462e-9fc6-7841cb0e6c67",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.048Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_c18d8a83d98e44418ef79509890ecfb9.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.048Z"
+  },
+  "brand": "Volkswagen",
+  "heroAlt": "Volkswagen Taigo exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_fdfd80876f8d4a6f8ed03f93d31def9c~mv2.webp | Exterior | Volkswagen Taigo exterior model image",
+  "modelKey": "volkswagen-taigo",
+  "sortOrder": 9,
+  "intro": "SUV · 8 versions",
+  "bodyStyle": "SUV",
+  "title": "Volkswagen Taigo",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_3c2418690b624cae887f6bc307f4a76b~mv2.webp",
+  "model": "T-Roc",
+  "description": "Explore the T-Roc, check equipment and see what your daily journeys could cost.",
+  "_id": "14c37d23-2445-4588-9cf9-b5959718dc9c",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.047Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_a9a9d19481704960b0e5a7e0629e5401.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.047Z"
+  },
+  "brand": "Volkswagen",
+  "heroAlt": "Volkswagen T-Roc exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_3c2418690b624cae887f6bc307f4a76b~mv2.webp | Exterior | Volkswagen T-Roc exterior model image\nhttps://static.wixstatic.com/media/2ea7da_454ee82ede2f47e49f47872afab79cf2~mv2.jpg | Exterior | The new Volkswagen T-Roc",
+  "modelKey": "volkswagen-t-roc",
+  "sortOrder": 10,
+  "intro": "SUV · 3 versions",
+  "bodyStyle": "SUV",
+  "title": "Volkswagen T-Roc",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_2f2694fa8b3a44dbb49d9032955f9e2d~mv2.webp",
+  "model": "T-Roc Cabrio",
+  "description": "Explore the T-Roc Cabrio, check equipment and see what your daily journeys could cost.",
+  "_id": "54f77959-9aeb-4a09-84ec-aab50df2e104",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.046Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_79789e638e0a4609b97f274a4e7b29ea.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.046Z"
+  },
+  "brand": "Volkswagen",
+  "heroAlt": "Volkswagen T-Roc Cabrio exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_2f2694fa8b3a44dbb49d9032955f9e2d~mv2.webp | Exterior | Volkswagen T-Roc Cabrio exterior model image",
+  "modelKey": "volkswagen-t-roc-cabrio",
+  "sortOrder": 11,
+  "intro": "Convertible · 2 versions",
+  "bodyStyle": "Convertible",
+  "title": "Volkswagen T-Roc Cabrio",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_6b9ce025f02b42458e5a5b3d060a59af~mv2.webp",
+  "model": "Tiguan",
+  "description": "Explore the Tiguan, check equipment and see what your daily journeys could cost.",
+  "_id": "11b8ff38-1560-40b7-b9df-4e1593da3d39",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.045Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_21f45aaf501048619408606d27deddab.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.045Z"
+  },
+  "brand": "Volkswagen",
+  "heroAlt": "Volkswagen Tiguan exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_6b9ce025f02b42458e5a5b3d060a59af~mv2.webp | Exterior | Volkswagen Tiguan exterior model image\nhttps://static.wixstatic.com/media/2ea7da_a6d74eb43b2f44f8a21f6b8defbd4b66~mv2.jpg | Exterior | Volkswagen Tiguan",
+  "modelKey": "volkswagen-tiguan",
+  "sortOrder": 12,
+  "intro": "SUV · 10 versions",
+  "bodyStyle": "SUV",
+  "title": "Volkswagen Tiguan",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_1154c66295544f0fa02566963e21c71d~mv2.webp",
+  "model": "Tayron",
+  "description": "Explore the Tayron, check equipment and see what your daily journeys could cost.",
+  "_id": "d80d126c-7ba9-4904-8b61-2cb5188222b7",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.044Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_293738c6dd1049beb18c9571813664be.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.044Z"
+  },
+  "brand": "Volkswagen",
+  "heroAlt": "Volkswagen Tayron exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_1154c66295544f0fa02566963e21c71d~mv2.webp | Exterior | Volkswagen Tayron exterior model image",
+  "modelKey": "volkswagen-tayron",
+  "sortOrder": 13,
+  "intro": "SUV · 9 versions",
+  "bodyStyle": "SUV",
+  "title": "Volkswagen Tayron",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_cb0f43e2a53044baa8094ac5d5b8c3f4~mv2.webp",
+  "model": "A3 Sedan",
+  "description": "Explore the A3 Sedan, check equipment and see what your daily journeys could cost.",
+  "_id": "86e5ccad-abb0-4950-b98a-676a6e24a526",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.043Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_5a9eaa4eea494965a1d54090ce6c821c.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.043Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi A3 Sedan exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_cb0f43e2a53044baa8094ac5d5b8c3f4~mv2.webp | Exterior | Audi A3 Sedan exterior model image",
+  "modelKey": "audi-a3-sedan",
+  "sortOrder": 14,
+  "intro": "Saloon · 7 versions",
+  "bodyStyle": "Saloon",
+  "title": "Audi A3 Sedan",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_38af8ed8bf7c4829af99798e6b88bc00~mv2.webp",
+  "model": "A3 Sportback",
+  "description": "Explore the A3 Sportback, check equipment and see what your daily journeys could cost.",
+  "_id": "8f47c88a-6d9d-455c-a8cd-7285634d9b6f",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.042Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_7a6194b832d44a6cb9efdd446a5074b9.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.042Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi A3 Sportback exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_38af8ed8bf7c4829af99798e6b88bc00~mv2.webp | Exterior | Audi A3 Sportback exterior model image",
+  "modelKey": "audi-a3-sportback",
+  "sortOrder": 15,
+  "intro": "Hatchback · 11 versions",
+  "bodyStyle": "Hatchback",
+  "title": "Audi A3 Sportback",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_8d65bc5794374338ae2ef598fc252a9d~mv2.webp",
+  "model": "A5 Limousine",
+  "description": "Explore the A5 Limousine, check equipment and see what your daily journeys could cost.",
+  "_id": "2d03250e-91bf-4c8b-97a9-f04eb63b4fee",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.041Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_decfeaf11b8e458db817750cd58a74d2.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.041Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi A5 Limousine exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_8d65bc5794374338ae2ef598fc252a9d~mv2.webp | Exterior | Audi A5 Limousine exterior model image",
+  "modelKey": "audi-a5-limousine",
+  "sortOrder": 16,
+  "intro": "Saloon · 8 versions",
+  "bodyStyle": "Saloon",
+  "title": "Audi A5 Limousine",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_6adf17c4a44e449c9d69352f1f4fd14b~mv2.webp",
+  "model": "A5 Avant",
+  "description": "Explore the A5 Avant, check equipment and see what your daily journeys could cost.",
+  "_id": "29b1a875-6ce2-45ae-ba29-0d139d4888dd",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.040Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_dce31365329748afa5e05d40a84fe98b.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.040Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi A5 Avant exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_6adf17c4a44e449c9d69352f1f4fd14b~mv2.webp | Exterior | Audi A5 Avant exterior model image",
+  "modelKey": "audi-a5-avant",
+  "sortOrder": 17,
+  "intro": "Estate · 8 versions",
+  "bodyStyle": "Estate",
+  "title": "Audi A5 Avant",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_23a0e0e229ca4d5586345a9a08fc3f81~mv2.webp",
+  "model": "A6 e-tron Sportback",
+  "description": "Explore the A6 e-tron Sportback, check equipment and see what your daily journeys could cost.",
+  "_id": "edefd761-940e-46eb-9095-57dba29d1f2f",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.039Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_5829986f7c144efcaae9f5e03c72a000.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.039Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi A6 e-tron Sportback exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_23a0e0e229ca4d5586345a9a08fc3f81~mv2.webp | Exterior | Audi A6 e-tron Sportback exterior model image",
+  "modelKey": "audi-a6-e-tron-sportback",
+  "sortOrder": 18,
+  "intro": "Saloon · 4 versions",
+  "bodyStyle": "Saloon",
+  "title": "Audi A6 e-tron Sportback",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_da09c69efa9648e8a82f29b8ea1ad57c~mv2.webp",
+  "model": "A6 e-tron Avant",
+  "description": "Explore the A6 e-tron Avant, check equipment and see what your daily journeys could cost.",
+  "_id": "74bf5e35-a5b9-4c69-bd45-56e0e925c39e",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.038Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_3c76e8f35c7249b2ba76048b064e047f.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.038Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi A6 e-tron Avant exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_da09c69efa9648e8a82f29b8ea1ad57c~mv2.webp | Exterior | Audi A6 e-tron Avant exterior model image",
+  "modelKey": "audi-a6-e-tron-avant",
+  "sortOrder": 19,
+  "intro": "Estate · 4 versions",
+  "bodyStyle": "Estate",
+  "title": "Audi A6 e-tron Avant",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_80ffa26edc75441d90193bf5733b4820~mv2.webp",
+  "model": "e-tron GT",
+  "description": "Explore the e-tron GT, check equipment and see what your daily journeys could cost.",
+  "_id": "f160087c-2637-4d06-984b-abc5047eaceb",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.037Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_a7f4fc9bf502408a9730c3ccc3c300b1.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.037Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi e-tron GT exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_80ffa26edc75441d90193bf5733b4820~mv2.webp | Exterior | Audi e-tron GT exterior model image",
+  "modelKey": "audi-e-tron-gt",
+  "sortOrder": 20,
+  "intro": "Saloon · 3 versions",
+  "bodyStyle": "Saloon",
+  "title": "Audi e-tron GT",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_4e8ed9ebd3f1426d980179ab11c8ac17~mv2.webp",
+  "model": "Q3",
+  "description": "Explore the Q3, check equipment and see what your daily journeys could cost.",
+  "_id": "cb3552eb-190d-4ea8-8df4-a46691a97d3c",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.036Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_6a47471a44064da8b0d5da6ef07a6661.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.036Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi Q3 exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_4e8ed9ebd3f1426d980179ab11c8ac17~mv2.webp | Exterior | Audi Q3 exterior model image\nhttps://static.wixstatic.com/media/2ea7da_7bec001e3bdc4220b4788f814e4765e8~mv2.jpg | Exterior | Audi Q3 rear exterior view",
+  "modelKey": "audi-q3",
+  "sortOrder": 21,
+  "intro": "SUV · 6 versions",
+  "bodyStyle": "SUV",
+  "title": "Audi Q3",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_b8669ab0e15d47e48919a17f3c4ca8ef~mv2.webp",
+  "model": "Q3 Sportback",
+  "description": "Explore the Q3 Sportback, check equipment and see what your daily journeys could cost.",
+  "_id": "08bf0151-c716-4150-92b7-0ceea001abe9",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.035Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_649afc66e4974d06a642eb6db06f1d3a.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.035Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi Q3 Sportback exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_b8669ab0e15d47e48919a17f3c4ca8ef~mv2.webp | Exterior | Audi Q3 Sportback exterior model image",
+  "modelKey": "audi-q3-sportback",
+  "sortOrder": 22,
+  "intro": "SUV · 6 versions",
+  "bodyStyle": "SUV",
+  "title": "Audi Q3 Sportback",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_07888c94e0c642d08c30d78d720df142~mv2.webp",
+  "model": "Q4 e-tron",
+  "description": "Explore the Q4 e-tron, check equipment and see what your daily journeys could cost.",
+  "_id": "15cd0d20-6f14-4740-836f-648fed2b74db",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.034Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_7c7d637ef3454c52bf2b712ef230c4df.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.034Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi Q4 e-tron exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_07888c94e0c642d08c30d78d720df142~mv2.webp | Exterior | Audi Q4 e-tron exterior model image",
+  "modelKey": "audi-q4-e-tron",
+  "sortOrder": 23,
+  "intro": "SUV · 4 versions",
+  "bodyStyle": "SUV",
+  "title": "Audi Q4 e-tron",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_5a9d36fcbdfb45a5836606c803bf8f05~mv2.webp",
+  "model": "Q4 e-tron Sportback",
+  "description": "Explore the Q4 e-tron Sportback, check equipment and see what your daily journeys could cost.",
+  "_id": "72cbcada-9dbd-4bf5-b342-7c5d02f9d1cc",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.033Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_fc252d739190459ab1eb45761fae9866.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.033Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi Q4 e-tron Sportback exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_5a9d36fcbdfb45a5836606c803bf8f05~mv2.webp | Exterior | Audi Q4 e-tron Sportback exterior model image",
+  "modelKey": "audi-q4-e-tron-sportback",
+  "sortOrder": 24,
+  "intro": "SUV · 4 versions",
+  "bodyStyle": "SUV",
+  "title": "Audi Q4 e-tron Sportback",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_173afb868bd845c18898bda87069ee5c~mv2.webp",
+  "model": "Q5",
+  "description": "Explore the Q5, check equipment and see what your daily journeys could cost.",
+  "_id": "1926bc2c-556e-423e-b29f-394550f79962",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.032Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_74c39e2d90cf4088bff44be7c0d27045.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.032Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi Q5 exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_173afb868bd845c18898bda87069ee5c~mv2.webp | Exterior | Audi Q5 exterior model image",
+  "modelKey": "audi-q5",
+  "sortOrder": 25,
+  "intro": "SUV · 7 versions",
+  "bodyStyle": "SUV",
+  "title": "Audi Q5",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_c85d27c2d38a4e5b8e3bff9194a6970b~mv2.webp",
+  "model": "Q5 Sportback",
+  "description": "Explore the Q5 Sportback, check equipment and see what your daily journeys could cost.",
+  "_id": "ae423926-50b4-494e-bac9-024b140f1a34",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.031Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_ceceb4b4658348a4b48d307e47091372.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.031Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi Q5 Sportback exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_c85d27c2d38a4e5b8e3bff9194a6970b~mv2.webp | Exterior | Audi Q5 Sportback exterior model image",
+  "modelKey": "audi-q5-sportback",
+  "sortOrder": 26,
+  "intro": "SUV · 6 versions",
+  "bodyStyle": "SUV",
+  "title": "Audi Q5 Sportback",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_4ea0b90bb9394754836369c52961febe~mv2.webp",
+  "model": "Q6 e-tron",
+  "description": "Explore the Q6 e-tron, check equipment and see what your daily journeys could cost.",
+  "_id": "ceadcde0-4169-49d9-ad8b-f3e8418b651b",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.030Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_05bcaf06d86047068c78437c23979b6f.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.030Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi Q6 e-tron exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_4ea0b90bb9394754836369c52961febe~mv2.webp | Exterior | Audi Q6 e-tron exterior model image",
+  "modelKey": "audi-q6-e-tron",
+  "sortOrder": 27,
+  "intro": "SUV · 4 versions",
+  "bodyStyle": "SUV",
+  "title": "Audi Q6 e-tron",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_2353b53f73ab453698788bde0c484a6c~mv2.webp",
+  "model": "Q6 Sportback e-tron",
+  "description": "Explore the Q6 Sportback e-tron, check equipment and see what your daily journeys could cost.",
+  "_id": "e23c0a34-d2f5-4c54-9619-269cb77522fb",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.029Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_df133c3915f94defba86a5e8abc80700.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.029Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi Q6 Sportback e-tron exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_2353b53f73ab453698788bde0c484a6c~mv2.webp | Exterior | Audi Q6 Sportback e-tron exterior model image",
+  "modelKey": "audi-q6-sportback-e-tron",
+  "sortOrder": 28,
+  "intro": "SUV · 4 versions",
+  "bodyStyle": "SUV",
+  "title": "Audi Q6 Sportback e-tron",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_747e6dd438c1433a83a54e5e6c42dd83~mv2.webp",
+  "model": "Q7",
+  "description": "Explore the Q7, check equipment and see what your daily journeys could cost.",
+  "_id": "0c924094-260c-47ed-86c1-ae90d0b67f11",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.028Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_6a0e77f837644a4fb98d232e7852774b.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.028Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi Q7 exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_747e6dd438c1433a83a54e5e6c42dd83~mv2.webp | Exterior | Audi Q7 exterior model image",
+  "modelKey": "audi-q7",
+  "sortOrder": 29,
+  "intro": "SUV · 9 versions",
+  "bodyStyle": "SUV",
+  "title": "Audi Q7",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_0126eec350f6410e99b84fb4ac750162~mv2.webp",
+  "model": "Q8",
+  "description": "Explore the Q8, check equipment and see what your daily journeys could cost.",
+  "_id": "41c49323-4192-4b9b-b28c-c879c1a8f2ff",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.027Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_df7bb88f75964a14b1662ceed85c6201.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.027Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi Q8 exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_0126eec350f6410e99b84fb4ac750162~mv2.webp | Exterior | Audi Q8 exterior model image",
+  "modelKey": "audi-q8",
+  "sortOrder": 30,
+  "intro": "SUV · 6 versions",
+  "bodyStyle": "SUV",
+  "title": "Audi Q8",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_7f18ecf2e1a146c4a7c2f4517d14abbc~mv2.webp",
+  "model": "RS Q8",
+  "description": "Explore the RS Q8, check equipment and see what your daily journeys could cost.",
+  "_id": "19c83edb-77bf-406b-ae52-c173842da37b",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.026Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_9e54fe61275541bc83b341c6e69d9c3c.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.026Z"
+  },
+  "brand": "Audi",
+  "heroAlt": "Audi RS Q8 exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_7f18ecf2e1a146c4a7c2f4517d14abbc~mv2.webp | Exterior | Audi RS Q8 exterior model image",
+  "modelKey": "audi-rsq8",
+  "sortOrder": 31,
+  "intro": "SUV · 2 versions",
+  "bodyStyle": "SUV",
+  "title": "Audi RS Q8",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_2cc170f24827421aa7499dceef32fb68~mv2.webp",
+  "model": "Ibiza",
+  "description": "Explore the Ibiza, check equipment and see what your daily journeys could cost.",
+  "_id": "3640ff3f-69b0-4a8e-b312-ba880854c4c0",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.025Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_5bc153ca606d466a86b9ff4485f73d5a.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.025Z"
+  },
+  "brand": "SEAT",
+  "heroAlt": "SEAT Ibiza exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_2cc170f24827421aa7499dceef32fb68~mv2.webp | Exterior | SEAT Ibiza exterior model image\nhttps://static.wixstatic.com/media/2ea7da_e79b094cc46d4a6da95d6ea85dbcd5ff~mv2.jpg | Interior | Seat ibiza interior details including the embossed standard seats for fr in nuance black. ",
+  "modelKey": "seat-ibiza",
+  "sortOrder": 32,
+  "intro": "Hatchback · 3 versions",
+  "bodyStyle": "Hatchback",
+  "title": "SEAT Ibiza",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_ea262c1a9531442499375cdf81f8eaf1~mv2.webp",
+  "model": "Ibiza Van",
+  "description": "Explore the Ibiza Van, check equipment and see what your daily journeys could cost.",
+  "_id": "bac16d7e-f969-4dbf-a7f6-3248beb67cfd",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.024Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_6e799dd62aea41798bc2a60ce6e57f70.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.024Z"
+  },
+  "brand": "SEAT",
+  "heroAlt": "SEAT Ibiza Van exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_ea262c1a9531442499375cdf81f8eaf1~mv2.webp | Exterior | SEAT Ibiza Van exterior model image",
+  "modelKey": "seat-ibiza-van",
+  "sortOrder": 33,
+  "intro": "Van · 1 version",
+  "bodyStyle": "Van",
+  "title": "SEAT Ibiza Van",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_9be2194b85b348b8a75cef3fd32422e5~mv2.webp",
+  "model": "Leon",
+  "description": "Explore the Leon, check equipment and see what your daily journeys could cost.",
+  "_id": "36f59d8a-e2e7-472e-9d8a-1d43128077d3",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.023Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_cecea45f321e4510abf2baa853904af5.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.023Z"
+  },
+  "brand": "SEAT",
+  "heroAlt": "SEAT Leon exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_9be2194b85b348b8a75cef3fd32422e5~mv2.webp | Exterior | SEAT Leon exterior model image",
+  "modelKey": "seat-leon",
+  "sortOrder": 34,
+  "intro": "Hatchback · 4 versions",
+  "bodyStyle": "Hatchback",
+  "title": "SEAT Leon",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_bcd3a4246e604462b0bd836d535f4d7e~mv2.webp",
+  "model": "Arona",
+  "description": "Explore the Arona, check equipment and see what your daily journeys could cost.",
+  "_id": "d2449558-c2a7-4ff9-9523-5c82481f6738",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.022Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_4bebde28f0254dfd8a14acc462893bb3.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.022Z"
+  },
+  "brand": "SEAT",
+  "heroAlt": "SEAT Arona exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_bcd3a4246e604462b0bd836d535f4d7e~mv2.webp | Exterior | SEAT Arona exterior model image",
+  "modelKey": "seat-arona",
+  "sortOrder": 35,
+  "intro": "SUV · 3 versions",
+  "bodyStyle": "SUV",
+  "title": "SEAT Arona",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_3898baa0327541adba28fb5c327d9c50~mv2.webp",
+  "model": "Raval",
+  "description": "Explore the Raval, check equipment and see what your daily journeys could cost.",
+  "_id": "37ec13e3-c2c0-4510-8d3f-b30d48faaf1e",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.021Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_ccd17e053e794211a4f10e099462857c.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.021Z"
+  },
+  "brand": "CUPRA",
+  "heroAlt": "CUPRA Raval exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_3898baa0327541adba28fb5c327d9c50~mv2.webp | Exterior | CUPRA Raval exterior model image\nhttps://static.wixstatic.com/media/2ea7da_6e59122e75304114b5727bcfb085d8d6~mv2.jpg | Interior | CUPRA Raval VZ interior showcasing the features of the Light & Sound Pack.\nhttps://static.wixstatic.com/media/2ea7da_f2c4f11bf4dc4d0cb7b34f82cdf045a5~mv2.jpg | Exterior | CUPRA Raval VZ in manganese mat driving. The car integrates features that support semi-autonomous drive, such as travel assist 3.0, predictive acc and front traffic alert.",
+  "modelKey": "cupra-raval",
+  "sortOrder": 36,
+  "intro": "Hatchback · 3 versions",
+  "bodyStyle": "Hatchback",
+  "title": "CUPRA Raval",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_f22ab8a73e7741c495843dd77e7341a2~mv2.webp",
+  "model": "Tavascan",
+  "description": "Explore the Tavascan, check equipment and see what your daily journeys could cost.",
+  "_id": "ccb9de76-8a35-42e3-82a9-69066c3a5b91",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.020Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_a487e4eac967435e8a77a7e1d74f8f64.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.020Z"
+  },
+  "brand": "CUPRA",
+  "heroAlt": "CUPRA Tavascan exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_f22ab8a73e7741c495843dd77e7341a2~mv2.webp | Exterior | CUPRA Tavascan exterior model image",
+  "modelKey": "cupra-tavascan",
+  "sortOrder": 37,
+  "intro": "SUV · 2 versions",
+  "bodyStyle": "SUV",
+  "title": "CUPRA Tavascan",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_3c3222d074a74fa187a4c9e94c2e06b3~mv2.webp",
+  "model": "Terramar",
+  "description": "Explore the Terramar, check equipment and see what your daily journeys could cost.",
+  "_id": "72f2847f-c82a-4d77-9945-4fe30a98a45e",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.019Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_3bd63b8348ad4eb7a4ad8021abdf3828.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.019Z"
+  },
+  "brand": "CUPRA",
+  "heroAlt": "CUPRA Terramar exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_3c3222d074a74fa187a4c9e94c2e06b3~mv2.webp | Exterior | CUPRA Terramar exterior model image\nhttps://static.wixstatic.com/media/2ea7da_4b2a3d224f9d46ff8afc433dce0bba7e~mv2.jpg | Interior | New CUPRA Terramar interior with infotainment system 12.9 inch, steering wheel paddles and copper accent dashboard.",
+  "modelKey": "cupra-terramar",
+  "sortOrder": 38,
+  "intro": "SUV · 5 versions",
+  "bodyStyle": "SUV",
+  "title": "CUPRA Terramar",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_b3c2cb1c3da54d30a9a39f87e48da4e0~mv2.webp",
+  "model": "Born",
+  "description": "Explore the Born, check equipment and see what your daily journeys could cost.",
+  "_id": "3bdf5a6b-6247-4fe5-9e27-1539869812fe",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.018Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_8424f02936304106bcb65b380462aede.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.018Z"
+  },
+  "brand": "CUPRA",
+  "heroAlt": "CUPRA Born exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_b3c2cb1c3da54d30a9a39f87e48da4e0~mv2.webp | Exterior | CUPRA Born exterior model image",
+  "modelKey": "cupra-born",
+  "sortOrder": 39,
+  "intro": "Hatchback · 3 versions",
+  "bodyStyle": "Hatchback",
+  "title": "CUPRA Born",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_9c8966b2e6684ceab9f16770be9a6726~mv2.webp",
+  "model": "Leon",
+  "description": "Explore the Leon, check equipment and see what your daily journeys could cost.",
+  "_id": "c153e583-eda5-4c31-8044-02801e5e2260",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.017Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_281301be75d7443b91468300677e2b63.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.017Z"
+  },
+  "brand": "CUPRA",
+  "heroAlt": "CUPRA Leon exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_9c8966b2e6684ceab9f16770be9a6726~mv2.webp | Exterior | CUPRA Leon exterior model image",
+  "modelKey": "cupra-leon",
+  "sortOrder": 40,
+  "intro": "Hatchback · 4 versions",
+  "bodyStyle": "Hatchback",
+  "title": "CUPRA Leon",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_2f473fdbb8184ee2b0f57aa78c70c9dd~mv2.webp",
+  "model": "Formentor",
+  "description": "Explore the Formentor, check equipment and see what your daily journeys could cost.",
+  "_id": "a23cdc09-c2d6-4c09-ae1a-f909f2426e24",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.016Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_2379d62f181d4d9a8e41a346e15235a9.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.016Z"
+  },
+  "brand": "CUPRA",
+  "heroAlt": "CUPRA Formentor exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_2f473fdbb8184ee2b0f57aa78c70c9dd~mv2.webp | Exterior | CUPRA Formentor exterior model image",
+  "modelKey": "cupra-formentor",
+  "sortOrder": 41,
+  "intro": "SUV · 6 versions",
+  "bodyStyle": "SUV",
+  "title": "CUPRA Formentor",
+  "imageFit": "contain"
+ },
+ {
+  "feature3Image": "https://cdn.skoda-storyboard.com/2022/02/01_FABIA_MONTE_CARLO_new-1440x960.jpg",
+  "feature2Label": "Infotainment",
+  "feature1Label": "Cabin & storage",
+  "feature1Image": "https://cdn.skoda-storyboard.com/2021/05/Simply_Clever_New_FABIA.jpg",
+  "feature2List": "Wired and wireless SmartLink\nBluetooth and DAB digital radio\nUSB-C connectivity\nVirtual Cockpit and wireless charging standard on Monte Carlo",
+  "heroImage": "https://cdn.skoda-storyboard.com/2021/05/Header_New_FABIA-1920x729.jpg",
+  "warrantyImage": "https://cdn.skoda-storyboard.com/2021/05/Design_New_FABIA.jpg",
+  "priceNote": "Indicative prices from the March 2026 Unicars price list include 19% VAT, registration and road tax. Optional equipment is extra. Confirm current pricing and availability with Unicars.",
+  "included": "LED headlights\nFront and rear parking sensors\nWired and wireless SmartLink\nLane Assist and emergency braking",
+  "model": "Fabia",
+  "faqs": "How much does the Škoda Fabia cost in Cyprus? | The March 2026 Unicars price list shows €19,300 for the 95 PS Selection manual, €20,800 for the 116 PS Selection DSG and €24,300 for the 150 PS Monte Carlo DSG. Prices include 19% VAT, registration and road tax.\nWhich Fabia versions are automatic? | The 116 PS Selection and the 150 PS Monte Carlo both have a seven-speed DSG automatic. The 95 PS Selection has a five-speed manual.\nWhat is the difference between Selection and Monte Carlo? | Monte Carlo adds a 150 PS engine, 17-inch alloy wheels, front sports seats, Climatronic, Virtual Cockpit, adaptive cruise control and a rear-view camera as standard.\nWhat is the Fabia’s fuel consumption? | Combined WLTP consumption is 5.0 L/100 km for the 95 PS manual, 5.3 L/100 km for the 116 PS DSG and 5.4 L/100 km for the 150 PS DSG. Actual results vary.\nWhat warranty is included? | The Unicars price list shows a five-year vehicle warranty up to 100,000 km, five years of roadside assistance, 12 years of anti-corrosion cover and three years of paintwork cover.\nHow do I arrange a test drive? | Select Book a Test Drive and share your preferred showroom and date. The Unicars team will confirm your appointment.",
+  "feature2Image": "https://cdn.skoda-storyboard.com/2021/05/Infotainment_New_FABIA.jpg",
+  "description": "Choose a Fabia Selection with a manual or DSG gearbox, or the 150 PS Monte Carlo with sports seats and a 1.5 TSI engine.",
+  "_id": "73521adc-1949-4e6b-9771-e6e05848aad8",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.015Z"
+  },
+  "published": true,
+  "priceList": "https://www.unicars.com/gr/docs/pl/fabia.pdf",
+  "warranty": "5 years | Vehicle warranty up to 100,000 km\n5 years | 24-hour roadside assistance\n12 years | Anti-corrosion warranty\n3 years | Paintwork warranty",
+  "feature3List": "LED headlights on both trims\nFront and rear parking sensors on both trims\nLane Assist and autonomous emergency braking\nAdaptive cruise control and rear-view camera standard on Monte Carlo",
+  "closingImage": "https://cdn.skoda-storyboard.com/2021/05/Header_New_FABIA-1920x729.jpg",
+  "feature3Title": "Help in traffic and when parking",
+  "feature3Text": "Both trims have LED headlights, Lane Assist, emergency braking and parking sensors front and rear. Monte Carlo includes adaptive cruise control and a rear-view camera, which are optional on Selection.",
+  "_updatedDate": {
+   "$date": "2026-12-14T12:32:11.678Z"
+  },
+  "feature1List": "380-litre boot\nSplit-folding rear backrest\nHeight-adjustable front seats with lumbar adjustment\nFront centre armrest",
+  "brand": "Škoda",
+  "heroAlt": "Fourth-generation Škoda Fabia exterior",
+  "gallery": "https://cdn.skoda-storyboard.com/2021/05/Design_New_FABIA.jpg | Exterior | Fourth-generation Škoda Fabia exterior design\nhttps://cdn.skoda-storyboard.com/2021/05/Header_New_FABIA-1920x729.jpg | Exterior | Fourth-generation Škoda Fabia\nhttps://cdn.skoda-storyboard.com/2022/02/01_FABIA_MONTE_CARLO_new-1440x960.jpg | Exterior | Škoda Fabia Monte Carlo with black exterior detailing\nhttps://cdn.skoda-storyboard.com/2021/05/Infotainment_New_FABIA.jpg | Interior | Škoda Fabia dashboard and infotainment\nhttps://cdn.skoda-storyboard.com/2021/05/Simply_Clever_New_FABIA.jpg | Detail | Škoda Fabia Simply Clever detail",
+  "modelKey": "skoda-fabia",
+  "feature1Title": "Room for the weekly shop and weekends away",
+  "feature3Label": "Driver assistance",
+  "feature1Text": "A 380-litre boot gives you space for shopping or luggage. The folding rear backrest lets you carry longer items. Both trims have height-adjustable front seats with manual lumbar adjustment.",
+  "feature2Title": "Connect your phone with SmartLink",
+  "drivingTitle": "What does the Fabia use on the road?",
+  "drivingImage": "https://cdn.skoda-storyboard.com/2021/05/Header_New_FABIA-1920x729.jpg",
+  "sortOrder": 42,
+  "eyebrow": "Škoda · Petrol hatchback",
+  "intro": "A compact hatchback with a 380-litre boot.",
+  "drivingText": "Combined WLTP fuel consumption is 5.0 L/100 km for the 95 PS manual, 5.3 L/100 km for the 116 PS DSG and 5.4 L/100 km for the 150 PS DSG. Actual fuel use varies with traffic, driving style and equipment. Use these figures as a starting point for the fuel cost calculator.",
+  "equipment": "Engine and gearbox | 1.0 TSI 95 PS, 5-speed manual or 1.0 TSI 116 PS, 7-speed DSG | 1.5 TSI 150 PS, 7-speed DSG\nMaximum power | 70 kW (95 PS) / 85 kW (116 PS) | 110 kW (150 PS)\nMaximum torque | 175 Nm manual / 200 Nm DSG | 250 Nm\n0–100 km/h | 10.7 s manual / 9.7 s DSG | 8.0 s\nMaximum speed | 190 km/h manual / 202 km/h DSG | 222 km/h\nCombined fuel consumption (WLTP) | 5.0 L/100 km manual / 5.3 L/100 km DSG | 5.4 L/100 km\nCombined CO₂ emissions (WLTP) | 113 g/km manual / 120 g/km DSG | 123 g/km\nStandard wheels | 15-inch Rotare alloys | 17-inch Procyon alloys\nFront seats and interior | Loft upholstery with manual lumbar adjustment | Monte Carlo upholstery, sports seats and ambient lighting\nAir conditioning | Manual, with Climatronic optional | Climatronic\nDriver display | Digital display, with Virtual Cockpit optional | Virtual Cockpit\nSmartLink and Bluetooth | Standard | Standard\nWireless phone charging | Optional | Standard\nLED headlights and parking sensors | Standard | Standard\nCruise control | Cruise control with speed limiter, adaptive cruise optional | Adaptive cruise control with follow-to-stop\nRear-view camera | Optional | Standard\nKeyless system | Keyless Go, with KESSY optional | KESSY keyless entry and start\nMetallic paint | Optional (€450) | Optional (€450)",
+  "bodyStyle": "Hatchback",
+  "feature2Text": "Both trims have wired and wireless SmartLink, Bluetooth and DAB radio. Monte Carlo adds Virtual Cockpit and wireless phone charging as standard.",
+  "title": "Škoda Fabia",
+  "storyImage": "https://cdn.skoda-storyboard.com/2021/05/Design_New_FABIA.jpg",
+  "imageFit": "cover"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_e6d2a987bec54960a90c3c978fcced3c~mv2.webp",
+  "model": "Fabia 130",
+  "description": "Explore the Fabia 130, check equipment and see what your daily journeys could cost.",
+  "_id": "56aa3de6-6c48-4706-a104-53de88fccb54",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.014Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_6c62a56e89dd45649731eee7e04c8991.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.014Z"
+  },
+  "brand": "Škoda",
+  "heroAlt": "Škoda Fabia 130 exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_e6d2a987bec54960a90c3c978fcced3c~mv2.webp | Exterior | Škoda Fabia 130 exterior model image",
+  "modelKey": "skoda-fabia-130",
+  "sortOrder": 43,
+  "intro": "Hatchback · 1 version",
+  "bodyStyle": "Hatchback",
+  "title": "Škoda Fabia 130",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_ddc5d461681a4b179d73acc27056e94f~mv2.webp",
+  "model": "Octavia",
+  "description": "Explore the Octavia, check equipment and see what your daily journeys could cost.",
+  "_id": "0d43b312-b4f7-4082-b415-a6951bfd1868",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.013Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_9a7deb5e4a654131ba83fbaac1926de7.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.013Z"
+  },
+  "brand": "Škoda",
+  "heroAlt": "Škoda Octavia exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_ddc5d461681a4b179d73acc27056e94f~mv2.webp | Exterior | Škoda Octavia exterior model image\nhttps://static.wixstatic.com/media/2ea7da_0713e1c989d24abdb32bf32cceed7365~mv2.jpg | Interior | Škoda Octavia interior",
+  "modelKey": "skoda-octavia",
+  "sortOrder": 44,
+  "intro": "Saloon · 3 versions",
+  "bodyStyle": "Saloon",
+  "title": "Škoda Octavia",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_ae1866b97f0f406cbcbfe11fe839bf09~mv2.webp",
+  "model": "Octavia Combi",
+  "description": "Explore the Octavia Combi, check equipment and see what your daily journeys could cost.",
+  "_id": "5413d653-1453-4ffe-935e-db6fa80e6d49",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.012Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_b16c32fce9694ea0a982e8dd4da2b6c1.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.012Z"
+  },
+  "brand": "Škoda",
+  "heroAlt": "Škoda Octavia Combi exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_ae1866b97f0f406cbcbfe11fe839bf09~mv2.webp | Exterior | Škoda Octavia Combi exterior model image",
+  "modelKey": "skoda-octavia-combi",
+  "sortOrder": 45,
+  "intro": "Estate · 3 versions",
+  "bodyStyle": "Estate",
+  "title": "Škoda Octavia Combi",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_e69dd1b4d79941d58cc0cb4762164082~mv2.webp",
+  "model": "Octavia RS",
+  "description": "Explore the Octavia RS, check equipment and see what your daily journeys could cost.",
+  "_id": "645c7aec-cf5e-4b2b-bafc-b7e3e7119fe7",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.011Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_df1e0ed41e9e42808bdc54c2851a9f3b.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.011Z"
+  },
+  "brand": "Škoda",
+  "heroAlt": "Škoda Octavia RS exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_e69dd1b4d79941d58cc0cb4762164082~mv2.webp | Exterior | Škoda Octavia RS exterior model image",
+  "modelKey": "skoda-octavia-rs",
+  "sortOrder": 46,
+  "intro": "Saloon · 2 versions",
+  "bodyStyle": "Saloon",
+  "title": "Škoda Octavia RS",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_68769a22423d4281811869bf5ea387b6~mv2.webp",
+  "model": "Elroq",
+  "description": "Explore the Elroq, check equipment and see what your daily journeys could cost.",
+  "_id": "984f7c14-7367-4f48-aaa5-0bfd5b62264d",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.010Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_42888e2d183d4630a387bc30f86a8adb.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.010Z"
+  },
+  "brand": "Škoda",
+  "heroAlt": "Škoda Elroq exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_68769a22423d4281811869bf5ea387b6~mv2.webp | Exterior | Škoda Elroq exterior model image\nhttps://static.wixstatic.com/media/2ea7da_2cf21854c8dd4ff5bc03e080efb37881~mv2.jpg | Interior | Škoda Elroq interior",
+  "modelKey": "skoda-elroq",
+  "sortOrder": 47,
+  "intro": "SUV · 6 versions",
+  "bodyStyle": "SUV",
+  "title": "Škoda Elroq",
+  "imageFit": "contain"
+ },
+ {
+  "feature3Image": "https://cdn.skoda-storyboard.com/2025/06/32_Skoda_Elroq_RS_82266d82-1440x960.jpg",
+  "feature2Label": "RS Lounge",
+  "rangeKm": 549,
+  "feature1Label": "Performance",
+  "dcMinutes": 26,
+  "feature1Image": "https://cdn.skoda-storyboard.com/2025/06/35_Skoda_Elroq_RS_8457a1f7-1440x960.jpg",
+  "feature2List": "Heated front sports seats\n13-inch infotainment with navigation and SmartLink\nWireless phone charging and USB-C connectivity\nAmbient cabin lighting and hands-free tailgate",
+  "heroImage": "https://cdn.skoda-storyboard.com/2025/06/32_Skoda_Elroq_RS_82266d82-1440x960.jpg",
+  "warrantyImage": "https://cdn.skoda-storyboard.com/2025/03/3_Skoda_Elroq_RS_feed_de5adf7d.jpg",
+  "chargingOptions": "Home wallbox | up to 11 kW AC | Overnight charging | Charging speed depends on your wallbox and electrical installation. Optional Škoda wallboxes are listed in the Unicars price list. | 11\nPublic AC charging | up to 11 kW AC | Type 2 charging | Use the included Mode 3 charging cable at compatible public AC points. | 11\nDC rapid charging | up to 185 kW DC | 10–80% in around 26 minutes | Charging speed varies with the charger, battery temperature and state of charge. | 185",
+  "priceNote": "Indicative price from the October 2025 Unicars price list. Includes 19% VAT, registration and road tax. Optional equipment is extra. Confirm current pricing and availability with Unicars.",
+  "included": "Mode 3 Type 2 charging cable (16 A)",
+  "model": "Elroq RS",
+  "faqs": "How much does the Škoda Elroq RS cost in Cyprus? | The October 2025 Unicars price list shows €56,000 including 19% VAT, registration and road tax. Contact Unicars to confirm current pricing, options and availability.\nWhat is the driving range of the Elroq RS? | The Unicars price list gives a WLTP range of 549 km. Actual range varies with driving style, conditions and equipment.\nHow quickly can the Elroq RS charge? | It accepts up to 185 kW on a compatible DC charger. Škoda quotes around 26 minutes from 10% to 80% under suitable conditions. For home or public AC charging, the car supports up to 11 kW.\nWhich equipment is optional? | The Unicars price list details the Transport, Winter, Advanced and MAXX.I packages, plus optional 21-inch Vision wheels and metallic paint.\nWhat warranty is included? | The Unicars price list gives a five-year vehicle warranty up to 100,000 km and an eight-year high-voltage battery warranty up to 160,000 km, whichever comes first. Ask Unicars for the full terms.\nHow can I request a quote or test drive? | Use Request a Quote or Book a Test Drive on this page. The Unicars team will confirm the details with you.",
+  "feature2Image": "https://cdn.skoda-storyboard.com/2025/03/10_Skoda_Elroq_RS_Interior_17bb0144.jpg",
+  "description": "The Škoda Elroq RS pairs 0–100 km/h in 5.4 seconds with up to 549 km of WLTP range. Heated sports seats and a hands-free tailgate make it just as practical for everyday driving.",
+  "_id": "1e0212e8-ac20-4c5b-91fa-5e73a1dff872",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.009Z"
+  },
+  "published": true,
+  "priceList": "https://www.unicars.com/gr/docs/pl/elroqrs.pdf",
+  "warranty": "5 years | Vehicle warranty up to 100,000 km\n8 years | High-voltage battery warranty up to 160,000 km, whichever comes first\n5 years | 24-hour roadside assistance\n12 years | Anti-corrosion warranty\n3 years | Paintwork warranty",
+  "feature3List": "LED Matrix headlights and front light band\nAdaptive cruise control and lane support\nForward collision warning with braking for vehicles, pedestrians and cyclists\nFront and rear parking sensors with rear-view camera",
+  "closingImage": "https://cdn.skoda-storyboard.com/2025/06/32_Skoda_Elroq_RS_82266d82-1440x960.jpg",
+  "feature3Title": "More visibility on the road and when parking",
+  "feature3Text": "LED Matrix headlights adapt their beam to the road. Front and rear parking sensors work with a rear-view camera when manoeuvring.",
+  "_updatedDate": {
+   "$date": "2026-12-14T12:01:55.720Z"
+  },
+  "feature1List": "250 kW (340 PS) maximum system power\n0–100 km/h in 5.4 seconds\n180 km/h maximum speed\n20-inch Draconis alloy wheels",
+  "brand": "Škoda",
+  "heroAlt": "Green Škoda Elroq RS on a mountain road",
+  "gallery": "https://cdn.skoda-storyboard.com/2025/06/32_Skoda_Elroq_RS_82266d82-1440x960.jpg | Exterior | Green Škoda Elroq RS on a mountain road\nhttps://cdn.skoda-storyboard.com/2025/06/35_Skoda_Elroq_RS_8457a1f7-1440x960.jpg | Exterior | Green Škoda Elroq RS in motion\nhttps://cdn.skoda-storyboard.com/2025/06/40_Skoda_Elroq_RS_b256b9b7-1440x960.jpg | Exterior | Green Škoda Elroq RS from the rear\nhttps://cdn.skoda-storyboard.com/2025/06/68_Skoda_Elroq_RS_Interior_d478aa18-1440x943.jpg | Interior | Škoda Elroq RS dashboard and centre display\nhttps://cdn.skoda-storyboard.com/2025/03/10_Skoda_Elroq_RS_Interior_17bb0144.jpg | Interior | Škoda Elroq RS sports seats\nhttps://cdn.skoda-storyboard.com/2025/03/9_Skoda_Elroq_RS_Interior_9a78626d.jpg | Detail | Škoda Elroq RS steering wheel and interior trim",
+  "modelKey": "skoda-elroq-rs",
+  "feature1Title": "Two motors. All-wheel drive.",
+  "feature3Label": "Lighting & assistance",
+  "feature1Text": "Electric motors on both axles deliver 250 kW of system power. Adaptive chassis control and dynamic steering are standard in the Cyprus specification.",
+  "feature2Title": "A cabin built around the drive",
+  "drivingTitle": "Up to 549 km on a charge",
+  "drivingImage": "https://cdn.skoda-storyboard.com/2025/06/40_Skoda_Elroq_RS_b256b9b7-1440x960.jpg",
+  "sortOrder": 48,
+  "eyebrow": "Škoda · All-electric RS SUV",
+  "intro": "250 kW. All-wheel drive. The electric SUV with an RS edge.",
+  "drivingText": "The Elroq RS has a 79 kWh usable battery (84 kWh gross). Its 549 km range is measured on the WLTP cycle. Your actual range depends on factors such as speed, weather, terrain and equipment. Škoda quotes around 26 minutes for DC charging from 10% to 80% under suitable conditions.",
+  "equipment": "Powertrain | Two electric motors, all-wheel drive\nMaximum power | 250 kW (340 PS)\nMaximum torque | 134 Nm front / 545 Nm rear\n0–100 km/h / top speed | 5.4 seconds / 180 km/h\nBattery (usable / gross) | 79 / 84 kWh\nWLTP electric range | Up to 549 km\nWLTP CO₂ emissions | 0 g/km\nMaximum DC charging | 185 kW\nChassis | Adaptive chassis control and dynamic steering\nExterior | 20-inch Draconis alloy wheels, black roof rails and rear spoiler\nLighting | LED Matrix front lights, LED rear lights and front light band\nCabin | RS Lounge, heated front sports seats and heated multifunction sports steering wheel\nInfotainment | 13-inch display, navigation, SmartLink, wireless charging and USB-C\nDriver assistance | Adaptive cruise control, lane support and collision warning with braking\nParking | Front and rear parking sensors and rear-view camera\nConvenience | Keyless Advanced and hands-free tailgate\nOptional packages | Transport €350, Winter €650, Advanced €1,800, MAXX.I €3,000\nOptional wheels | 21-inch Vision alloys €850",
+  "dcPower": 185,
+  "bodyStyle": "SUV",
+  "feature2Text": "The RS Lounge pairs heated front sports seats and a heated sports steering wheel with a 13-inch infotainment display. A hands-free tailgate makes loading easier.",
+  "title": "Škoda Elroq RS",
+  "storyImage": "https://cdn.skoda-storyboard.com/2025/06/35_Skoda_Elroq_RS_8457a1f7-1440x960.jpg",
+  "imageFit": "cover"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_ccfdb82e4f5e41078849adb79ee2b2f9~mv2.webp",
+  "model": "Kamiq",
+  "description": "Explore the Kamiq, check equipment and see what your daily journeys could cost.",
+  "_id": "ef886f9c-5bde-4982-8d47-9a4ebd47467e",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.008Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_42178c21305e4908bde24fd88dfec92d.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.008Z"
+  },
+  "brand": "Škoda",
+  "heroAlt": "Škoda Kamiq exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_ccfdb82e4f5e41078849adb79ee2b2f9~mv2.webp | Exterior | Škoda Kamiq exterior model image\nhttps://static.wixstatic.com/media/2ea7da_6973713ab22a4588a2affba79de27287~mv2.jpg | Interior | Škoda Kamiq interior",
+  "modelKey": "skoda-kamiq",
+  "sortOrder": 49,
+  "intro": "SUV · 5 versions",
+  "bodyStyle": "SUV",
+  "title": "Škoda Kamiq",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_cf7ebdae1e1a48ca8009aecda2f18d6e~mv2.webp",
+  "model": "Karoq",
+  "description": "Explore the Karoq, check equipment and see what your daily journeys could cost.",
+  "_id": "be72a649-b581-43d9-80ee-34ba7d95e90c",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.007Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_915aa132fd374f0894aa9ab643fb120c.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.007Z"
+  },
+  "brand": "Škoda",
+  "heroAlt": "Škoda Karoq exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_cf7ebdae1e1a48ca8009aecda2f18d6e~mv2.webp | Exterior | Škoda Karoq exterior model image",
+  "modelKey": "skoda-karoq",
+  "sortOrder": 50,
+  "intro": "SUV · 5 versions",
+  "bodyStyle": "SUV",
+  "title": "Škoda Karoq",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_4d3f6f94a5fd4c8e8bdad192fdc33636~mv2.webp",
+  "model": "Kodiaq",
+  "description": "Explore the Kodiaq, check equipment and see what your daily journeys could cost.",
+  "_id": "4985e25f-7492-4a2a-a266-bc61029410dd",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.006Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_06e0e6ba25144c6d84d5471585cfea65.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.006Z"
+  },
+  "brand": "Škoda",
+  "heroAlt": "Škoda Kodiaq exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_4d3f6f94a5fd4c8e8bdad192fdc33636~mv2.webp | Exterior | Škoda Kodiaq exterior model image",
+  "modelKey": "skoda-kodiaq",
+  "sortOrder": 51,
+  "intro": "SUV · 9 versions",
+  "bodyStyle": "SUV",
+  "title": "Škoda Kodiaq",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_58ffbfe8946f41c6b83b21f2f54d7006~mv2.webp",
+  "model": "Kodiaq RS",
+  "description": "Explore the Kodiaq RS, check equipment and see what your daily journeys could cost.",
+  "_id": "5fa72744-fc47-4f5e-bd1a-d8a82bd47f8c",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.005Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_7163dee5bc4c462d9595cb74e8200257.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.005Z"
+  },
+  "brand": "Škoda",
+  "heroAlt": "Škoda Kodiaq RS exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_58ffbfe8946f41c6b83b21f2f54d7006~mv2.webp | Exterior | Škoda Kodiaq RS exterior model image",
+  "modelKey": "skoda-kodiaq-rs",
+  "sortOrder": 52,
+  "intro": "SUV · 1 version",
+  "bodyStyle": "SUV",
+  "title": "Škoda Kodiaq RS",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_15bd1f6866cf46628812b4103ba5f355~mv2.webp",
+  "model": "Enyaq",
+  "description": "Explore the Enyaq, check equipment and see what your daily journeys could cost.",
+  "_id": "92d740c9-6dcf-4a36-8d4c-a33d1c1c2eaa",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.004Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_4a86838a280b4579a14b4d618eeb7959.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.004Z"
+  },
+  "brand": "Škoda",
+  "heroAlt": "Škoda Enyaq exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_15bd1f6866cf46628812b4103ba5f355~mv2.webp | Exterior | Škoda Enyaq exterior model image",
+  "modelKey": "skoda-enyaq",
+  "sortOrder": 53,
+  "intro": "SUV · 6 versions",
+  "bodyStyle": "SUV",
+  "title": "Škoda Enyaq",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_9ce32b08836e41b6a8a5ac9a0b7d5d95~mv2.webp",
+  "model": "Enyaq RS",
+  "description": "Explore the Enyaq RS, check equipment and see what your daily journeys could cost.",
+  "_id": "cf2d3855-fd13-471e-8fd1-26dccefda404",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.003Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_a0461d6aaf12489bb1dbb27927822d75.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.003Z"
+  },
+  "brand": "Škoda",
+  "heroAlt": "Škoda Enyaq RS exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_9ce32b08836e41b6a8a5ac9a0b7d5d95~mv2.webp | Exterior | Škoda Enyaq RS exterior model image",
+  "modelKey": "skoda-enyaq-rs",
+  "sortOrder": 54,
+  "intro": "SUV · 1 version",
+  "bodyStyle": "SUV",
+  "title": "Škoda Enyaq RS",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_4222e62eecd24a7e92c36e8ea75d0aeb~mv2.webp",
+  "model": "Enyaq Coupé",
+  "description": "Explore the Enyaq Coupé, check equipment and see what your daily journeys could cost.",
+  "_id": "361e2080-0840-469a-9c84-544c6ead06ec",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.002Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_4d43b82dbd44407fa317da666bc5df93.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.002Z"
+  },
+  "brand": "Škoda",
+  "heroAlt": "Škoda Enyaq Coupé exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_4222e62eecd24a7e92c36e8ea75d0aeb~mv2.webp | Exterior | Škoda Enyaq Coupé exterior model image",
+  "modelKey": "skoda-enyaq-coupe",
+  "sortOrder": 55,
+  "intro": "SUV · 6 versions",
+  "bodyStyle": "SUV",
+  "title": "Škoda Enyaq Coupé",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_523b9fdc50ad4a25a1465164f6532db5~mv2.webp",
+  "model": "Enyaq Coupé RS",
+  "description": "Explore the Enyaq Coupé RS, check equipment and see what your daily journeys could cost.",
+  "_id": "31197d10-ac6c-4a47-a340-62417c29c066",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06.001Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_a0461d6aaf12489bb1dbb27927822d75.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06.001Z"
+  },
+  "brand": "Škoda",
+  "heroAlt": "Škoda Enyaq Coupé RS exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_523b9fdc50ad4a25a1465164f6532db5~mv2.webp | Exterior | Škoda Enyaq Coupé RS exterior model image",
+  "modelKey": "skoda-enyaq-coupe-rs",
+  "sortOrder": 56,
+  "intro": "SUV · 1 version",
+  "bodyStyle": "SUV",
+  "title": "Škoda Enyaq Coupé RS",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_46a796b986a049a7afac19a9ea153543~mv2.webp",
+  "model": "ID. Buzz",
+  "description": "Explore the ID. Buzz, check equipment and see what your daily journeys could cost.",
+  "_id": "f36ed6dc-c0f1-443a-9629-1ae42bb15e23",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:06Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_11b6698f7cf545f1ac8bdc26187b1778.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:06Z"
+  },
+  "brand": "Volkswagen",
+  "heroAlt": "Volkswagen ID. Buzz exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_46a796b986a049a7afac19a9ea153543~mv2.webp | Exterior | Volkswagen ID. Buzz exterior model image",
+  "modelKey": "volkswagen-id-buzz",
+  "sortOrder": 57,
+  "intro": "MPV · 2 versions",
+  "bodyStyle": "MPV",
+  "title": "Volkswagen ID. Buzz",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_6df32ccf132e48678118cd7b10a90f3f~mv2.webp",
+  "model": "ID. Buzz Cargo",
+  "description": "Explore the ID. Buzz Cargo, check equipment and see what your daily journeys could cost.",
+  "_id": "979125ea-6ace-4262-9098-24b20c9a3e93",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:05.999Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_ddb975f24e5b4331a89db027e57137c7.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:05.999Z"
+  },
+  "brand": "Volkswagen",
+  "heroAlt": "Volkswagen ID. Buzz Cargo exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_6df32ccf132e48678118cd7b10a90f3f~mv2.webp | Exterior | Volkswagen ID. Buzz Cargo exterior model image",
+  "modelKey": "id-buzz-cargo",
+  "sortOrder": 58,
+  "intro": "Van · 3 versions",
+  "bodyStyle": "Van",
+  "title": "Volkswagen ID. Buzz Cargo",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_ca427635a4ce47088550597ec20240fa~mv2.webp",
+  "model": "Amarok",
+  "description": "Explore the Amarok, check equipment and see what your daily journeys could cost.",
+  "_id": "e24e26e4-b173-418e-ac00-6401fb22a643",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:05.998Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_51640ad1126a4f94af32927b240e557c.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:05.998Z"
+  },
+  "brand": "Volkswagen",
+  "heroAlt": "Volkswagen Amarok exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_ca427635a4ce47088550597ec20240fa~mv2.webp | Exterior | Volkswagen Amarok exterior model image",
+  "modelKey": "volkswagen-amarok",
+  "sortOrder": 59,
+  "intro": "Pick-up · 3 versions",
+  "bodyStyle": "Pick-up",
+  "title": "Volkswagen Amarok",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_b98eeff62b6342db8df729ef9860b031~mv2.webp",
+  "model": "Caddy Maxi Cargo",
+  "description": "Explore the Caddy Maxi Cargo, check equipment and see what your daily journeys could cost.",
+  "_id": "91fe6d74-e59e-42d5-af88-f38636cd445b",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:05.997Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_b61a9678902f421aa720162de02a4e36.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:05.997Z"
+  },
+  "brand": "Volkswagen",
+  "heroAlt": "Volkswagen Caddy Maxi Cargo exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_b98eeff62b6342db8df729ef9860b031~mv2.webp | Exterior | Volkswagen Caddy Maxi Cargo exterior model image",
+  "modelKey": "volkswagen-caddy-maxi-cargo",
+  "sortOrder": 60,
+  "intro": "Van · 2 versions",
+  "bodyStyle": "Van",
+  "title": "Volkswagen Caddy Maxi Cargo",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_f65aef00e5bf4472b792047d392a4fb4~mv2.webp",
+  "model": "Caddy Passenger",
+  "description": "Explore the Caddy Passenger, check equipment and see what your daily journeys could cost.",
+  "_id": "a8514c9e-30f0-411f-85ab-21ccd3a1e686",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:05.996Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_5bdf1ff1d68f4c54aeeae10394da67b9.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:05.996Z"
+  },
+  "brand": "Volkswagen",
+  "heroAlt": "Volkswagen Caddy Passenger exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_f65aef00e5bf4472b792047d392a4fb4~mv2.webp | Exterior | Volkswagen Caddy Passenger exterior model image",
+  "modelKey": "volkswagen-caddy-passenger",
+  "sortOrder": 61,
+  "intro": "MPV · 2 versions",
+  "bodyStyle": "MPV",
+  "title": "Volkswagen Caddy Passenger",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_a1b8d493241b44f7b9b8e8c5c99b1c91~mv2.webp",
+  "model": "T7 Multivan",
+  "description": "Explore the T7 Multivan, check equipment and see what your daily journeys could cost.",
+  "_id": "12520e22-5489-4c11-a2e7-20533641d037",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:05.995Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_2235008868914cfab65604b052ea4d32.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:05.995Z"
+  },
+  "brand": "Volkswagen",
+  "heroAlt": "Volkswagen T7 Multivan exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_a1b8d493241b44f7b9b8e8c5c99b1c91~mv2.webp | Exterior | Volkswagen T7 Multivan exterior model image",
+  "modelKey": "volkswagen-t7-multivan",
+  "sortOrder": 62,
+  "intro": "MPV · 5 versions",
+  "bodyStyle": "MPV",
+  "title": "Volkswagen T7 Multivan",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_cd937a5777a946d6b6a81fdede3447d3~mv2.webp",
+  "model": "Caddy Cargo",
+  "description": "Explore the Caddy Cargo, check equipment and see what your daily journeys could cost.",
+  "_id": "93a1c0fa-9ddf-4b14-bb35-11e406097d19",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:05.994Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_27dd6585f8674cc6b010e86b28874946.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:05.994Z"
+  },
+  "brand": "Volkswagen",
+  "heroAlt": "Volkswagen Caddy Cargo exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_cd937a5777a946d6b6a81fdede3447d3~mv2.webp | Exterior | Volkswagen Caddy Cargo exterior model image",
+  "modelKey": "volkswagen-caddy",
+  "sortOrder": 63,
+  "intro": "Van · 3 versions",
+  "bodyStyle": "Van",
+  "title": "Volkswagen Caddy Cargo",
+  "imageFit": "contain"
+ },
+ {
+  "heroImage": "https://static.wixstatic.com/media/2ea7da_efcf94dcd96144baa156a51ddada9824~mv2.webp",
+  "model": "Crafter",
+  "description": "Explore the Crafter, check equipment and see what your daily journeys could cost.",
+  "_id": "affa70dc-6978-4557-8cfb-35d2eebe04fd",
+  "_createdDate": {
+   "$date": "2026-12-14T10:17:05.993Z"
+  },
+  "published": true,
+  "priceList": "https://7f793d65-03fd-425a-a784-58a0d3f114f0.usrfiles.com/ugd/2ea7da_a686b43570e544d784b8ac4f09e641b5.pdf",
+  "_updatedDate": {
+   "$date": "2026-12-14T10:17:05.993Z"
+  },
+  "brand": "Volkswagen",
+  "heroAlt": "Volkswagen Crafter exterior model image",
+  "gallery": "https://static.wixstatic.com/media/2ea7da_efcf94dcd96144baa156a51ddada9824~mv2.webp | Exterior | Volkswagen Crafter exterior model image",
+  "modelKey": "volkswagen-crafter",
+  "sortOrder": 64,
+  "intro": "Van · 8 versions",
+  "bodyStyle": "Van",
+  "title": "Volkswagen Crafter",
+  "imageFit": "contain"
+ }
+]

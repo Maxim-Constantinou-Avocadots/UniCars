@@ -1,0 +1,24 @@
+#id3ProductRoot #warranty .warranty-content{align-items:stretch;gap:clamp(28px,4vw,70px)}
+#id3ProductRoot #warranty .warranty-content>img{width:100%;height:100%;min-height:320px;max-height:680px;align-self:center}
+#id3ProductRoot #warranty .warranty-content>div{align-self:center;min-width:0}
+#id3ProductRoot #warranty h2{font-weight:600;letter-spacing:-.045em;line-height:1.13}
+#id3ProductRoot #warranty dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 16px}
+#id3ProductRoot #warranty .cover-item{background:#fff;border:1px solid #dfe5eb;box-shadow:0 3px 8px #112c4205;border-radius:17px;padding:clamp(18px,1.65vw,28px);min-width:0}
+#id3ProductRoot #warranty .cover-item dt{display:flex;flex-direction:column;align-items:flex-start;gap:20px;font-size:clamp(26px,2.4vw,40px);font-weight:600;letter-spacing:-.055em;line-height:1.08;color:#0c1e32}
+#id3ProductRoot #warranty .cover-item dt::before{display:block;content:'';background:#0058d9;width:32px;height:32px;mask-size:contain;mask-repeat:no-repeat}
+#id3ProductRoot #warranty .cover-item dd{margin:8px 0 0;color:#455669;line-height:1.4;font-size:16px}
+#id3ProductRoot #warranty dl+p{font-size:13px;color:#516173}
+@media(max-width:1023px){#id3ProductRoot #warranty .warranty-content>img{min-height:0;height:auto;max-height:400px}}
+@media(max-width:560px){
+ #id3ProductRoot #warranty dl{gap:10px;margin-top:20px}
+ #id3ProductRoot #warranty .cover-item{padding:16px 13px;border-radius:13px}
+ #id3ProductRoot #warranty .cover-item dt{font-size:24px;gap:15px}
+ #id3ProductRoot #warranty .cover-item dt::before{width:27px;height:27px}
+ #id3ProductRoot #warranty .cover-item dd{font-size:14px}
+}
+#id3ProductRoot #warranty [data-cover="shield"] dt::before{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.55%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202.5%2020%206v5c0%205-3.3%208.5-8%2010.5C7.3%2019.5%204%2016%204%2011V6Z%20M8.7%2011.6l2.2%202.2%204.7-5%22/%3E%3C/svg%3E")}
+#id3ProductRoot #warranty [data-cover="road"] dt::before{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.55%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2019V9a2%202%200%200%201%202-2h10v12M15%2010h3l3%204v5h-2M3%2018h2m4%200h6M5%2018a2%202%200%201%200%204%200%202%202%200%201%200-4%200M15%2018a2%202%200%201%200%204%200%202%202%200%201%200-4%200M8%203h3v4H8zM7%2011h4m-2-2v4%22/%3E%3C/svg%3E")}
+#id3ProductRoot #warranty [data-cover="battery"] dt::before{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.55%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%207h17v12H3zM6%204h3v3M14%204h3v3M12%209l-3%204h5l-3%204%22/%3E%3C/svg%3E")}
+#id3ProductRoot #warranty [data-cover="paint"] dt::before{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.55%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202.5c-1.6%203.3-7%208.5-7%2012a7%207%200%200%200%2014%200c0-3.5-5.4-8.7-7-12ZM8.3%2014.4c0%202.1%201.7%203.8%203.7%203.8%22/%3E%3C/svg%3E")}
+#id3ProductRoot #warranty [data-cover="layers"] dt::before{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.55%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%2010%205-10%205L2%208zM2%2012l10%205%2010-5M2%2016l10%205%2010-5%22/%3E%3C/svg%3E")}
+#id3ProductRoot #warranty [data-cover="service"] dt::before{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.55%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%206a5.5%205.5%200%200%200-7%207l-4%204a2.8%202.8%200%200%200%204%204l4-4a5.5%205.5%200%200%200%207-7l-4%203-3-3z%22/%3E%3C/svg%3E")}

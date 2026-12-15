@@ -1,7 +1,7 @@
 (() => {
   // Electric vehicle guides (#electric-guides). A reading hub built on the support-page design system.
   // Every guide card links to a page on this site; facts repeat what those pages publish from Unicars sources.
-  // Drive-type model counts come live from data/vehicle-library.json (the same catalogue as the model pages).
+  // Drive-type model counts come live from the Wix CMS (the same catalogue as the model pages).
   const svg=path=>`<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
   const icons={
     arrow:svg('<path d="M5 12h14m-6-6 6 6-6 6"/>'),
@@ -59,8 +59,7 @@
 
   const counts={};let loading=null;
   function load(){
-    loading=loading||fetch('data/vehicle-library.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
-      const models=Array.isArray(d)?d:(d.models||[]);
+    loading=loading||import('./car-data.mjs').then(m=>m.range()).then(models=>{
       const has=(m,k)=>(m.powertrains||[m.powertrain]).includes(k);
       DRIVES.forEach(x=>counts[x.key]=models.filter(m=>has(m,x.key)).length);
       counts.electric=models.filter(m=>has(m,'electric')).length;

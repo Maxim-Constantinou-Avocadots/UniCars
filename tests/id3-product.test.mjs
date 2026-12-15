@@ -36,14 +36,17 @@ test('Product pages keep the shared header stable while other pages retain its s
  assert.equal(classes.has('is-scrolled'),false);assert.equal(classes.has('is-hidden'),false);
 });
 
-test('The actual page router opens the refined experience for collection and search links', () => {
+test('The page router sends range cars to Product Page A and e-Hub cars to Product Page B', () => {
  const source=readFileSync('dist/app.js','utf8');
  const router=source.slice(source.indexOf('function render(id)'),source.indexOf("const dialog=$('#requestDialog')"));
- const main={},mobile={},calls=[];
- const context={closeMenus(){},current:'',act(){return ''},document:{body:{classList:{toggle(){}}}},$:selector=>selector==='#main'?main:mobile,window:{unmountUniID3(){},scrollTo(){},renderUniID3:route=>{calls.push(route);return '<div id="id3ProductRoot"></div>';},renderUniRangeVehicle(){throw Error('Neo reached the old catalogue renderer');}}};
- vm.createContext(context);vm.runInContext(router,context);
- for(const route of ['range-volkswagen-id-3-neo','range-volkswagen-id-3-neo?version=volkswagen-id-3-neo-version-6','smart-vehicle-volkswagen-id-3-neo-version-1']){
-  context.render(route);assert.equal(calls.at(-1),route);assert.ok(main.innerHTML.includes('id3ProductRoot'));
+ const main={},mobile={},calls=[],window={unmountUniID3(){},scrollTo(){}};
+ const context={closeMenus(){},current:'',act(){return ''},document:{getElementById:()=>null,body:{classList:{toggle(){}}}},$:selector=>selector==='#main'?main:mobile,window};
+ vm.createContext(context);vm.runInContext(readFileSync('dist/product-pages.js','utf8'),context);
+ for(const page of ['A','B'])window['renderProductPage'+page]=route=>{calls.push(page+' '+route);return '<div id="id3ProductRoot"></div>';};
+ vm.runInContext(router,context);
+ const routes={A:['range-volkswagen-id-5','range-volkswagen-id-3-neo?version=volkswagen-id-3-neo-version-6','smart-vehicle-volkswagen-id-5-version-1','model-vw-golf'],B:['ehub-car-vw-id-3-pa-pro-2','smart-vehicle-ehub-skoda-elroq-60']};
+ for(const [page,list] of Object.entries(routes))for(const route of list){
+  context.render(route);assert.equal(calls.at(-1),page+' '+route);assert.ok(main.innerHTML.includes('id3ProductRoot'));
  }
 });
 
