@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
 import {mediaUrl,photos,brandName,slug,powertrainKey} from '../dist/cms-values.mjs';
 import {livePriceLists} from '../dist/pricelists-core.mjs';
 
@@ -49,4 +51,13 @@ test('The price list page follows the CMS and keeps stored dates only for the sa
  const list=livePriceLists(stored,[car('a','https://x/a.pdf','SUV'),car('b','https://x/b.pdf','Van')]);
  assert.deepEqual(list.map(m=>[m.id,m.price,m.issued,m.category]),[['a',5,'July 2025','cars'],['b',5,'','vans']]);
  assert.equal(livePriceLists(stored,[car('a','https://x/new.pdf','SUV')])[0].documentBytes,null);
+});
+
+test('gallery photos are told apart by their corners', () => {
+  const window = {};
+  vm.runInNewContext(readFileSync('dist/product-pages.js', 'utf8'), { window });
+  const white = [255, 255, 255, 255], clear = [0, 0, 0, 0], road = [90, 96, 102, 255];
+  assert.equal(window.isCutout([white, white, white, white]), true);
+  assert.equal(window.isCutout([clear, clear, clear, clear]), true);
+  assert.equal(window.isCutout([white, white, road, road]), false);
 });

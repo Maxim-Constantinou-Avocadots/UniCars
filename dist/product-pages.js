@@ -10,3 +10,33 @@
   window.renderProductPage = (route, quote) =>
     window.isEhubRoute(route) ? window.renderProductPageB(route, quote) : window.renderProductPageA(route, quote);
 })();
+
+/* Gallery photos can be real scenes or cars cut out on white. Scenes fill their frame and
+   cut-outs are shown whole, whatever the mix an editor adds. The top photo follows the
+   car's Image Fit field instead. */
+(() => {
+  const MEDIA = 'https://static.wixstatic.com/media/';
+  const known = new Map();
+  window.isCutout = pixels => [...pixels].length >= 4 && pixels.every(([r, g, b, a = 255]) => a < 20 || Math.min(r, g, b) >= 240);
+  const corners = async src => {
+    const response = await fetch(MEDIA + src.slice(MEDIA.length).split('/')[0] + '/v1/fit/w_60,h_60/photo.png');
+    if (!response.ok) throw Error(response.status);
+    const image = await createImageBitmap(await response.blob());
+    const canvas = document.createElement('canvas');
+    canvas.width = image.width; canvas.height = image.height;
+    const context = canvas.getContext('2d');
+    context.drawImage(image, 0, 0);
+    const x = image.width - 2, y = image.height - 2;
+    return [[1, 1], [x, 1], [1, y], [x, y]].map(point => [...context.getImageData(...point, 1, 1).data]);
+  };
+  globalThis.document?.addEventListener?.('load', async event => {
+    const photo = event.target, src = photo.currentSrc || photo.src || '';
+    if (photo.tagName !== 'IMG' || !src.startsWith(MEDIA) || !photo.closest('#id3ProductRoot') || photo.closest('#overview,[role=dialog]')) return;
+    if (!known.has(src)) known.set(src, corners(src).then(window.isCutout).catch(() => null));
+    const cutout = await known.get(src);
+    if (cutout === null || (photo.currentSrc || photo.src) !== src) return;
+    Object.assign(photo.style, cutout
+      ? { objectFit: 'contain', background: '#fff' }
+      : { objectFit: 'cover', padding: '0', mixBlendMode: 'normal' });
+  }, true);
+})();
