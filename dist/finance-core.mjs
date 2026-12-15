@@ -45,13 +45,13 @@ export function vehicleName(car, version) {
   return repeats ? `${car.brand} ${version.title}` : `${car.title} ${version.title}`;
 }
 
-// What the Unicars team receives. The planner's figures go in only if the visitor used it.
-export function financeRequest(selection, page) {
-  if (!selection) return { message: 'I’d like to ask about finance for a new car. Please tell me which programmes are available.', page };
-  const { car, version, result } = selection;
-  const vehicle = vehicleName(car, version);
-  const figures = result.amount
-    ? `I’m planning a deposit of ${euro(result.deposit)} and ${result.years} years to repay, which leaves about ${euro(result.amount)} to finance.`
-    : 'I haven’t decided how much to finance yet.';
-  return { vehicle, page, message: `I’d like to ask about finance for the ${vehicle}, listed at ${euro(result.price)}. ${figures} Please tell me which programmes are available.` };
+// What the pop-up form starts with. The planner's figures go in only if the visitor used it; each one lands
+// in its own field of the "Unicars - Finance enquiries" form, so the team can read and sort them in Wix.
+export function financeContext(selection, page) {
+  const context = { page, applicant: 'Myself' };
+  if (!selection) return context;
+  const { car, version, result, rate } = selection;
+  const plan = [`Listed price ${euro(result.price)}`];
+  if (Number.isFinite(rate)) plan.push(`Interest rate entered: ${rate}%`);
+  return { ...context, planned: true, vehicle: vehicleName(car, version), deposit: result.deposit, years: `${result.years} years`, plan: plan.join(' · ') };
 }

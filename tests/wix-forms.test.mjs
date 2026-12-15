@@ -10,7 +10,7 @@ const library=JSON.parse(fs.readFileSync('dist/data/vehicle-library.json'));
 const stock=JSON.parse(fs.readFileSync('dist/data/ehub.json'));
 const models=[...library.models,...stock.models.map(m=>({...m,id:'offer-'+m.id}))];
 const target=(key,role,brand)=>Object.keys(config[key].hints).find(t=>config[key].hints[t].role===role&&(!brand||config[key].hints[t].brand===brand));
-function validValues(key){const form=schemas[key],values={};for(const f of form.fields){const role=config[key].hints[f.target]?.role;values[f.target]=f.control==='checkbox'?true:f.choices.length?(f.choices.find(c=>c.value==='Email me')||f.choices[0]).value:f.control==='email'?'test@example.com':f.control==='phone'?'':f.control==='date'?f.validation.minDate:role==='name'?'Test Person':'Test request';}return values;}
+function validValues(key){const form=schemas[key],values={};for(const f of form.fields){const role=config[key].hints[f.target]?.role;values[f.target]=f.control==='checkbox'?true:f.choices.length?(f.choices.find(c=>c.value==='Email me')||f.choices[0]).value:f.control==='email'?'test@example.com':f.control==='phone'?'':f.control==='number'?5000:f.control==='date'?f.validation.minDate:role==='name'?'Test Person':'Test request';}return values;}
 function store(key){return createFormStore({formId:config[key].formId,initialForm:structuredClone(schemas[key])});}
 
 test('All vehicle and Smart Search routes retain the exact selected model',()=>{
@@ -80,7 +80,7 @@ test('Every journey submits through the visitor transport and keeps the actual s
   const body=calls.at(-1).body;assert.equal(body.submission.formId,config[key].formId);assert.ok(Object.keys(body.submission.submissions).length);
   if(key==='testDrive'){const entries=Object.keys(body.submission.submissions);assert.ok(entries.includes(target(key,'model','Volkswagen')));assert.ok(!entries.includes(target(key,'model','Audi')));}
  }
- assert.equal(calls.length,6);assert.ok(calls.every(x=>x.options.headers.Authorization==='unit-test-visitor'));
+ assert.equal(calls.length,7);assert.ok(calls.every(x=>x.options.headers.Authorization==='unit-test-visitor'));
 });
 
 test('Network/server failures and closed forms never produce a success screen',async t=>{

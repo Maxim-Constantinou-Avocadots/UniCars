@@ -7,6 +7,7 @@
   const icons={
     arrow:svg('<path d="M5 12h14m-6-6 6 6-6 6"/>'),
     sliders:svg('<path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/>'),
+    close:svg('<path d="m6 6 12 12M18 6 6 18"/>'),
     chat:svg('<path d="M4 5h16v11H10l-5 4v-4H4Z"/>'),
     check:svg('<path d="m5 12 5 5L20 7"/>'),
     chevron:svg('<path d="m6 9 6 6 6-6"/>'),
@@ -132,6 +133,52 @@
     $('finResult').innerHTML=summary();
   }
 
+  // Enquiry pop-up: the plan on one side, the live "Unicars - Finance enquiries" Wix form on the other.
+  // Deposit and years stay editable in the form, so the plan panel follows them.
+  let planned=null,opener=null;
+  function planRows(){
+    const p=core.plan(planned),e=core.euro,rows=[['Listed price',e(p.price)],['Deposit',e(p.deposit)],['To finance',e(p.amount),'is-key']];
+    if(p.monthly!==null)rows.push([`Estimate over ${p.years} years at ${p.rate}%`,`${e(p.monthly)} a month`]);
+    return rows.map(([t,d,k=''])=>`<div class="${k}"><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+  }
+  function story(){
+    if(!planned)return `<span class="fin-story-photo is-cover"><img src="assets/car.webp" alt=""></span><div class="fin-story-copy"><h2>Let’s talk finance.</h2><ol><li>Send us a few details.</li><li>The team contacts you with the programmes available.</li><li>The bank reviews your application and confirms the terms.</li></ol></div>`;
+    const c=car(),v=version(),img=c.images[0];
+    return `<span class="fin-story-photo is-${img.fit==='cover'?'cover':'contain'}"><img src="${esc(img.src)}" alt=""></span><div class="fin-story-copy"><h2>${esc(c.title)}</h2><p>${esc(v.title)}</p><dl id="finStoryPlan">${planRows()}</dl><small>Estimate only. The bank confirms the rate and terms.</small></div>`;
+  }
+  function dialogNode(){
+    let d=$('financeDialog');if(d)return d;
+    d=document.createElement('dialog');d.id='financeDialog';d.setAttribute('aria-label','Ask about finance');document.body.append(d);
+    // A click outside closes the pop-up only while nothing has been typed.
+    d.addEventListener('click',e=>{if(e.target.closest('.fin-dialog-close,.uf-success a')||(e.target===d&&!d.dataset.touched))d.close();});
+    d.addEventListener('close',()=>{document.body.classList.remove('dialog-open');d.replaceChildren();if(opener?.isConnected)opener.focus({preventScroll:true});opener=null;});
+    const follow=e=>{
+      if(e.isTrusted)d.dataset.touched='1';
+      // Wix needs an international number, so a local eight-digit one gets Cyprus's code.
+      if(e.type==='change'&&e.target.closest('.uf-role-phone')){
+        const local=e.target.value.replace(/[\s-]/g,'');
+        if(/^\d{8}$/.test(local)){e.target.value=`+357 ${local}`;e.target.dispatchEvent(new Event('input',{bubbles:true}));}
+      }
+      if(!planned||!e.target.closest('.uf-role-deposit,.uf-role-years'))return;
+      const deposit=d.querySelector('.uf-role-deposit input'),years=parseInt(d.querySelector('.uf-role-years select')?.value,10);
+      if(deposit)planned.deposit=core.clampDeposit(Number(deposit.value),planned.price);
+      if(years)planned.years=years;
+      if($('finStoryPlan'))$('finStoryPlan').innerHTML=planRows();
+    };
+    d.addEventListener('input',follow);d.addEventListener('change',follow);
+    return d;
+  }
+  function openEnquiry(withPlan){
+    const page=window.location.href,rate=core?core.parseRate(state.rate):null;
+    planned=withPlan?{price:version().price,deposit:state.deposit,years:state.years,rate:Number.isFinite(rate)?rate:null}:null;
+    const context=core?core.financeContext(withPlan?{car:car(),version:version(),result:result(),rate}:null,page):{page,applicant:'Myself'};
+    const d=dialogNode();opener=document.activeElement;delete d.dataset.touched;
+    d.innerHTML=`<div class="fin-dialog"><button type="button" class="fin-dialog-close" aria-label="Close" autofocus>${icons.close}</button><section class="fin-story${planned?' has-plan':''}">${story()}</section><div class="fin-dialog-form"><div data-wix-form="finance"></div></div></div>`;
+    d.querySelector('[data-wix-form]').dataset.wixContext=JSON.stringify(context);
+    document.body.classList.add('dialog-open');d.showModal();d.scrollTop=0;
+  }
+  window.addEventListener('hashchange',()=>{const d=$('financeDialog');if(d?.open)d.close();});
+
   const load=()=>loading||(loading=Promise.all([import('./finance-core.mjs'),import('./car-data.mjs').then(m=>m.range())]).then(([c,models])=>{core=c;cars=models.filter(m=>BRANDS.some(([b])=>b===m.brand));if(!cars.length)throw Error('No published cars');}).catch(error=>{loading=null;throw error;}));
   async function mount(){
     try{
@@ -165,11 +212,7 @@
     if(!inPage(e))return;
     if(e.target.closest('[data-fin-retry]')){$('finPlanner').innerHTML='<div class="fin-loading" role="status">Loading current prices…</div>';mount();return;}
     const enquiry=e.target.closest('[data-fin-enquiry]');
-    if(enquiry){
-      const planned=core&&version()&&(state.used||enquiry.dataset.finEnquiry==='plan');
-      const detail=core?core.financeRequest(planned?{car:car(),version:version(),result:result()}:null,window.location.href):{message:'I’d like to ask about finance for a new car. Please tell me which programmes are available.',page:window.location.href};
-      window.dispatchEvent(new CustomEvent('unicars:finance-enquiry',{detail}));return;
-    }
+    if(enquiry){openEnquiry(!!core&&!!version()&&(state.used||enquiry.dataset.finEnquiry==='plan'));return;}
     const brand=e.target.closest('[data-fin-brand]'),years=e.target.closest('[data-fin-years]');
     if(brand){choose({brand:brand.dataset.finBrand});state.used=true;refresh({fields:true});}
     else if(years){state.years=Number(years.dataset.finYears);state.used=true;refresh({from:'years'});}

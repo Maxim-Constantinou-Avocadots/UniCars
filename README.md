@@ -57,7 +57,7 @@ The imported source passed 77 checks before export; the current suite has 80 che
 
 The snapshot was checked on **20 November 2026** and contains 65 main-site model listings, 303 priced model versions, 54 individual eHub cars, 68 original PDFs and 16 vehicle campaigns. These are published source records, not live inventory. Prices and availability need confirmation with Unicars; missing source fields and unusual document dates remain flagged.
 
-Smart Search currently uses local matching rules. A live LLM is not connected. Contact, test-drive, offer, sales/support, newsletter and feedback forms use Wix Forms. Their live schemas, validation and submissions come from Wix through anonymous visitor authentication. Test-drive and service requests require team confirmation; they do not reserve appointments. Newsletter forms record signup requests; no mailing campaign or notification automation has been configured.
+Smart Search currently uses local matching rules. A live LLM is not connected. Contact, test-drive, offer, sales/support, finance, newsletter and feedback forms use Wix Forms. Their live schemas, validation and submissions come from Wix through anonymous visitor authentication. Test-drive and service requests require team confirmation; they do not reserve appointments. Newsletter forms record signup requests; no mailing campaign or notification automation has been configured.
 
 ## Hosting and source provenance
 
@@ -90,4 +90,4 @@ The original early-navigation README is retained in `docs/legacy-navigation-read
 
 Open https://manage.wix.com/dashboard/7f793d65-03fd-425a-a784-58a0d3f114f0/wix-forms and select a form, then Submissions. Public form IDs and presentation hints are in `dist/data/wix-forms.json`. Original Wix browser modules are checked into `dist/js/wix/`, so a complete GitHub deployment preserves the backend connection. `dist/wix-forms-ui.mjs` renders the live schema; owner-added or renamed fields, validation, rules, steps and submit settings are read at runtime. Optional presentation hints preserve vehicle cards, brand logos and the calendar; unknown/new fields use the standard renderer.
 
-No account API key is used in browser code. The public OAuth client ID mints visitor tokens; only the signed-in Wix dashboard can read submissions. Six forms were created on 20 November 2026. Synthetic QA entries are clearly marked and may appear in spam review.
+No account API key is used in browser code. The public OAuth client ID mints visitor tokens; only the signed-in Wix dashboard can read submissions. Six forms were created on 20 November 2026 and the finance form on 15 December 2026. Synthetic QA entries are clearly marked and may appear in spam review.

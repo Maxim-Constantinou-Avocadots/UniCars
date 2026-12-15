@@ -77,3 +77,98 @@
 @media(max-width:1000px){.fin-planner{grid-template-columns:1fr}}
 @media(max-width:600px){.fin-plan{margin-top:56px}.fin-inputs{padding:24px 18px;gap:24px}.fin-result{padding:26px 18px;gap:26px}.fin-brands{gap:6px}.fin-brands button{padding:12px 2px 10px;font-size:11px}.fin-brands img{width:28px;height:20px}.fin-car{grid-template-columns:104px minmax(0,1fr);gap:14px}.fin-car-photo{height:84px}.fin-car-copy strong{font-size:20px}.fin-result>.sp-button{align-self:stretch}.fin-related{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.fin-bar i{transition:none}}
+
+/* Enquiry pop-up (Wix form "Unicars - Finance enquiries") */
+#financeDialog{--sp-ink:#17232d;--sp-muted:#52677b;--sp-line:#dce4ec;--sp-soft:#f4f6f8;--sp-blue:#0058df;width:min(1060px,94vw);max-width:none;max-height:94dvh;margin:auto;padding:0;border:0;border-radius:var(--radius-surface);overflow:auto;overscroll-behavior:contain;scroll-padding-bottom:96px;background:#fff;color:var(--sp-ink);box-shadow:0 24px 80px rgb(3 20 38 / 28%);font-family:Figtree,Arial,sans-serif}
+body:has(#financeDialog[open]){overflow:hidden}
+#financeDialog::backdrop{background:rgb(7 23 40 / 66%);backdrop-filter:blur(7px)}
+#financeDialog svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fin-dialog{position:relative;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr)}
+.fin-dialog-close{position:absolute;top:16px;right:16px;z-index:2;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%!important;background:#eef2f6;color:var(--sp-ink);transition:background-color .2s}
+.fin-dialog-close:hover{background:#dde6ef}
+.fin-dialog-close:focus-visible{outline:3px solid var(--sp-blue);outline-offset:2px}
+
+.fin-story{display:flex;flex-direction:column;min-width:0;background:var(--sp-ink);color:#fff}
+.fin-story-photo{display:block;flex:0 0 250px;height:250px;background:#eef2f6;overflow:hidden}
+.fin-story-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.fin-story-photo.is-contain img{object-fit:contain;padding:22px}
+.fin-story-copy{display:flex;flex:1;flex-direction:column;padding:32px}
+#financeDialog .fin-story h2{max-width:none;margin:0 0 8px;font-family:Archivo,Figtree,sans-serif;font-size:34px;line-height:1.1;letter-spacing:-.045em;font-weight:500;color:#fff}
+.fin-story p{margin:0;font-size:15px;line-height:1.5;color:#c7d5e2}
+.fin-story dl{margin:24px 0 20px}
+.fin-story dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:13px 0;border-top:1px solid rgb(255 255 255 / 14%)}
+.fin-story dt{font-size:14px;line-height:1.45;color:#c7d5e2}
+.fin-story dd{margin:0;font-size:16px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fin-story .is-key dt{color:#fff}
+.fin-story .is-key dd{font-family:Archivo,Figtree,sans-serif;font-size:26px;line-height:1;letter-spacing:-.035em;font-weight:500}
+.fin-story small{margin-top:auto;font-size:13px;line-height:1.5;color:#a9bdd0}
+.fin-story ol{display:grid;margin:20px 0 0;padding:0;list-style:none;counter-reset:fin}
+.fin-story li{display:flex;gap:16px;padding:16px 0;border-top:1px solid rgb(255 255 255 / 14%);font-size:16px;line-height:1.5;color:#e4ecf3;counter-increment:fin}
+.fin-story li::before{content:counter(fin);font-weight:600;color:#8fb8ff;font-variant-numeric:tabular-nums}
+
+.fin-dialog-form{min-width:0;padding:34px 40px 0}
+#financeDialog .uf-loading{min-height:420px;justify-content:center}
+#financeDialog .uf-form{display:block;margin:0;padding:0;border:0;background:none;box-shadow:none}
+#financeDialog .uf-heading{margin:0 0 22px;padding:0}
+#financeDialog .uf-heading>p{display:none}
+#financeDialog .uf-heading h2{max-width:none;margin:0;padding-right:52px;font-family:Archivo,Figtree,sans-serif;font-size:32px;line-height:1.12;letter-spacing:-.04em;font-weight:500;outline:0}
+#financeDialog .uf-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#financeDialog .uf-field{grid-column:1/-1;margin:0;padding:0}
+#financeDialog :is(.uf-role-deposit,.uf-role-years,.uf-role-name,.uf-role-phone,.uf-role-email,.uf-role-city){grid-column:auto}
+#financeDialog .uf-label{margin:0 0 7px;font-size:14px;font-weight:600;color:var(--sp-ink)}
+#financeDialog .uf-field :is(input:not([type=checkbox],[type=radio]),select,textarea){width:100%;height:48px;margin:0;padding:0 14px;border:1px solid #cbd6e1;border-radius:var(--radius-inset);background:#fff;font-size:16px}
+#financeDialog .uf-field textarea{height:76px;min-height:76px;padding:12px 14px}
+#financeDialog .uf-field :is(input:not([type=checkbox],[type=radio]),select,textarea):focus-visible{outline:0;border-color:var(--sp-blue);box-shadow:0 0 0 3px rgb(0 88 223 / 14%)}
+#financeDialog .uf-field [aria-invalid=true]{border-color:#b42318}
+#financeDialog .uf-field .uf-select select{padding-right:42px;text-overflow:ellipsis}
+#financeDialog .uf-select>svg{top:15px;right:14px}
+#financeDialog .uf-role-applicant .uf-options{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:var(--radius-inset);background:#edf1f5}
+#financeDialog .uf-role-applicant .uf-choice>span{justify-content:center;min-height:44px;padding:0 12px;border:0;border-radius:9px;background:none;box-shadow:none;color:var(--sp-muted)}
+#financeDialog .uf-role-applicant .uf-choice strong{font-size:15px;font-weight:600}
+#financeDialog .uf-role-applicant .uf-choice i{display:none}
+#financeDialog .uf-role-applicant .uf-choice input:checked+span{background:#fff;color:#004fc9;box-shadow:0 1px 5px rgb(20 43 72 / 14%)}
+#financeDialog .uf-role-applicant .uf-choice input:focus-visible+span{outline:3px solid var(--sp-blue);outline-offset:0}
+#financeDialog .uf-consent{align-items:center;font-size:15px;line-height:1.45;color:#344a5d}
+#financeDialog .uf-actions{position:sticky;bottom:0;z-index:1;margin:10px -4px 0;padding:12px 4px;background:#fff}
+#financeDialog .uf-actions .button{width:100%}
+#financeDialog .uf-data-note{margin:0;padding-bottom:26px;font-size:13px;color:var(--sp-muted)}
+#financeDialog .uf-error{color:#b42318}
+#financeDialog :is(.uf-error:empty,.uf-description:empty,[hidden]){display:none!important}
+#financeDialog .uf-success{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:460px;padding:0}
+#financeDialog .uf-success h2{max-width:none;margin:0 0 16px;font-family:Archivo,Figtree,sans-serif;font-size:38px;letter-spacing:-.045em;font-weight:500}
+#financeDialog .uf-success>p:first-of-type{display:none}
+
+/* Desktop: the plan stays put while the form scrolls on short screens. */
+@media(min-width:861px){
+ #financeDialog{overflow:hidden}
+ .fin-dialog{max-height:94dvh}
+ .fin-dialog-form{max-height:94dvh;overflow:auto;overscroll-behavior:contain;scroll-padding-bottom:96px}
+ .fin-story{max-height:94dvh;overflow:auto}
+ .fin-story-photo{flex:1 1 250px;min-height:130px;max-height:250px;height:auto}
+ .fin-story-copy{flex:1 0 auto}
+}
+@media(min-width:861px) and (max-height:760px){.fin-story-copy{padding:24px 28px}.fin-story dl{margin:16px 0}.fin-story dl>div{padding:10px 0}#financeDialog .fin-story h2{font-size:30px}}
+@media(prefers-reduced-motion:no-preference){#financeDialog[open]{animation:fin-enter .28s cubic-bezier(.2,.8,.2,1)}@keyframes fin-enter{from{opacity:0;transform:translateY(12px) scale(.99)}}}
+@media(max-width:860px){
+ #financeDialog{width:min(94vw,560px)}
+ .fin-dialog{grid-template-columns:minmax(0,1fr)}
+ .fin-dialog-close{top:12px;right:12px}
+ .fin-story .is-key dd{font-size:20px}
+ .fin-story{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:18px;padding:18px 64px 18px 18px}
+ .fin-story-photo{height:84px;border-radius:var(--radius-inset)}
+ .fin-story-photo.is-contain img{padding:6px}
+ .fin-story-copy{padding:0}
+ #financeDialog .fin-story h2{margin:0 0 2px;font-size:22px}
+ .fin-story p{font-size:14px}
+ .fin-story dl{margin:8px 0 0}
+ .fin-story dl>div{padding:0;border:0;justify-content:flex-start;gap:8px}
+ .fin-story dl>div:not(.is-key),.fin-story small,.fin-story ol{display:none}
+ .fin-dialog-form{padding:26px 22px 0}
+ #financeDialog .uf-heading h2{padding-right:0;font-size:27px}
+}
+@media(max-width:520px){
+ #financeDialog .uf-fields{gap:16px 12px}
+ #financeDialog :is(.uf-role-name,.uf-role-phone,.uf-role-email,.uf-role-city){grid-column:1/-1!important}
+ #financeDialog :is(.uf-role-deposit,.uf-role-years){grid-column:auto!important}
+ #financeDialog .uf-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

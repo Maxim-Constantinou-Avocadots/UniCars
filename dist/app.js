@@ -107,11 +107,6 @@ window.addEventListener('unicars:bodywork-enquiry',event=>{
  openRequest('service',{message:event.detail?.message||'Body & Paint repair assessment. Please advise on the next step.',page:window.location.href});
 });
 
-window.addEventListener('unicars:finance-enquiry',event=>{
- if(!document.getElementById('financePage'))return;
- openRequest('quote',{page:window.location.href,...event.detail});
-});
-
 window.addEventListener('unicars:care-enquiry',event=>{
  if(!document.getElementById('carePlan'))return;
  openRequest('service',{message:event.detail?.message||'I’d like to ask about Unicars Care Plan.',page:window.location.href});
