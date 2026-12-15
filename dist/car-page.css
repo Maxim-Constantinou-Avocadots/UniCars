@@ -87,4 +87,7 @@
 }
 @media(min-width:901px) and (max-height:440px){
  #id3ProductRoot .car-content .decision-card{position:static;max-height:none;overflow:visible}
+}/* Wide hero photos have the car on the right. Keep it in view on phones. */
+@media(max-width:767px){
+ #id3ProductRoot .car-content #overview img{object-position:80% center!important}
 }
