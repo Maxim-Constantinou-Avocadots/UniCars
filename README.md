@@ -16,6 +16,7 @@ The original Sites preview is retained at https://unicars-navigation-concept.avo
 | Full model range | `/#cars` |
 | Price lists and brochures | `/#prices` |
 | eHub cars and offers | `/#available` |
+| Car finance | `/#finance` |
 | Book a test drive | `/#test-drive` |
 | Contact | `/#contact` |
 
