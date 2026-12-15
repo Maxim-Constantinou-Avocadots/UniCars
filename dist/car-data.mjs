@@ -1,6 +1,6 @@
 import {wixRequest} from './js/wix/client.js'
 import {stock} from './stock.mjs'
-import {mediaUrl as url,photos,brandName,slug,powertrainKey} from './cms-values.mjs'
+import {mediaUrl as url,photos,brandName,slug,powertrainKey,noteDate} from './cms-values.mjs'
 const safeKey=s=>/^[\w-]+$/.test(s||'')
 export const lines=s=>(s||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
 export const pairs=s=>lines(s).map(x=>x.split('|').map(v=>v.trim()))
@@ -31,7 +31,12 @@ export function range(){
 }
 export async function catalogue(base){
  const models=await range()
- return {...base,models:models.map(m=>({...base.models.find(x=>x.id===m.id),...m}))}
+ const asset=path=>globalThis.window?.uniAsset?.(path)||path
+ return {...base,models:models.map(m=>{
+  const known=base.models.find(x=>x.id===m.id)||{}
+  const same=known.document&&asset(known.document)===m.document
+  return {...known,...(same?{}:{sourceIssued:noteDate(m.priceNote),documentBytes:null,dateNeedsConfirmation:false}),...m}
+ })}
 }
 export async function getCar(route){
  const [path,q]=route.split('?')

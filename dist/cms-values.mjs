@@ -26,3 +26,5 @@ export const brandName=s=>BRANDS[plain(s)]||String(s??'').trim()
 export const slug=s=>plain(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 // "Plug-in hybrid", "plug_in_hybrid; petrol" and "PLUG IN HYBRID" all mean plug_in_hybrid.
 export const powertrainKey=s=>plain(s).split(';')[0].trim().replace(/[ -]+/g,'_')||'unknown'
+// "December 2026 Unicars prices include…" → "December 2026"
+export const noteDate = note => String(note || '').match(/\b(January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d\b/)?.[0] || '';

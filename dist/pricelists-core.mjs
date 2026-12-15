@@ -1,3 +1,5 @@
+import {noteDate} from './cms-values.mjs';
+
 export const priceListBrands = [
   ['Volkswagen', 'volkswagen'], ['Audi', 'audi'], ['Škoda', 'skoda'], ['CUPRA', 'cupra'], ['SEAT', 'seat']
 ];
@@ -20,7 +22,6 @@ export function filterPriceLists(models, input = {}) {
 // The CMS decides which models are listed and their price and PDF. The stored list adds the issue
 // date and file size, but only while the CMS still points at that same PDF. After a new PDF is
 // picked, the date comes from the car's Price note, for example "December 2026 Unicars prices…".
-const noteDate = note => String(note || '').match(/\b(January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d\b/)?.[0] || '';
 export function livePriceLists(stored, cars) {
   const asset = path => globalThis.window?.uniAsset?.(path) || path;
   return cars.map((car, index) => {
