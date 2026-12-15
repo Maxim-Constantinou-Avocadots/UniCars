@@ -61,3 +61,11 @@ test('gallery photos are told apart by their corners', () => {
   assert.equal(window.isCutout([clear, clear, clear, clear]), true);
   assert.equal(window.isCutout([white, white, road, road]), false);
 });
+
+test('a new price list takes its date from the price note', () => {
+  const car = {id:'x',brand:'Audi',model:'Q7',title:'Audi Q7',body:'SUV',price:1,images:[{src:'a'}],document:'new.pdf',priceNote:'November 2026 Unicars prices include 19% VAT.'};
+  const stored = [{id:'x',document:'old.pdf',issued:'March 2024',documentBytes:5}];
+  assert.equal(livePriceLists(stored,[car])[0].issued,'November 2026');
+  assert.equal(livePriceLists(stored,[{...car,priceNote:''}])[0].issued,'');
+  assert.equal(livePriceLists(stored,[{...car,document:'old.pdf'}])[0].issued,'March 2024');
+});
