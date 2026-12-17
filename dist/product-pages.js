@@ -16,7 +16,11 @@
 (() => {
   const MEDIA = 'https://static.wixstatic.com/media/';
   const known = new Map();
-  window.isCutout = pixels => [...pixels].length >= 4 && pixels.every(([r, g, b, a = 255]) => a < 20 || Math.min(r, g, b) >= 240);
+  // All four corners are white or clear. One may hold the red "Audi Approved :plus" badge.
+  window.isCutout = pixels => {
+    const marked = [...pixels].filter(([r, g, b, a = 255]) => a >= 20 && Math.min(r, g, b) < 240);
+    return pixels.length >= 4 && (!marked.length || (marked.length === 1 && marked[0][0] - Math.max(marked[0][1], marked[0][2]) > 30));
+  };
   const corners = async src => {
     const response = await fetch(MEDIA + src.slice(MEDIA.length).split('/')[0] + '/v1/fit/w_60,h_60/photo.png');
     if (!response.ok) throw Error(response.status);

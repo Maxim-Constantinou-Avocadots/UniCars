@@ -60,6 +60,8 @@ test('gallery photos are told apart by their corners', () => {
   assert.equal(window.isCutout([white, white, white, white]), true);
   assert.equal(window.isCutout([clear, clear, clear, clear]), true);
   assert.equal(window.isCutout([white, white, road, road]), false);
+  assert.equal(window.isCutout([white, white, white, [229, 171, 181]]), true, 'the red Audi Approved badge sits in one corner');
+  assert.equal(window.isCutout([white, white, white, [217, 219, 216]]), false);
 });
 
 test('a new price list takes its date from the price note', () => {
