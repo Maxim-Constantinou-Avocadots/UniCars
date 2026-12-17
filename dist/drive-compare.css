@@ -1,0 +1,57 @@
+/* Engine comparison on petrol, diesel and hybrid car pages (see drive-compare.mjs). Same cards as the electric charging section. */
+#id3ProductRoot .drive-compare{--dc-ink:#17232d;--dc-muted:#51616d;--dc-blue:#0058df;margin-top:56px;color:var(--dc-ink)}
+#id3ProductRoot .dc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+#id3ProductRoot .dc-tabs[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#id3ProductRoot .dc-tabs[data-count="1"]{grid-template-columns:minmax(0,1fr)}
+#id3ProductRoot #charging .dc-tabs [role=tab]{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:24px!important;border:0;background:#f0f3f6;color:var(--dc-ink);text-align:left;cursor:pointer;transition:background .2s}
+#id3ProductRoot #charging .dc-tabs [role=tab]:hover{background:#e7ecf1}
+#id3ProductRoot #charging .dc-tabs [role=tab][aria-selected=true]{background:#fff}
+#id3ProductRoot .dc-tabs strong{margin-top:14px;font-size:15px;font-weight:500;line-height:1.4;color:var(--dc-muted)}
+#id3ProductRoot .dc-tabs span{margin-top:2px;font-family:Archivo,Figtree,sans-serif;font-size:clamp(19px,1.55vw,25px);font-weight:600;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#id3ProductRoot #charging .dc-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);align-items:center;gap:clamp(32px,4.5vw,80px);margin-top:16px;padding:36px;border-radius:var(--radius-surface,20px);background:#f0f3f6}
+#id3ProductRoot .dc-copy p{margin:0}
+#id3ProductRoot .dc-engine{font-size:14px;line-height:1.5;color:var(--dc-blue);font-weight:600}
+#id3ProductRoot .dc-copy .dc-engine::first-letter{text-transform:uppercase}
+#id3ProductRoot .dc-copy .dc-note{margin-top:6px;font-family:Archivo,Figtree,sans-serif;font-size:clamp(21px,1.7vw,27px);font-weight:600;line-height:1.2;letter-spacing:-.035em;text-wrap:balance}
+#id3ProductRoot .dc-copy .dc-body{margin-top:12px;max-width:44ch;font-size:15px;line-height:1.6;color:var(--dc-muted)}
+#id3ProductRoot .dc-copy button{margin-top:22px}
+#id3ProductRoot .dc-chart{min-width:0;--dc-label:180px;--dc-value:84px;--dc-gap:18px}
+#id3ProductRoot .dc-caption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin-bottom:12px;font-size:13px;line-height:1.5;color:var(--dc-muted)}
+#id3ProductRoot .dc-caption p{margin:0}
+#id3ProductRoot .dc-caption p:first-child{font-weight:600;color:var(--dc-ink)}
+#id3ProductRoot .dc-rows{margin:0 -12px;padding:0;list-style:none}
+#id3ProductRoot .dc-rows :is(button,a,li>div){display:grid;grid-template-columns:var(--dc-label) minmax(0,1fr) var(--dc-value);align-items:center;gap:var(--dc-gap);width:100%;min-height:44px;padding:6px 12px;border:0;border-radius:12px!important;background:none;color:var(--dc-muted);font-size:14px;line-height:1.3;text-align:left;text-decoration:none}
+#id3ProductRoot .dc-rows :is(button,a){cursor:pointer;transition:background .2s,color .2s}
+#id3ProductRoot .dc-rows :is(button,a):hover{background:#e4eaf0;color:var(--dc-ink)}
+#id3ProductRoot .dc-rows :is(button[aria-pressed=true],[data-selected]){background:#fff;cursor:default}
+#id3ProductRoot .dc-rows :is(button[aria-pressed=true],[data-selected]){color:var(--dc-ink);font-weight:600}
+#id3ProductRoot .dc-track{position:relative;display:block;height:10px;border-radius:99px;background:#dde3e9;overflow:hidden}
+#id3ProductRoot .dc-track i{position:absolute;inset:0 auto 0 0;border-radius:99px;transition:width .6s cubic-bezier(.2,.7,.2,1),background-color .2s}
+#id3ProductRoot .dc-bar{background:#9aa9b7}
+#id3ProductRoot :is(.dc-empty,.dc-legend i){background:repeating-linear-gradient(115deg,#9aa9b7 0 2px,transparent 2px 6px)}
+#id3ProductRoot :is([aria-pressed=true],[data-selected]) .dc-bar{background:var(--dc-blue)}
+#id3ProductRoot :is([aria-pressed=true],[data-selected]) .dc-empty{background:repeating-linear-gradient(115deg,var(--dc-blue) 0 2px,transparent 2px 6px)}
+#id3ProductRoot .dc-value{font-size:15px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#id3ProductRoot .dc-value b{font-weight:600}
+#id3ProductRoot .dc-value small{display:block;font-size:12px;font-weight:400;color:var(--dc-muted)}
+#id3ProductRoot .dc-axis{display:flex;justify-content:space-between;margin:6px calc(var(--dc-value) + var(--dc-gap)) 0 calc(var(--dc-label) + var(--dc-gap));font-size:12px;color:var(--dc-muted);font-variant-numeric:tabular-nums}
+#id3ProductRoot .dc-legend{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:13px;color:var(--dc-muted)}
+#id3ProductRoot .dc-legend i{flex:none;width:28px;height:10px;border-radius:99px;background-color:#dde3e9}
+#id3ProductRoot .drive-compare .vl-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#id3ProductRoot .drive-compare :is([role=tab],.dc-rows button,.dc-rows a):focus-visible{outline:3px solid var(--dc-blue)!important;outline-offset:2px!important}
+@media(max-width:1100px){#id3ProductRoot #charging .dc-panel{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media(max-width:600px){
+#id3ProductRoot .drive-compare{margin-top:44px}
+#id3ProductRoot #charging .dc-tabs{grid-template-columns:minmax(0,1fr);gap:8px}
+#id3ProductRoot #charging .dc-tabs [role=tab]{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;align-content:center;gap:12px;min-height:60px;padding:14px 18px!important}
+#id3ProductRoot .dc-tabs :is(strong,span){margin:0}
+#id3ProductRoot #charging .dc-tabs [role=tab]>svg{grid-row:1;margin:0}
+#id3ProductRoot .dc-tabs span{font-size:17px}
+#id3ProductRoot #charging .dc-panel{margin-top:8px;padding:24px 18px;gap:28px}
+#id3ProductRoot .dc-chart{--dc-label:0px;--dc-gap:0px;--dc-value:0px}
+#id3ProductRoot .dc-rows{margin:0 -8px}
+#id3ProductRoot .dc-rows :is(button,a,li>div){grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:10px 8px}
+#id3ProductRoot .dc-track{grid-row:2;grid-column:1/-1}
+#id3ProductRoot .dc-value small{display:inline;margin-left:8px}
+}
+@media(prefers-reduced-motion:reduce){#id3ProductRoot .drive-compare *{transition:none!important}}

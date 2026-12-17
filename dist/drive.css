@@ -4,13 +4,10 @@
 #id3ProductRoot #charging .drive-number{font-size:clamp(34px,3.8vw,60px);letter-spacing:-.045em;line-height:1.13;margin-top:6px}
 #id3ProductRoot #charging :is(.drive-facts dl,.solo-specs){display:flex;flex-wrap:wrap;gap:15px 0;margin:26px 0 19px;border-top:1px solid #d5dce2;padding-top:21px}
 #id3ProductRoot #charging :is(.drive-facts dl,.solo-specs)>div{flex:1 1 98px;padding-right:10px}
-#id3ProductRoot #charging :is(.drive-facts,.solo-specs) dt,.drive-formula p{font-size:14px;color:#51616d}
+#id3ProductRoot #charging :is(.drive-facts,.solo-specs) dt{font-size:14px;color:#51616d}
 #id3ProductRoot #charging :is(.drive-facts,.solo-specs) dd{font-size:clamp(17px,1.35vw,22px);font-weight:600;letter-spacing:-.03em;margin:4px 0 0}
 #id3ProductRoot #charging [role=tab][aria-selected=true]{box-shadow:inset 0 0 0 1.5px #1763ba;background:white}
 #id3ProductRoot #charging [role=tab][aria-selected=true] svg{color:#005acb}
-#id3ProductRoot #charging .drive-formula>div{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;font-size:clamp(15px,1.15vw,19px);font-weight:600;letter-spacing:-.025em}
-#id3ProductRoot #charging .drive-formula span+span:before{content:'×';margin-right:7px;color:#75808a;font-weight:400}
-#id3ProductRoot #charging .drive-formula [data-active=true]{color:#005acb}
 @media(max-width:1023px){#id3ProductRoot #charging .drive-photo{aspect-ratio:1.65;width:100%}}
 @media(max-width:600px){
 #id3ProductRoot #charging .drive-facts{padding:20px}
@@ -18,7 +15,6 @@
 #id3ProductRoot #charging :is(.drive-facts,.solo-specs) dt{font-size:12px}
 #id3ProductRoot #charging :is(.drive-facts,.solo-specs) dd{font-size:16px}
 #id3ProductRoot #charging [role=tabpanel]{gap:20px;padding:20px}
-#id3ProductRoot #charging .drive-formula>div{font-size:14px;gap:4px}
 }
 #id3ProductRoot #charging[data-options=cost] .drive-photo:not(.studio) img{object-position:55% center}
 #id3ProductRoot #charging [role=tab][aria-selected=true]{outline:1.5px solid #1763ba;outline-offset:-2px}
