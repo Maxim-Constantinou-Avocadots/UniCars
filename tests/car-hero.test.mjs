@@ -5,7 +5,7 @@ import { heroKit, heroWarranty, heroFuel, heroFigure, heroNote, photoFit, displa
 
 const read = path => readFile(new URL('../dist/' + path, import.meta.url), 'utf8');
 
-test('every Product Page A car uses the shared hero and eHub offers keep theirs', async () => {
+test('every Product Page A car uses the shared hero', async () => {
   const [view, index] = await Promise.all([read('car-view.mjs'), read('index.html')]);
   assert.match(view, /if\(!e\.offer\)return\(0,c\.jsx\)\(CarHero,/);
   assert.match(index, /href="car-hero\.css"/);

@@ -67,7 +67,7 @@
             if(!car.offer)history.replaceState(history.state,'','#range-'+car.id+'?version='+encodeURIComponent(v.id))
             return
           }
-          const label=[car.brand,car.model,v.trim,car.offer?car.reference:''].filter(Boolean).join(' · ')
+          const label=[car.brand,car.model,v.trim,car.offer&&car.reference!=='Not stated'?car.reference:''].filter(Boolean).join(' · ')
           if(kind==='testdrive')window.startUniTestDrive(car.offer?'ehub-car-'+car.id:'smart-vehicle-'+v.id,{page:location.href,notes:'I’m interested in '+label+'.'})
           else quote(label)
         }

@@ -1,4 +1,4 @@
-/* Product Page A hero (see car-hero.mjs). eHub offers keep the previous hero, whose #overview rules use !important; the same marks here undo them. */
+/* Product Page A hero (see car-hero.mjs). Product Page B builds on it in ehub-page.css. Older #overview rules use !important; the same marks here undo them. */
 #id3ProductRoot #overview.car-hero{--ch-ink:#17232d;--ch-muted:#435769;--ch-blue:#0058df;background:#f3f5f7;color:var(--ch-ink);scroll-margin-top:0}
 #id3ProductRoot #overview.car-hero *{box-sizing:border-box}
 #id3ProductRoot #overview.car-hero .ch-wrap{width:100%;max-width:1640px;margin-inline:auto;padding:0 40px 32px}
@@ -48,7 +48,7 @@
 #id3ProductRoot #overview.car-hero .info-tip-btn:focus-visible{outline:0}
 #id3ProductRoot #overview.car-hero .info-tip-btn:focus-visible .info-tip-i{outline:3px solid var(--ch-blue);outline-offset:2px}
 #id3ProductRoot #overview.car-hero .info-tip-i svg{width:15px;height:15px;stroke-width:2}
-#id3ProductRoot #overview.car-hero .info-tip-pop{left:-1px;right:auto;width:min(380px,calc(100vw - 32px));max-width:none;white-space:normal}
+#id3ProductRoot #overview.car-hero .info-tip-pop{left:-1px;right:auto;width:min(380px,calc(100vw - 32px));max-width:none;padding:14px 16px;border:1px solid #dce4ec;white-space:normal}
 @media(min-width:768px) and (max-width:1100px){#id3ProductRoot #overview.car-hero h1{font-size:clamp(40px,5.2vw,56px)!important}}
 @media(max-width:960px){
 #id3ProductRoot #overview.car-hero .ch-main{grid-template-columns:minmax(0,1fr)}

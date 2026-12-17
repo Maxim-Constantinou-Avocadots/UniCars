@@ -10,7 +10,7 @@ Open https://manage.wix.com/dashboard/7f793d65-03fd-425a-a784-58a0d3f114f0/datab
 | **Car Versions** | One record per version and price. Linked to its car by *Model key* | Product Page A, version selector |
 | **e-Hub Cars** | One record per individual e-Hub car | Product Page B (`#ehub-car-<handle>`) |
 
-A car's collection decides its product page. The rule lives in `dist/product-pages.js`. Product Page B is not designed yet, so e-Hub cars borrow the Page A layout until `renderProductPageB` is replaced.
+A car's collection decides its product page. The rule lives in `dist/product-pages.js`. Product Page B is the shorter page for one individual car; its layout is `dist/ehub-page.mjs`.
 
 ## Everyday edits
 
@@ -35,6 +35,14 @@ A car's collection decides its product page. The rule lives in `dist/product-pag
 ## Add an e-Hub car
 
 Fill in Title, Brand, Model, Version, Offer price, Photo and Web address name, set Status to `active` and tick *Show on website*.
+
+The page builds itself from the record and leaves out whatever is empty:
+
+- **Photo** and **Second photo:** visitors switch between them in the hero. Square photos are cropped from the top.
+- **Offer price** and **Reference price:** the saving is worked out from the two. Without a reference price no saving is shown.
+- **Extras:** one bullet each under *Additional Equipment* in the description. Up to three short ones also appear in the hero. A line about a price reduction is not shown.
+- **Figures:** one bullet each under *Technical Specification*, worded as now: `Output: 110kw / 150bhp`, `Combined Consumption: 6,4 l/100km`, `Electric Range (WLPT): 542 – 642km`, `Net Battery Capacity: 77kwh`.
+- **Standard equipment PDF:** the first link with visible text in the description.
 
 ## Fields with several entries
 

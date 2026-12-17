@@ -16,7 +16,8 @@ function details(html) {
     sourceSections:sections.filter(s=>s.items.some(Boolean)),
     technical:sections.filter(s=>/technical|specification/i.test(s.title)).flatMap(s=>s.items),
     equipment:sections.filter(s=>/additional|extra equipment/i.test(s.title)).flatMap(s=>s.items).filter(x=>!/additional equipment is included/i.test(x)),
-    standardEquipmentSource:https(template.content.querySelector('a[href]')?.getAttribute('href'))
+    // Some descriptions keep an empty link left over from another car, so take the link people can actually see.
+    standardEquipmentSource:https([...template.content.querySelectorAll('a[href]')].find(a=>clean(a.textContent))?.getAttribute('href'))
   }
 }
 function vehicle({id:uid,data:d}) {

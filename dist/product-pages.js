@@ -1,8 +1,7 @@
 /* Which product page a car opens is decided by its CMS collection:
      Car Pages  (+ Car Versions)  → Product Page A   #range-… , #smart-vehicle-…
      e-Hub Cars                   → Product Page B   #ehub-car-…
-   Product Page B has not been designed yet. Until it is, e-Hub cars borrow the Page A layout.
-   To launch it, replace the body of renderProductPageB; nothing else needs to change. */
+   Both are mounted by id3-product.js; Product Page B's layout is ehub-page.mjs. */
 (() => {
   window.isEhubRoute = route => /^(ehub-car-|smart-vehicle-ehub-)/.test(route);
   window.renderProductPageA = (route, quote) => window.renderCarPage(route, quote);
@@ -29,11 +28,15 @@
     const x = image.width - 2, y = image.height - 2;
     return [[1, 1], [x, 1], [1, y], [x, y]].map(point => [...context.getImageData(...point, 1, 1).data]);
   };
+  window.photoIsCutout = async src => {
+    if (!src.startsWith(MEDIA)) return null;
+    if (!known.has(src)) known.set(src, corners(src).then(window.isCutout).catch(() => null));
+    return known.get(src);
+  };
   globalThis.document?.addEventListener?.('load', async event => {
     const photo = event.target, src = photo.currentSrc || photo.src || '';
     if (photo.tagName !== 'IMG' || !src.startsWith(MEDIA) || !photo.closest('#id3ProductRoot') || photo.closest('#overview,[role=dialog]')) return;
-    if (!known.has(src)) known.set(src, corners(src).then(window.isCutout).catch(() => null));
-    const cutout = await known.get(src);
+    const cutout = await window.photoIsCutout(src);
     if (cutout === null || (photo.currentSrc || photo.src) !== src) return;
     Object.assign(photo.style, cutout
       ? { objectFit: 'contain', background: '#fff' }
