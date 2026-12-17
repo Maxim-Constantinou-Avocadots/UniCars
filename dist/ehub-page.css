@@ -106,3 +106,22 @@
 #id3ProductRoot .eo-bar{padding-inline:16px}
 }
 @media(prefers-reduced-motion:reduce){#id3ProductRoot :is(.eo-offer,.eo-bar,.eo-link svg,.eo-similar .eo-frame img){transition:none}#id3ProductRoot #overview.car-hero.is-ehub .eo-frame img{animation:none}}
+
+/* Vehicle details in the eHub hero */
+#id3ProductRoot #overview.car-hero .eo-details{list-style:none;display:flex;flex-wrap:wrap;gap:16px 0;margin:22px 0;padding:18px 0;border-block:1px solid #d6dfe7}
+#id3ProductRoot #overview.car-hero .eo-details li{flex:1 1 105px;min-width:0;padding-inline:clamp(12px,1.4vw,24px);overflow-wrap:anywhere}
+#id3ProductRoot #overview.car-hero .eo-details li:first-child{padding-left:0}
+#id3ProductRoot #overview.car-hero .eo-details li:last-child{padding-right:0;flex-grow:1.55}
+#id3ProductRoot #overview.car-hero .eo-details li+li{border-left:1px solid #d6dfe7}
+#id3ProductRoot #overview.car-hero .eo-details span{display:flex;align-items:center;gap:6px;color:var(--ch-muted);font:500 14px/1.35 Figtree,Arial,sans-serif}
+#id3ProductRoot #overview.car-hero .eo-details span svg{color:var(--ch-blue)}
+#id3ProductRoot #overview.car-hero .eo-details strong{display:block;margin:7px 0 0;font:600 17px/1.3 Figtree,Arial,sans-serif;color:var(--ch-ink)}
+#id3ProductRoot #overview.car-hero .eo-see-extras{display:flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;color:var(--ch-blue);font:600 15px Figtree,Arial,sans-serif;cursor:pointer;padding:0;margin:-8px 0 16px}
+#id3ProductRoot #overview.car-hero .ch-kit+.eo-see-extras{margin-top:-22px}
+#id3ProductRoot #overview.car-hero .eo-see-extras svg{transform:rotate(90deg)}
+#id3ProductRoot #overview.car-hero .eo-see-extras:hover{color:#003c98}
+#id3ProductRoot #eo-extras-title{scroll-margin-top:120px}
+@media(max-width:540px){
+#id3ProductRoot #overview.car-hero .eo-details li:last-child:nth-child(3){flex-basis:100%;padding:0;border:0}
+#id3ProductRoot #overview.car-hero .eo-details strong{font-size:16px;margin-top:4px}
+}

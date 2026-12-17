@@ -5,6 +5,8 @@ import { stock } from './stock.mjs';
 
 const svg = {
   arrow: 'M5 12h14m-6-6 6 6-6 6',
+  pump: 'M3 21h12M5 21V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17M5 10h8m0 3h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V8l-4-4m4 6h-3V6',
+  paint: 'M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12ZM8.5 14a3.5 3.5 0 0 0 3.5 3.5',
   bolt: 'M13 2 4 14h7l-1 8 9-12h-7Z',
   car: 'm4 11 2-5h12l2 5M3 11h18v6H3Zm2 6v2m14-2v2M6.500 14h2m7 0h2',
   check: 'm5 12 5 5L20 7',
@@ -91,6 +93,12 @@ export function createEhubPage(React, Button, car, notify) {
   const logo = brandLogos[car.brand], ask = kind => notify(car.selected, kind);
   const Icon = ({ name }) => h('svg', { viewBox: '0 0 24 24', 'aria-hidden': true }, h('path', { d: svg[name] }));
 
+  const details = [
+    ['Powertrain', f.fuel, f.electric ? 'bolt' : 'pump'],
+    ['Body style', f.body, 'car'],
+    ['Exterior colour', f.colour, 'paint']
+  ].filter(([, value]) => value && !/^(not stated|n\/a|unknown|see details)$/i.test(value));
+
   function Photo({ src, alt, eager }) {
     const [fit, setFit] = useState(null), ref = useRef(null);
     const measure = img => {
@@ -117,8 +125,15 @@ export function createEhubPage(React, Button, car, notify) {
             h('p', { className: 'ch-label' }, h('span', { className: 'ch-icon' }, h(Icon, { name: f.electric ? 'bolt' : 'car' })), h('span', null, car.brand + ' on eHub')),
             h('h1', { id: 'page-title', className: car.model.length > 12 ? 'is-long' : '' }, car.model),
             h('p', { className: 'eo-trim' }, car.trim),
-            h('p', { className: 'ch-description' }, ehubIntro(car, f)),
+            details.length > 0 && h('ul', { className: 'eo-details' },
+              details.map(([label, value, icon]) => h('li', { key: label },
+                h('span', null, h(Icon, { name: icon }), label),
+                h('strong', null, value)))),
             kit.length > 0 && h('ul', { className: 'ch-kit', 'aria-label': 'Some of the included extras' }, kit.map(item => h('li', { key: item }, h('span', { className: 'ch-icon' }, h(Icon, { name: 'check' })), item))),
+            extras.length > kit.length && h('button', {
+              type: 'button', className: 'eo-see-extras',
+              onClick: () => document.getElementById('eo-extras-title')?.focus()
+            }, 'View included extras', h(Icon, { name: 'arrow' })),
             h('div', { className: 'ch-actions' },
               h(Button, { variant: 'cta', size: 'xl', onClick: () => ask('quote') }, 'Request a Quote'),
               h(Button, { variant: 'cta-outline', size: 'xl', onClick: () => ask('testdrive') }, 'Book a Test Drive')),
@@ -144,7 +159,7 @@ export function createEhubPage(React, Button, car, notify) {
     const LIMIT = 8, [open, setOpen] = useState(false), long = extras.length > LIMIT + 2, shown = long && !open ? extras.slice(0, LIMIT) : extras;
     if (!extras.length && !car.document) return null;
     return h('section', { className: 'eo-extras', 'aria-labelledby': 'eo-extras-title' },
-      h('h2', { id: 'eo-extras-title' }, extras.length ? 'Extras included in the price' : 'Equipment'),
+      h('h2', { id: 'eo-extras-title', tabIndex: -1 }, extras.length ? 'Extras included in the price' : 'Equipment'),
       extras.length > 0 && h('ul', { id: 'eo-extras-list' }, shown.map((item, index) => h('li', { key: index }, h('span', null, h(Icon, { name: 'check' })), item))),
       h('div', { className: 'eo-more' },
         long && h('button', { type: 'button', className: 'eo-link', 'aria-expanded': open, 'aria-controls': 'eo-extras-list', onClick: () => setOpen(!open) }, open ? 'Show fewer extras' : 'Show all ' + extras.length + ' extras', h('span', { className: open ? 'is-open' : '' }, h(Icon, { name: 'plus' }))),
