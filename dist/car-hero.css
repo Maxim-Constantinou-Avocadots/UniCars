@@ -41,7 +41,8 @@
 #id3ProductRoot #overview.car-hero .ch-figures .ch-value.is-text{font-size:clamp(21px,1.75vw,27px);letter-spacing:-.035em}
 #id3ProductRoot #overview.car-hero .ch-figures .ch-value span{margin-left:.2em;font-size:.55em;line-height:1.35;letter-spacing:-.01em}
 #id3ProductRoot #overview.car-hero .ch-figures .ch-note{order:3;margin:4px 0 0;max-width:none;font-size:14px;line-height:1.45;color:#52677b}
-#id3ProductRoot #overview.car-hero .info-tip{position:static;display:inline;white-space:nowrap}
+#id3ProductRoot #overview.car-hero .ch-keep{white-space:nowrap}
+#id3ProductRoot #overview.car-hero .info-tip{position:static;display:inline}
 #id3ProductRoot #overview.car-hero .info-tip-btn{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;margin:-14px -11px -14px -4px;padding:0;background:none;vertical-align:middle}
 #id3ProductRoot #overview.car-hero .info-tip-btn:is(:hover,[aria-expanded=true]) .info-tip-i{background:rgb(0 88 223 / 20%)}
 #id3ProductRoot #overview.car-hero .info-tip-btn:focus-visible{outline:0}

@@ -128,9 +128,9 @@ export function createCarHero(React, Button) {
             h(Photo, { key: car.heroImage, src: displayPhoto(car.heroImage), original: car.heroImage, alt: car.heroAlt || car.brand + ' ' + name, contain: car.imageFit === 'contain' }),
             fuel && h('p', { className: 'ch-fuel' + (electric ? ' is-electric' : '') }, h('i', { 'aria-hidden': true }), fuel))),
         h('dl', { className: 'ch-figures' }, facts.map(fact => heroFigure({ ...fact, n: heroNote(fact, car, name) })).map((fact, index) => h('div', { key: fact.label },
-          h('dt', null, fact.label, index === 0 && h('span', { className: 'info-tip' },
+          h('dt', null, fact.label.slice(0, fact.label.lastIndexOf(' ') + 1), h('span', { className: 'ch-keep' }, fact.label.slice(fact.label.lastIndexOf(' ') + 1), index === 0 && h('span', { className: 'info-tip' },
             h('button', { type: 'button', className: 'info-tip-btn', 'aria-label': 'About prices', 'aria-expanded': 'false', 'aria-controls': 'carHeroPriceNote' }, h('span', { className: 'info-tip-i', 'aria-hidden': true }, h(Icon, { name: 'info' }))),
-            h('span', { className: 'info-tip-pop', id: 'carHeroPriceNote', role: 'note', hidden: true }, note))),
+            h('span', { className: 'info-tip-pop', id: 'carHeroPriceNote', role: 'note', hidden: true }, note)))),
           h('dd', { className: 'ch-value' + (fact.text ? ' is-text' : '') }, fact.value, fact.unit && h('span', null, fact.unit)),
           fact.note ? h('dd', { className: 'ch-note' }, fact.note) : null)))));
   };
