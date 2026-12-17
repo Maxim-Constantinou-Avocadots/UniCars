@@ -7,12 +7,6 @@
 #id3ProductRoot .car-content .decision-card{max-height:calc(100dvh - var(--id3-shell-height,130px) - 96px);overflow:auto}
 #id3ProductRoot .car-content .decision-card-footer{position:sticky;bottom:0;background:#fff;z-index:2}
 #id3ProductRoot .car-content .decision-line-description:empty{display:none}
-#id3ProductRoot .car-content .car-table{overflow:auto;max-width:100%;margin:16px 0}
-#id3ProductRoot .car-content .car-table table{width:100%;border-collapse:collapse;font-size:15px}
-#id3ProductRoot .car-content .car-table :is(td,th){padding:15px 12px;text-align:left;border-bottom:1px solid #d6dde4;min-width:135px}
-#id3ProductRoot .car-content .car-equipment{padding:16px 0}
-#id3ProductRoot .car-content .car-equipment h4{font-weight:600;margin:18px 0 8px}
-#id3ProductRoot .car-content .car-equipment a{font-weight:600;display:inline-block;margin:15px 0}
 #id3ProductRoot .car-content .decision-mobile>div{min-width:0}
 #id3ProductRoot .car-content .decision-mobile span:first-child{max-width:44vw;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #id3ProductRoot .car-studio :is(#features,#warranty,#charging,.decision-context,#gallery) img{object-fit:contain;background:#fff}
