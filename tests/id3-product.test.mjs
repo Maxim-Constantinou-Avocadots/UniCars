@@ -20,20 +20,23 @@ test('Product section shortcuts scroll locally and preserve modified link clicks
  assert.equal(prevented,false);assert.equal(calls.length,1);
 });
 
-test('Product pages keep the shared header stable while other pages retain its scroll animation', () => {
+test('The header hides while reading down and returns on the way up, on car pages too', () => {
  const source=readFileSync('dist/app.js','utf8');
  const implementation=source.slice(source.indexOf('function initHeaderScroll('),source.indexOf('function initNavigationMotion('));
- const body=new Set(['has-id3-product']),classes=new Set(),listeners={};
- const header={offsetHeight:96,matches:()=>false,contains:()=>false,querySelector:()=>({offsetTop:0,offsetHeight:96}),addEventListener(){},classList:{toggle:(name,value)=>value?classes.add(name):classes.delete(name)}};
- const window={scrollY:800,innerWidth:1440,addEventListener:(name,callback)=>{listeners[name]=callback}};
- const document={body:{classList:{contains:name=>body.has(name)}},elementsFromPoint:()=>[],addEventListener(){}};
- const context={window,document,getComputedStyle:()=>({top:'30px'}),requestAnimationFrame:callback=>callback(),MutationObserver:class{observe(){}}};
- vm.createContext(context);vm.runInContext(implementation,context);context.initHeaderScroll(header);
- assert.equal(classes.has('is-hidden'),false);assert.equal(classes.has('is-scrolled'),false);
- body.delete('has-id3-product');window.scrollY=1000;listeners.scroll();
- assert.equal(classes.has('is-scrolled'),true);assert.equal(classes.has('is-hidden'),true);
- body.add('has-id3-product');window.scrollY=1200;listeners.scroll();
- assert.equal(classes.has('is-scrolled'),false);assert.equal(classes.has('is-hidden'),false);
+ for(const productPage of [false,true]){
+  const body=new Set(productPage?['has-id3-product']:[]),classes=new Set(),listeners={};let focus='';
+  const header={offsetHeight:96,matches:()=>!!focus,contains:()=>false,querySelector:selector=>selector===':focus-visible'?(focus==='keyboard'?{}:null):({offsetTop:0,offsetHeight:96}),addEventListener(){},classList:{toggle:(name,value)=>value?classes.add(name):classes.delete(name)}};
+  const window={scrollY:0,innerWidth:1440,addEventListener:(name,callback)=>{listeners[name]=callback}};
+  const document={body:{classList:{contains:name=>body.has(name)}},elementsFromPoint:()=>[],addEventListener(){}};
+  const context={window,document,getComputedStyle:()=>({top:'30px'}),requestAnimationFrame:callback=>callback(),MutationObserver:class{observe(){}}};
+  vm.createContext(context);vm.runInContext(implementation,context);context.initHeaderScroll(header);
+  const at=y=>{window.scrollY=y;listeners.scroll();return classes.has('is-hidden')};
+  assert.equal(at(0),false);assert.equal(at(800),true);assert.equal(classes.has('is-scrolled'),!productPage,'car pages keep the solid header above their section menu');
+  assert.equal(at(700),false);assert.equal(at(900),true);body.add('menu-open');assert.equal(at(1000),false);body.delete('menu-open');
+  assert.equal(at(1200),true);focus='mouse';assert.equal(at(1300),true,'a clicked menu link must not keep the header open');
+  focus='keyboard';assert.equal(at(1400),false,'someone tabbing through the menu keeps it in view');focus='';
+  assert.equal(at(1500),true);assert.equal(at(60),false);
+ }
 });
 
 test('The page router sends range cars to Product Page A and e-Hub cars to Product Page B', () => {

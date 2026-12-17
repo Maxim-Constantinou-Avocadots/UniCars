@@ -16,8 +16,10 @@
     window.dispatchEvent(new CustomEvent('unicars:id3-section', { detail: section }));
     const target = product.querySelector('#' + (['versions', 'ownership'].includes(section) ? 'decision-hub' : section));
     if (!target) return;
-    const header = parseFloat(product.style.getPropertyValue('--id3-shell-height')) || 130;
-    window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - header - 78, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    // The header slides away on the way down and returns on the way up, so leave room for what will be there on arrival.
+    const heights = ['.prototype-bar', '.header'].map(selector => document.querySelector(selector)?.offsetHeight || 0);
+    const distance = target.getBoundingClientRect().top - heights[0] - 78;
+    window.scrollTo({ top: window.scrollY + (distance > 0 ? distance : distance - heights[1]), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   };
   window.unmountUniID3 = function () {
     generation++;
@@ -29,7 +31,7 @@
   };
   window.renderCarPage = function (route, quote) {
     document.body.classList.add('has-id3-product');
-    document.querySelector('.header')?.classList.remove('is-hidden', 'is-scrolled', 'is-on-dark');
+    document.querySelector('.header')?.classList.remove('is-scrolled', 'is-on-dark');
     const request = generation;
     queueMicrotask(async () => {
       const root = document.getElementById('id3ProductRoot');
