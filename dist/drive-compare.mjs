@@ -2,7 +2,7 @@
 // Electric cars show their charging options here instead. Every number is read from the CMS text of the
 // version (Car Versions → Summary) or, for eHub cars, from the listing's technical details.
 
-const NUM = '(?<![\\d.,/])(\\d+(?:[.,]\\d+)?)(?:\\s*[–-]\\s*(\\d+(?:[.,]\\d+)?))?';
+const NUM = '(?:^|[^\\d.,/])(\\d+(?:[.,]\\d+)?)(?:\\s*[–-]\\s*(\\d+(?:[.,]\\d+)?))?';
 const span = match => {
   if (!match) return null;
   const pair = [match[1], match[2] || match[1]].map(text => text.replace(',', '.')).sort((a, b) => a - b);
@@ -14,7 +14,7 @@ export const show = v => v.lo === v.hi ? v.lo : v.lo + '–' + v.hi;
 export function figures(version) {
   const parts = [version.summary, ...(Array.isArray(version.technical) ? version.technical : [])].filter(Boolean);
   const text = parts.join('. ');
-  const sentences = parts.flatMap(part => part.split(/(?<=\.)\s+/));
+  const sentences = parts.flatMap(part => part.split(/\.\s+/));
   const plugin = version.powertrain === 'plug_in_hybrid';
   const out = {};
   for (const sentence of sentences) {
