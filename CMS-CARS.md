@@ -17,7 +17,10 @@ A car's collection decides its product page. The rule lives in `dist/product-pag
 - **Change anything:** edit the field and save.
 - **Hide a car:** untick *Show on website*. **Remove it for good:** delete the record.
 - **Photos and PDFs:** click the field and pick from, or upload to, the Media Manager. In *Gallery*, each photo's Title is the tab (Exterior, Interior or Detail) and its Description is the caption.
-- **Hero photo:** use a wide photo (about 1920 × 826 px) with the car on the right, because the text covers the left side. Set *Image fit* to `cover` for these, or to `contain` for a car cut out on white. Gallery photos fit themselves: scenes fill the frame and cut-outs are shown whole. The first gallery photo is also the photo on the listing cards.
+- **Hero photo:** shown in an almost square card beside the car's name, so keep the whole car away from the edges. Wide photos (about 1920 × 826 px) with the car on the right still work: the page moves to that side by itself. Set *Image fit* to `cover` for photos with a background, or to `contain` for a car cut out on white. Gallery photos fit themselves: scenes fill the frame and cut-outs are shown whole. The first gallery photo is also the photo on the listing cards.
+- **Hero equipment:** the page picks up to three items from *Included* that are short enough for a label (44 characters or fewer), and leaves charging cables until last. Put the three you want first and keep them short.
+- **Hero price note:** the "i" beside the price opens the *Price note* text.
+- **Hero warranty:** taken from *Warranty*: the battery line for electric cars, the vehicle line for all others.
 - **Equipment comparison:** one row per line, `Feature | value | value`. Give one value per *Trim name*, in the order the trims first appear in Car Versions. Versions that share a trim name share a column.
 - **New price list:** upload the PDF to *Price list PDF*, then update the prices in Car Versions and the dates in *Price note* and *FAQs*. The listing cards read the date from *Price note*, so start it with the month, for example `December 2026 Unicars prices…`.
 - **Empty field:** the page uses a general text in its place, so a new car can start with just the basics.
