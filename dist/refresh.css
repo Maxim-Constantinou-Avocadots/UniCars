@@ -307,13 +307,13 @@
 /* Premium footer: one calm dark surface, clear hierarchy, hairline dividers, generous rhythm. */
 footer{background:#070d17;color:#fff;position:relative;overflow:hidden}
 footer::before{content:"";position:absolute;inset:0 0 auto;height:420px;background:radial-gradient(60% 100% at 85% 0,#0058df26,transparent 70%);pointer-events:none}
-footer .footer-wrap{position:relative;padding-top:96px;padding-bottom:36px}
+footer .footer-wrap{position:relative;padding-top:80px;padding-bottom:36px}
 footer .footer-lead{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin:0;padding-bottom:72px;border-bottom:1px solid #ffffff1a}
 footer .footer-lead h2{font-family:Archivo,Figtree,sans-serif;font-size:clamp(40px,4.4vw,64px);line-height:1;letter-spacing:-.035em;font-weight:500;margin:0 0 18px;max-width:none}
 footer .footer-lead p{font-size:17px;color:#a9b7c8;margin:0}
 footer .footer-actions{display:flex;gap:12px;flex-direction:row;flex-shrink:0}
 footer .footer-actions .button{min-height:56px}
-footer .footer-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:64px;align-items:start;padding:64px 0 56px}
+footer .footer-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:64px;align-items:start;padding:0 0 56px}
 footer .footer-logo{display:inline-flex;width:190px}
 footer .footer-logo img{display:block;width:100%;height:auto;filter:brightness(0) invert(1)}
 footer .footer-identity p{max-width:420px;margin:24px 0 0;font-size:15px;line-height:1.6;color:#8d9db0}
@@ -370,7 +370,7 @@ footer .footer-legal button:hover{color:#fff}
 .footer-social a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .footer-social svg{width:17px;height:17px;fill:currentColor}
 @media(max-width:1100px){footer .footer-lead{flex-direction:column;align-items:flex-start}footer .footer-top{grid-template-columns:1fr;gap:40px}footer .footer-columns{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}.footer-brand-sites{grid-template-columns:1fr;gap:16px}.footer-brand-sites ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0}.footer-brand-sites li{flex:0 0 25%}footer .footer-bottom{grid-template-columns:1fr auto}footer .footer-legal{grid-column:1/-1;grid-row:2;justify-content:flex-start}}
-@media(max-width:700px){footer .footer-wrap{padding-top:64px}footer .footer-lead{padding-bottom:48px}footer .footer-actions{flex-direction:column;width:100%}footer .footer-actions .button{width:100%;justify-content:space-between}footer .footer-top{padding:48px 0 40px}footer .footer-logo{width:160px}footer .footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px;padding:40px 0}footer .footer-columns a,footer .footer-columns button{font-size:14px}.footer-newsletter .uf-form{grid-template-columns:1fr}.footer-newsletter .uf-actions{grid-column:1;grid-row:2}.footer-newsletter .uf-field-consent{grid-row:3}.footer-newsletter .uf-actions .button{width:100%;justify-content:space-between}.footer-brand-sites ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0}.footer-brand-sites li{flex:0 0 25%}.footer-brand-sites a{height:56px}.footer-brand-sites img{max-width:84%}.footer-brand-sites .fb-logo-volkswagen-commercial{height:22px}footer .footer-bottom{grid-template-columns:1fr;gap:20px}footer .footer-legal{grid-row:auto;gap:8px 20px}}
+@media(max-width:700px){footer .footer-wrap{padding-top:64px}footer .footer-lead{padding-bottom:48px}footer .footer-actions{flex-direction:column;width:100%}footer .footer-actions .button{width:100%;justify-content:space-between}footer .footer-top{padding:0 0 40px}footer .footer-logo{width:160px}footer .footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px;padding:40px 0}footer .footer-columns a,footer .footer-columns button{font-size:14px}.footer-newsletter .uf-form{grid-template-columns:1fr}.footer-newsletter .uf-actions{grid-column:1;grid-row:2}.footer-newsletter .uf-field-consent{grid-row:3}.footer-newsletter .uf-actions .button{width:100%;justify-content:space-between}.footer-brand-sites ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0}.footer-brand-sites li{flex:0 0 25%}.footer-brand-sites a{height:56px}.footer-brand-sites img{max-width:84%}.footer-brand-sites .fb-logo-volkswagen-commercial{height:22px}footer .footer-bottom{grid-template-columns:1fr;gap:20px}footer .footer-legal{grid-row:auto;gap:8px 20px}}
 
 /* ---------- Visit us page: hours instead of test-drive ---------- */
 .loc-hours{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;max-width:640px}
