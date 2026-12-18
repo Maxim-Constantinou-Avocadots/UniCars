@@ -464,3 +464,19 @@ footer .footer-legal button:hover{color:#fff}
 @media(max-width:1100px){.dq-hero-grid{grid-template-columns:1fr;gap:48px}.dq-facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}.dq-facts li:nth-child(3){padding-left:0;border-left:0}.dq-facts li:nth-child(n+3){border-top:1px solid #e3e8ee}.dq-head{grid-template-columns:1fr;row-gap:20px}.dq-pillars{grid-template-columns:1fr}.dq-pillar-top{margin-bottom:32px}.dq-methods{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1300px){.dq-facts strong{white-space:normal}}
 @media(max-width:700px){.dq-hero{padding:32px 0 64px}.dq-seal{width:200px}.dq-facts ul{grid-template-columns:1fr}.dq-facts li,.dq-facts li+li{padding:28px 0;border-left:0}.dq-facts li+li{border-top:1px solid #e3e8ee}.dq-pillars-section,.dq-monitor{padding:72px 0}.dq-head{margin-bottom:36px}.dq-pillar{padding:28px 24px 32px}.dq-methods{grid-template-columns:1fr}.dq-method-top{margin-bottom:28px}.dq-band figcaption{left:20px;bottom:18px}}
+/* ---------- Header on scroll: solid white at the top; on the way down it turns to glass while sliding away; on the way up it returns as glass ---------- */
+/* Only opacity, transform and the bar's height animate, so the bar never changes shape mid-scroll. */
+.header{--nav-h:96px;transition:transform .6s cubic-bezier(.22,1,.36,1),background-color .45s ease,box-shadow .45s ease}
+.header::before{content:"";position:absolute;inset:0 0 auto;height:var(--nav-h);z-index:-1;opacity:0;pointer-events:none;background:rgb(255 255 255 / 70%);border-bottom:1px solid rgb(15 27 41 / 8%);box-shadow:0 14px 34px -22px rgb(14 30 46 / 38%);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);transition:opacity .45s ease,height .55s cubic-bezier(.22,1,.36,1),background-color .4s ease,border-color .4s ease,box-shadow .4s ease}
+.header .header-inner,.header.is-scrolled .header-inner,.header.is-on-dark .header-inner{width:100%;max-width:1640px;margin:0 auto;height:var(--nav-h);padding-inline:40px;border:0;border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:height .55s cubic-bezier(.22,1,.36,1)}
+.header.is-scrolled{--nav-h:76px;background:transparent;border-bottom-color:transparent;box-shadow:none}
+.header.is-scrolled::before{opacity:1}
+.header.is-scrolled .logo{width:170px}
+.header.is-on-dark::before{background:rgb(10 16 24 / 56%);border-bottom-color:rgb(255 255 255 / 10%);box-shadow:0 14px 34px -20px rgb(0 0 0 / 55%)}
+.header.is-hidden,.has-id3-product .header.is-hidden{transform:translateY(calc(-100% - 2px));transition:transform .55s cubic-bezier(.45,0,.2,1),background-color .45s ease,box-shadow .45s ease}
+.menu-open .header::before{opacity:0}
+@media(min-width:1101px) and (max-width:1300px){.header .header-inner,.header.is-scrolled .header-inner,.header.is-on-dark .header-inner{padding-inline:24px}.header.is-scrolled .logo{width:145px}}
+@media(max-width:1100px){.header{--nav-h:76px}.header.is-scrolled{--nav-h:64px}.header .header-inner,.header.is-scrolled .header-inner,.header.is-on-dark .header-inner{padding-inline:24px}.header.is-scrolled .logo{width:160px}}
+@media(max-width:600px){.header.is-scrolled .logo{width:136px}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.header::before{background:rgb(255 255 255 / 96%)}.header.is-on-dark::before{background:rgb(10 16 24 / 94%)}}
+@media(prefers-reduced-motion:reduce){.header,.header::before,.header .header-inner{transition:none}}
