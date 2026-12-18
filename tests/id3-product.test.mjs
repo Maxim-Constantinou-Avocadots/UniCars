@@ -31,7 +31,7 @@ test('The header hides while reading down and returns on the way up, on car page
   const context={window,document,getComputedStyle:()=>({top:'30px'}),requestAnimationFrame:callback=>callback(),MutationObserver:class{observe(){}}};
   vm.createContext(context);vm.runInContext(implementation,context);context.initHeaderScroll(header);
   const at=y=>{window.scrollY=y;listeners.scroll();return classes.has('is-hidden')};
-  assert.equal(at(0),false);assert.equal(at(800),true);assert.equal(classes.has('is-scrolled'),!productPage,'car pages keep the solid header above their section menu');
+  assert.equal(at(0),false);assert.equal(at(800),true);assert.equal(classes.has('is-scrolled'),true,'car pages share the same glass header as every other page');
   assert.equal(at(700),false);assert.equal(at(900),true);body.add('menu-open');assert.equal(at(1000),false);body.delete('menu-open');
   assert.equal(at(1200),true);focus='mouse';assert.equal(at(1300),true,'a clicked menu link must not keep the header open');
   focus='keyboard';assert.equal(at(1400),false,'someone tabbing through the menu keeps it in view');focus='';

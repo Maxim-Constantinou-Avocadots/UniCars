@@ -46,7 +46,7 @@
         if (request !== generation || !root.isConnected) return;
         product = root;
         const headers = ['.prototype-bar', '.header'].map(selector => document.querySelector(selector)).filter(Boolean);
-        const resize = () => root.style.setProperty('--id3-shell-height', headers.reduce((height, element) => height + (element.matches('.header.is-hidden') ? 0 : element.getBoundingClientRect().height), 0) + 'px');
+        const resize = () => root.style.setProperty('--id3-shell-height', headers.reduce((height, element) => height + (element.matches('.header.is-hidden') ? 0 : (parseFloat(getComputedStyle(element).getPropertyValue('--nav-h')) || element.getBoundingClientRect().height)), 0) + 'px');
         const sizeObserver = new ResizeObserver(resize), stateObserver = new MutationObserver(resize);
         headers.forEach(header => { sizeObserver.observe(header); stateObserver.observe(header, { attributes: true, attributeFilter: ['class'] }); });
         observers.push(sizeObserver, stateObserver); resize();
