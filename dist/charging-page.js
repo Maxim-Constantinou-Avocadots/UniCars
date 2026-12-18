@@ -3,7 +3,7 @@ window.renderUniChargers = function (route) {
   const query = new URLSearchParams(route.split('?')[1] || '');
   const station = query.get('station');
   const fragment = station !== null && /^\d+$/.test(station) ? '#station-' + station : '';
-  return `<section class="charging-page" aria-label="Find a charger"><iframe class="charging-frame" src="charging-map.html${fragment}" title="UniCars charging network — search stations across Cyprus" allow="geolocation; fullscreen; clipboard-write" allowfullscreen></iframe></section>`;
+  return `<section class="charging-page" aria-label="Find a charger"><iframe class="charging-frame" src="charging-map.html${fragment}" title="Unicars charging network — search stations across Cyprus" allow="geolocation; fullscreen; clipboard-write" allowfullscreen></iframe></section>`;
 };
 
 // Measure the real shared header at each breakpoint, including the concept switcher.

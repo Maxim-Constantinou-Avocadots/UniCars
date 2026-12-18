@@ -53,9 +53,12 @@
       :'Showrooms, sales offices and workshops in five cities. Choose a city to find the team you need.';
     const crumb=city!=='all'?`<a href="#locations">Visit us</a><span aria-hidden="true">/</span><span aria-current="page">${esc(city)}</span>`:'<span aria-current="page">Visit us</span>';
     return `<nav class="loc-breadcrumb" aria-label="Breadcrumb"><a href="#home">Home</a><span aria-hidden="true">/</span>${crumb}</nav>
-    <section class="loc-hero" aria-labelledby="locationsTitle"><div class="loc-hero-copy"><p class="loc-eyebrow">Visit us</p><h1 id="locationsTitle">${title}</h1><p class="loc-description">${description}</p><div class="loc-actions">${button('Book a test drive','href="#test-drive"','primary','car')}<button type="button" class="button secondary loc-button" data-action="service"><span>Request a service</span><span class="action-icon">${icons.wrench}</span></button></div><p class="loc-hero-note">Opening hours can vary by location. Please call ahead before visiting.</p></div>
+    <section class="loc-hero" aria-labelledby="locationsTitle"><div class="loc-hero-copy"><p class="loc-eyebrow">Visit us</p><h1 id="locationsTitle">${title}</h1><p class="loc-description">${description}</p><div class="loc-actions"><button type="button" class="button primary loc-button" data-scroll="locatorTitle"><span>Find a location</span><span class="action-icon">${icons.pin}</span></button>${button('Call '+HEAD_OFFICE.display,`href="tel:${HEAD_OFFICE.phone}"`,'secondary','phone')}</div>${hoursPanel()}</div>
     <figure class="loc-hero-photo"><div><img src="${esc(asset('assets/bodywork/unicars-facility.jpg'))}" alt="Unicars facilities" width="1600" height="460" fetchpriority="high"></div><figcaption><span>${city!=='all'?esc(city):'Nicosia · Limassol · Larnaca · Paphos · Paralimni'}</span><strong>${city!=='all'?esc(summary(city)):'Five cities. One team.'}</strong></figcaption></figure></section>`;
   }
+
+  function hoursRows(key){const h=(window.uniOpeningHours||{})[key];return h?`<dl>${h.rows.map(([d,t])=>`<div><dt>${esc(d)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>`:'';}
+  function hoursPanel(){return `<div class="loc-hours" aria-label="Opening hours"><div class="loc-hours-block">${icons.car}<div><h2>Showrooms</h2>${hoursRows('sales')}</div></div><div class="loc-hours-block">${icons.wrench}<div><h2>Workshops, parts &amp; body shop</h2>${hoursRows('service')}</div></div><p class="loc-hero-note">${icons.clock}<span>Hours may vary by location and on public holidays. Please call ahead before visiting.</span></p></div>`;}
 
   function cityNav(){
     const counts=CITIES.map(c=>[c,all().filter(l=>l.city===c).length]);
@@ -73,13 +76,14 @@
     const brands=l.type==='sales'||logos.length>=2
       ?`<ul class="loc-brands" aria-label="Brands">${logos.map(([name,slug])=>`<li><img src="${esc(asset(`assets/brands/${slug}.svg`))}" alt="" width="40" height="40" loading="lazy"><span>${esc(name)}</span></li>`).join('')}</ul>`
       :`<p class="loc-services">${esc(l.brands)}</p>`;
-    const follow=l.type==='sales'?button('Book a test drive','href="#test-drive"','secondary','car'):`<button type="button" class="button secondary loc-button" data-action="service"><span>Request a service</span><span class="action-icon">${icons.wrench}</span></button>`;
+    const hours=(window.uniOpeningHours||{})[l.type==='sales'?'sales':'service'];
+    const follow=hours?`<p class="loc-card-hours">${icons.clock}<span>${hours.rows.map(([d,t])=>`<span><b>${esc(d)}</b> ${esc(t)}</span>`).join('')}</span></p>`:'';
     return `<article class="loc-card" data-location-index="${l.index}"${state.active===l.index?' data-active':''}>
       <div class="loc-card-head"><span class="loc-tag loc-tag-${l.type}">${l.type==='sales'?icons.car:icons.wrench}${esc(kind(l))}</span><span class="loc-card-city">${esc(l.city)}</span></div>
       <h3>${esc(l.name)}</h3>${brands}
       <address>${icons.pin}<span>${esc(l.address)}</span></address>
       <div class="loc-card-actions">${button(phone(l.phone),`href="tel:+357${esc(l.phone)}"`,'primary','phone')}${button('Directions',`href="${esc(directions(l))}" target="_blank" rel="noopener"`,'secondary','route')}</div>
-      <div class="loc-card-foot"><button type="button" class="loc-map-toggle" data-location-show="${l.index}" aria-pressed="${state.active===l.index}">${icons.map}<span>${state.active===l.index?'Shown on map':'Show on map'}</span></button>${follow}</div>
+      ${follow}<div class="loc-card-foot"><button type="button" class="loc-map-toggle" data-location-show="${l.index}" aria-pressed="${state.active===l.index}">${icons.map}<span>${state.active===l.index?'Shown on map':'Show on map'}</span></button></div>
     </article>`;
   }
 
