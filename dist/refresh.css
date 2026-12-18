@@ -382,3 +382,5 @@ footer .footer-columns{grid-template-columns:1.2fr 1.3fr 1.3fr 1.3fr .9fr}
 @media(max-width:1300px){.mega .mega-visit .visit-phones{flex-wrap:wrap}}
 .mega .mega-visit .visit-city,.mega .mega-visit .visit-hours-block,.mega .mega-visit .visit-note,.mega .mega-visit .visit-links{margin-left:14px}
 .loc-hours dl div{display:grid;grid-template-columns:1fr;gap:0;margin-bottom:4px}.loc-hours dd{text-align:left}
+/* The "Homepage concept" comparison bar is hidden for visitors; #home-cro and the mobile preview still work by URL. */
+:root,body{--bar:0px}.prototype-bar{display:none!important}
