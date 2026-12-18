@@ -164,7 +164,7 @@
         ['spray','Body &amp; paint','Specialists who repair and refinish to manufacturer standards.'],
         ['box','Parts &amp; customer care','Genuine parts and the support that keeps our customers moving.']
       ].map(([i,h,p])=>`<article class="dk-team">${dqIcon(i)}<h3>${h}</h3><p>${p}</p></article>`).join('')}</div></div></section>
-      <section class="dk-apply"><div class="dn-wrap"><div class="dk-apply-panel"><div class="dk-apply-copy"><p class="dn-eyebrow">How to apply</p><h2>Three steps to<br>joining Unicars.</h2><a class="dk-mail" href="mailto:hr@unicars.com">${dqIcon('mail')}<span><small>Email our HR team</small>hr@unicars.com</span>${arrow}</a></div><ol class="dk-steps">${[
+      <section class="dk-apply"><div class="dn-wrap"><div class="dk-apply-panel"><div class="dk-apply-copy"><p class="dn-eyebrow">How to apply</p><h2>Three steps to<br>joining Unicars.</h2>${btn('Email hr@unicars.com','mailto:hr@unicars.com','blue')}</div><ol class="dk-steps">${[
         ['Send your CV','Email your CV to our HR team, with the role or area you are interested in.'],
         ['Merit-based review','Every application is evaluated fairly against the needs and requirements of the role.'],
         ['Train with the best','Once you join, you complete certified training for your role, delivered by factory trainers.']
