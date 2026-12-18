@@ -296,12 +296,28 @@
 
 /* ---------- Footer ---------- */
 .footer-link-button{display:block;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-footer .footer-columns{grid-template-columns:1.2fr 1.3fr 1.3fr 1.3fr .9fr}
-.footer-refresh{align-items:start}
-.footer-newsletter-block>p{margin-bottom:18px}
+/* Premium footer: one calm dark surface, clear hierarchy, hairline dividers, generous rhythm. */
+footer{background:#070d17;color:#fff;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;inset:0 0 auto;height:420px;background:radial-gradient(60% 100% at 85% 0,#0058df26,transparent 70%);pointer-events:none}
+footer .footer-wrap{position:relative;padding-top:96px;padding-bottom:36px}
+footer .footer-lead{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin:0;padding-bottom:72px;border-bottom:1px solid #ffffff1a}
+footer .footer-lead h2{font-family:Archivo,Figtree,sans-serif;font-size:clamp(40px,4.4vw,64px);line-height:1;letter-spacing:-.035em;font-weight:500;margin:0 0 18px;max-width:none}
+footer .footer-lead p{font-size:17px;color:#a9b7c8;margin:0}
+footer .footer-actions{display:flex;gap:12px;flex-direction:row;flex-shrink:0}
+footer .footer-actions .button{min-height:56px}
+footer .footer-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:64px;align-items:start;padding:64px 0 56px}
+footer .footer-logo{display:inline-flex;width:190px}
+footer .footer-logo img{display:block;width:100%;height:auto;filter:brightness(0) invert(1)}
+footer .footer-identity p{max-width:420px;margin:24px 0 0;font-size:15px;line-height:1.6;color:#8d9db0}
+footer .footer-newsletter-block h3{margin:0 0 20px;font-family:Archivo,Figtree,sans-serif;font-size:22px;font-weight:500;letter-spacing:-.015em;line-height:1.25}
+footer .footer-columns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px;padding:48px 0 56px;border-top:1px solid #ffffff1a}
+footer .footer-columns h3{margin:0 0 22px;font-family:Figtree,sans-serif;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7f93ab}
+footer .footer-columns a,footer .footer-columns button{display:block;width:fit-content;margin:0 0 14px;padding:0;border:0;background:none;font-size:15px;line-height:1.35;color:#d3dbe5;text-align:left;transition:color .2s}
+footer .footer-columns a:hover,footer .footer-columns button:hover{color:#fff}
+footer .footer-columns a:focus-visible,footer .footer-columns button:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:2px}
 .footer-newsletter{max-width:560px}
 .footer-newsletter .uf-heading,.footer-newsletter .uf-data-note,.footer-newsletter .uf-description:empty,.footer-newsletter .uf-success>a,.footer-newsletter .uf-success small{display:none}
-.footer-newsletter .uf-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 10px;align-items:start;margin:0;padding:0;background:none;border:0;box-shadow:none}
+.footer-newsletter .uf-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 10px;align-items:start;margin:0;padding:0;background:none;border:0;box-shadow:none}
 .footer-newsletter .uf-fields{display:contents}
 .footer-newsletter .uf-field{margin:0;min-width:0}
 .footer-newsletter .uf-role-email{grid-column:1;grid-row:1}
@@ -309,38 +325,44 @@ footer .footer-columns{grid-template-columns:1.2fr 1.3fr 1.3fr 1.3fr .9fr}
 .footer-newsletter .uf-field-consent{grid-column:1/-1;grid-row:2}
 .footer-newsletter .uf-form-error{grid-column:1/-1}
 .footer-newsletter .uf-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.footer-newsletter input[type=email],.footer-newsletter input[type=text]{width:100%;min-height:54px;padding:0 18px;border:1px solid #ffffff40;border-radius:999px;background:#ffffff0d;color:#fff;font:inherit;font-size:15px}
-.footer-newsletter input::placeholder{color:#a9b6c3}
-.footer-newsletter input[type=email]:focus{outline:none;border-color:#fff;background:#ffffff17}
-.footer-newsletter .uf-actions .button{min-height:54px;border-radius:999px;background:#fff;color:#0a1118;border:0;padding:7px 7px 7px 22px;gap:16px;white-space:nowrap}
+.footer-newsletter input[type=email],.footer-newsletter input[type=text]{width:100%;min-height:56px;padding:0 22px;border:1px solid #ffffff2e;border-radius:999px;background:#ffffff0a;color:#fff;font:inherit;font-size:15px;transition:border-color .2s,background-color .2s}
+.footer-newsletter input::placeholder{color:#7f93ab}
+.footer-newsletter input[type=email]:focus{outline:none;border-color:#ffffffb3;background:#ffffff12}
+.footer-newsletter .uf-actions .button{min-height:56px;border-radius:999px;background:#fff;color:#070d17;border:0;padding:7px 7px 7px 24px;gap:18px;white-space:nowrap;font-weight:600}
 .footer-newsletter .uf-actions .button:hover{background:#e6eefb}
 .footer-newsletter .uf-actions .action-icon{background:#0058df;color:#fff;border-radius:50%}
-.footer-newsletter .uf-consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.45;color:#b8c5d2;cursor:pointer}
+.footer-newsletter .uf-consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.5;color:#8d9db0;cursor:pointer}
 .footer-newsletter .uf-consent input{flex:0 0 18px;width:18px;height:18px;margin:1px 0 0;accent-color:#fff}
 .footer-newsletter .uf-error{margin:6px 4px 0;font-size:13px;color:#ffb4a8}
 .footer-newsletter .uf-error:empty{display:none}
-.footer-newsletter .uf-loading{font-size:13px;color:#a9b6c3}
-.footer-newsletter .uf-success{padding:16px 18px;border-radius:var(--radius-inset);background:#ffffff12;color:#fff}
-.footer-newsletter .uf-success h2{margin:4px 0 6px;font-size:20px}.footer-newsletter .uf-success p{margin:0;font-size:14px;color:#b8c5d2}
+.footer-newsletter .uf-loading{font-size:13px;color:#7f93ab}
+.footer-newsletter .uf-success{padding:18px 20px;border-radius:var(--radius-inset);background:#ffffff0f;color:#fff}
+.footer-newsletter .uf-success h2{margin:4px 0 6px;font-size:20px}.footer-newsletter .uf-success p{margin:0;font-size:14px;color:#a9b7c8}
 .footer-newsletter .uf-success-mark{display:none}
-.footer-small-title{margin:0 0 14px!important;font-size:12px!important;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#91a3b5!important}
-.footer-social-block{margin-top:34px}
-.footer-social{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
-.footer-social a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 12px;border:1px solid #ffffff2e;border-radius:999px;color:#fff;font-size:14px;transition:background-color .2s,border-color .2s}
-.footer-social a:hover{background:#ffffff14;border-color:#ffffff73}
-.footer-social svg{width:18px;height:18px;fill:currentColor}
-.footer-brand-sites{display:flex;align-items:center;gap:32px;padding-block:30px;border-top:1px solid #ffffff1f}
-.footer-brand-sites h3{margin:0!important;flex:0 0 auto;max-width:140px;line-height:1.4}
-.footer-brand-sites ul{list-style:none;display:flex;flex:1;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px 26px;margin:0;padding:0}
-.footer-brand-sites a{display:grid;place-items:center;min-height:48px;padding:6px 8px;border-radius:10px;transition:background-color .2s}
-.footer-brand-sites a:hover{background:#ffffff14}
-.footer-brand-sites img{display:block;height:26px;width:auto;filter:brightness(0) invert(1);opacity:.82;transition:opacity .2s}
-.footer-brand-sites a:hover img{opacity:1}
-.footer-brand-sites .fb-logo-skoda-wordmark,.footer-brand-sites .fb-logo-cupra-wordmark{height:14px}
-.footer-brand-sites .fb-logo-audi{height:20px}
-.footer-brand-sites .fb-logo-lamborghini{height:36px}
-@media(max-width:1100px){footer .footer-columns{grid-template-columns:repeat(3,minmax(0,1fr))}.footer-brand-sites{flex-direction:column;align-items:flex-start;gap:16px}.footer-brand-sites ul{justify-content:flex-start;width:100%}}
-@media(max-width:700px){footer .footer-columns{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-newsletter .uf-form{grid-template-columns:1fr}.footer-newsletter .uf-actions{grid-column:1;grid-row:2}.footer-newsletter .uf-field-consent{grid-row:3}.footer-newsletter .uf-actions .button{width:100%}.footer-brand-sites ul{gap:14px 20px}}
+.footer-small-title{margin:0!important;font-size:12px!important;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7f93ab!important}
+.footer-brand-sites{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:48px;padding:36px 0;border-top:1px solid #ffffff1a}
+.footer-brand-sites h3{white-space:nowrap}
+.footer-brand-sites ul{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;gap:8px;margin:0;padding:0}
+.footer-brand-sites li{display:flex;justify-content:center}
+.footer-brand-sites a{display:grid;place-items:center;width:100%;height:64px;border-radius:12px;transition:background-color .25s}
+.footer-brand-sites a:hover{background:#ffffff0d}
+.footer-brand-sites img{display:block;height:24px;width:auto;max-width:120px;filter:brightness(0) invert(1);opacity:.62;transition:opacity .25s}
+.footer-brand-sites a:hover img,.footer-brand-sites a:focus-visible img{opacity:1}
+.footer-brand-sites .fb-logo-skoda-wordmark,.footer-brand-sites .fb-logo-cupra-wordmark{height:13px}
+.footer-brand-sites .fb-logo-audi{height:18px}
+.footer-brand-sites .fb-logo-volkswagen-commercial{height:26px}
+.footer-brand-sites .fb-logo-lamborghini{height:32px}
+footer .footer-bottom{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px;padding-top:28px;border-top:1px solid #ffffff1a;font-size:13px;color:#7f93ab}
+footer .footer-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px}
+footer .footer-legal button{padding:0;border:0;background:none;font-size:13px;color:#7f93ab;cursor:pointer;transition:color .2s}
+footer .footer-legal button:hover{color:#fff}
+.footer-social{list-style:none;display:flex;gap:8px;margin:0;padding:0}
+.footer-social a{display:grid;place-items:center;width:40px;height:40px;border:1px solid #ffffff24;border-radius:50%;color:#d3dbe5;transition:background-color .2s,border-color .2s,color .2s}
+.footer-social a:hover{background:#fff;border-color:#fff;color:#070d17}
+.footer-social a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.footer-social svg{width:17px;height:17px;fill:currentColor}
+@media(max-width:1100px){footer .footer-lead{flex-direction:column;align-items:flex-start}footer .footer-top{grid-template-columns:1fr;gap:40px}footer .footer-columns{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}.footer-brand-sites{grid-template-columns:1fr;gap:16px}.footer-brand-sites ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0}.footer-brand-sites li{flex:0 0 25%}footer .footer-bottom{grid-template-columns:1fr auto}footer .footer-legal{grid-column:1/-1;grid-row:2;justify-content:flex-start}}
+@media(max-width:700px){footer .footer-wrap{padding-top:64px}footer .footer-lead{padding-bottom:48px}footer .footer-actions{flex-direction:column;width:100%}footer .footer-actions .button{width:100%;justify-content:space-between}footer .footer-top{padding:48px 0 40px}footer .footer-logo{width:160px}footer .footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px;padding:40px 0}footer .footer-columns a,footer .footer-columns button{font-size:14px}.footer-newsletter .uf-form{grid-template-columns:1fr}.footer-newsletter .uf-actions{grid-column:1;grid-row:2}.footer-newsletter .uf-field-consent{grid-row:3}.footer-newsletter .uf-actions .button{width:100%;justify-content:space-between}.footer-brand-sites ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0}.footer-brand-sites li{flex:0 0 25%}.footer-brand-sites a{height:56px}.footer-brand-sites img{max-width:84%}.footer-brand-sites .fb-logo-volkswagen-commercial{height:22px}footer .footer-bottom{grid-template-columns:1fr;gap:20px}footer .footer-legal{grid-row:auto;gap:8px 20px}}
 
 /* ---------- Visit us page: hours instead of test-drive ---------- */
 .loc-hours{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;max-width:640px}
