@@ -622,3 +622,6 @@ body:has(.header.is-scrolled:not(.is-hidden)) .dn-subnav{top:76px}
 .dk-steps p{margin:0;font-size:15px;line-height:1.6;color:#4a5866}
 @media(max-width:1100px){.dk-why-grid{grid-template-columns:1fr}.dk-photo{min-height:420px}.dk-team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dk-apply-panel{grid-template-columns:1fr;gap:48px;padding:48px 40px}}
 @media(max-width:700px){.dk-why{padding:64px 0}.dk-photo{min-height:440px;border-radius:22px}.dk-photo figcaption{left:12px;right:12px;bottom:12px;padding:16px}.dk-team-grid{grid-template-columns:1fr}.dk-team h3{margin-top:32px}.dk-teams{padding-bottom:72px}.dk-apply{padding-bottom:72px}.dk-apply .dn-wrap{width:100%}.dk-apply-panel{border-radius:0;padding:48px 20px}.dk-apply-copy .home-btn{width:100%}}
+/* ---------- Fields: no focus outlines or rings ---------- */
+:is(input:not([type=checkbox],[type=radio]),select,textarea):is(:focus,:focus-visible){outline:none!important;box-shadow:none!important}
+:is(.smart-composer,.smart-input-wrap,.eh-search,.evo-price,.fin-money,.model-search-field,.pl-search,.vl-search,.td-search):focus-within{outline:none!important;box-shadow:none!important}
