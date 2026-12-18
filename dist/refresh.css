@@ -406,3 +406,61 @@ footer .footer-legal button:hover{color:#fff}
 .loc-hours dl div{display:grid;grid-template-columns:1fr;gap:0;margin-bottom:4px}.loc-hours dd{text-align:left}
 /* The "Homepage concept" comparison bar is hidden for visitors; #home-cro and the mobile preview still work by URL. */
 :root,body{--bar:0px}.prototype-bar{display:none!important}
+/* ---------- Quality management page ---------- */
+.dq-icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dq-hero{position:relative;overflow:hidden;padding:56px 0 96px;background:#070d17;color:#fff}
+.dq-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 88% 20%,#0058df40,transparent 70%),radial-gradient(40% 60% at 10% 110%,#0058df1f,transparent 70%);pointer-events:none}
+.dq-hero .dn-wrap{position:relative}
+.dq-hero .dn-crumb{color:#8d9db0}.dq-hero .dn-crumb a:hover{color:#fff}
+.dq-hero .dn-eyebrow{color:#7fa8ff}
+.dq-hero h1{color:#fff}
+.dq-hero .dn-lead{color:#a9b7c8;max-width:640px}
+.dq-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:64px}
+.dq-seal{position:relative;display:grid;place-items:center;width:clamp(220px,22vw,300px);aspect-ratio:1;border-radius:50%;border:1px solid #ffffff26;background:radial-gradient(circle,#ffffff0d,transparent 70%)}
+.dq-seal::after{content:"";position:absolute;inset:18%;border-radius:50%;border:1px solid #ffffff33}
+.dq-seal-ring{position:absolute;inset:0;width:100%;height:100%;stroke:none;animation:dq-spin 40s linear infinite}
+.dq-seal-ring text{font:500 10px Figtree,sans-serif;letter-spacing:.3em;fill:#8fb2ff;stroke:none}
+.dq-seal-core{position:relative;z-index:1;display:grid;justify-items:center;line-height:1}
+.dq-seal-core small{font-size:13px;font-weight:600;letter-spacing:.3em;color:#a9b7c8;margin-bottom:6px;padding-left:.3em}
+.dq-seal-core strong{font-family:Archivo,Figtree,sans-serif;font-size:clamp(48px,4.6vw,68px);font-weight:500;letter-spacing:-.04em}
+.dq-seal-core span{margin-top:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a9b7c8}
+@keyframes dq-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.dq-seal-ring{animation:none}}
+.dq-facts{border-bottom:1px solid #e3e8ee}
+.dq-facts ul{list-style:none;display:grid;grid-template-columns:1fr 1.3fr 1fr 1fr;margin:0;padding:0}
+.dq-facts li{display:grid;gap:10px;align-content:start;padding:44px 32px 44px 0}
+.dq-facts li+li{padding-left:32px;border-left:1px solid #e3e8ee}
+.dq-facts strong{font-family:Archivo,Figtree,sans-serif;font-size:clamp(26px,2.2vw,34px);white-space:nowrap;font-weight:500;letter-spacing:-.035em;line-height:1.05;color:#0f1b29}
+.dq-facts strong em{font-style:normal;color:#0058df}
+.dq-facts span{font-size:15px;line-height:1.5;color:#5f6e7c;max-width:240px}
+.dq-band{padding:0}
+.dq-band figure{position:relative;margin:0}
+.dq-band img{display:block;width:100%;height:auto;aspect-ratio:1600/460;min-height:260px;object-fit:cover}
+.dq-band figcaption{position:absolute;left:max(24px,calc((100% - 1544px)/2));bottom:28px}
+.dq-band figcaption span{display:inline-block;padding:10px 16px;border-radius:999px;background:#070d17b3;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:13px;letter-spacing:.04em}
+.dq-pillars-section{padding:120px 0}
+.dq-pillars-section+.dq-monitor{margin-top:0}
+.dq-pillars-section .dn-wrap,.dq-monitor .dn-wrap{display:block}
+.dq-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);column-gap:64px;align-items:end;margin-bottom:56px}
+.dq-head .dn-eyebrow{grid-column:1/-1}
+.dq-head h2{margin:0;font-size:clamp(38px,4.2vw,64px);line-height:1;letter-spacing:-.045em;font-weight:500}
+.dq-head p:not(.dn-eyebrow){margin:0;font-size:17px;line-height:1.6;color:#5f6e7c}
+.dq-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.dq-pillar{display:flex;flex-direction:column;padding:36px 34px 40px;border-radius:24px;background:#f3f5f7;transition:background-color .3s,transform .3s}
+.dq-pillar:hover{background:#eceff3;transform:translateY(-3px)}
+.dq-pillar-top,.dq-method-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}
+.dq-pillar-top .dq-icon{box-sizing:content-box;padding:14px;border-radius:50%;background:#0058df;color:#fff}
+.dq-num,.dq-step{font-size:13px;font-weight:600;letter-spacing:.12em;color:#8d9aa7}
+.dq-pillar h3,.dq-methods h3{margin:0 0 14px;font-family:Archivo,Figtree,sans-serif;font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.dq-pillar p{margin:0;font-size:15.5px;line-height:1.65;color:#4a5866}
+.dq-monitor{padding:120px 0;background:#f3f5f7;position:relative;overflow:hidden}
+.dq-monitor .dn-wrap{position:relative}
+.dq-methods{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0}
+.dq-methods li{padding:32px 28px 36px;border:1px solid #e3e8ee;border-radius:22px;background:#fff;transition:box-shadow .3s,transform .3s}
+.dq-methods li:hover{transform:translateY(-3px);box-shadow:0 18px 40px #0f1b2914}
+.dq-method-top .dq-icon{box-sizing:content-box;padding:13px;border-radius:50%;background:#e8f0fd;color:#0058df}
+.dq-methods h3{font-size:21px}
+.dq-methods p{margin:0;font-size:15px;line-height:1.6;color:#4a5866}
+@media(max-width:1100px){.dq-hero-grid{grid-template-columns:1fr;gap:48px}.dq-facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}.dq-facts li:nth-child(3){padding-left:0;border-left:0}.dq-facts li:nth-child(n+3){border-top:1px solid #e3e8ee}.dq-head{grid-template-columns:1fr;row-gap:20px}.dq-pillars{grid-template-columns:1fr}.dq-pillar-top{margin-bottom:32px}.dq-methods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1300px){.dq-facts strong{white-space:normal}}
+@media(max-width:700px){.dq-hero{padding:32px 0 64px}.dq-seal{width:200px}.dq-facts ul{grid-template-columns:1fr}.dq-facts li,.dq-facts li+li{padding:28px 0;border-left:0}.dq-facts li+li{border-top:1px solid #e3e8ee}.dq-pillars-section,.dq-monitor{padding:72px 0}.dq-head{margin-bottom:36px}.dq-pillar{padding:28px 24px 32px}.dq-methods{grid-template-columns:1fr}.dq-method-top{margin-bottom:28px}.dq-band figcaption{left:20px;bottom:18px}}
