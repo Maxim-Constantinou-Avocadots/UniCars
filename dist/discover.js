@@ -57,6 +57,7 @@
   const numbered = items => `<ol class="dn-numbered">${items.map(([h,p],i)=>`<li><span class="dn-num">${String(i+1).padStart(2,'0')}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol>`;
 
   const dqIcons = {shield:'<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/>',cap:'<path d="m2.5 9 9.5-4.5L21.5 9 12 13.5Z"/><path d="M6.5 11v4.6c1.6 1.4 3.4 2 5.5 2s3.9-.6 5.5-2V11M21.5 9v5"/>',gauge:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/><circle cx="12" cy="17" r="1"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/>',chat:'<path d="M4 5.5h16v10H9.5L5 19v-3.5H4Z"/><path d="M8 9.5h8M8 12.5h5"/>',chart:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-4m4 4V8m4 8v-6"/>',phone:'<path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/>'};
+  Object.assign(dqIcons,{spark:'<path d="M12 3.5 14.2 9.8 20.5 12 14.2 14.2 12 20.5 9.8 14.2 3.5 12 9.8 9.8Z"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 6H5a3 3 0 0 0 3 4m8-4h3a3 3 0 0 1-3 4M12 13v4m-4 3h8m-6-3h4"/>',medal:'<circle cx="12" cy="15" r="5"/><path d="m9 10.5-3-7.5h4l2 4.5 2-4.5h4l-3 7.5"/><path d="m12 13 .9 1.4 1.6.3-1.1 1.2.2 1.6-1.6-.7-1.6.7.2-1.6-1.1-1.2 1.6-.3Z"/>',drop:'<path d="M12 3.5c3.3 4.2 6 7.4 6 10.5a6 6 0 0 1-12 0c0-3.1 2.7-6.3 6-10.5Z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>',heart:'<path d="M12 20s-7.5-4.4-7.5-10A4.4 4.4 0 0 1 12 7.3 4.4 4.4 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/>',equal:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 10h7m-7 4h7"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-3.5 0h7"/>',school:'<path d="m2.5 9 9.5-4.5L21.5 9 12 13.5Z"/><path d="M6.5 11v4.6c1.6 1.4 3.4 2 5.5 2s3.9-.6 5.5-2V11"/>'});
   const dqIcon = k => `<svg class="dq-icon" viewBox="0 0 24 24" aria-hidden="true">${dqIcons[k]}</svg>`;
 
   const pages = {
@@ -107,14 +108,22 @@
       ].map(([h,p,href,l])=>`<article><h3>${h}</h3><p>${p}</p>${href?`<a class="home-text-link" href="${href}">${l} ${arrow}</a>`:''}</article>`).join('')}</div></div></section>
       ${close('Charge across Cyprus.','Find a Unicars charging point near you.',btn('Find a charger','#chargers','light')+btn('Charging network FAQs','#charging-faq','ghost'))}`,
 
-    csr: () => `${hero('csr','Corporate responsibility','Giving back is part of our DNA.','Contributing to society, and especially to Cypriot sport, is deeply rooted in how Unicars works. These are some of the initiatives our people are proud of.')}
+    csr: () => `<header class="dn-hero dq-hero dc-hero"><div class="dn-wrap"><p class="dn-crumb"><a href="#home">Home</a><span aria-hidden="true">/</span><a href="#about">Discover Unicars</a><span aria-hidden="true">/</span><span aria-current="page">Corporate responsibility</span></p><div class="dq-hero-grid dc-hero-grid"><div><p class="dn-eyebrow">Corporate responsibility</p><h1>Giving back is<br>part of our DNA.</h1><p class="dn-lead">Contributing to society, and especially to Cypriot sport, is deeply rooted in how Unicars works. These are some of the initiatives our people are proud of.</p></div><ul class="dc-pillars" aria-label="Where we give back">${[
+        ['medal','Sport','Behind Cypriot athletes and the people who celebrate them'],
+        ['equal','Equality','Opening doors for women in sport'],
+        ['heart','Community','Our people, giving year after year']
+      ].map(([i,h,p])=>`<li>${dqIcon(i)}<span><strong>${h}</strong>${p}</span></li>`).join('')}</ul></div></div></header>
       ${subnav('csr')}
-      <section class="dn-section"><div class="dn-wrap dn-feature-grid">
-        <a class="dn-feature is-dark" href="#women-sport"><p class="dn-eyebrow">Flagship initiative</p><h2>Women &amp; Sport</h2><p>Empowering women in sport and promoting gender equality, under the auspices of the Commissioner for Gender Equality.</p><span class="dn-card-more">Discover the initiative ${arrow}</span></a>
-        <article class="dn-feature"><p class="dn-eyebrow">Sport</p><h2>MVP of the Week by Unicars</h2><p>Recognising standout performances in Cypriot sport, celebrated at a star-studded awards night.</p></article>
-        <article class="dn-feature"><p class="dn-eyebrow">Sport</p><h2>Unicars Sports Team</h2><p>We stand behind Cypriot athletes on their way to the top, as part of our long-term support for sport on the island.</p></article>
-        <article class="dn-feature"><p class="dn-eyebrow">Community</p><h2>Blood donation</h2><p>Regular blood donation has become a lasting value for the Unicars family.</p></article>
-      </div></section>
+      <section class="dc-flagship-section"><div class="dn-wrap"><a class="dc-flagship" href="#women-sport"><div class="dc-flag-copy"><p class="dn-eyebrow">Flagship initiative</p><h2>Women &amp; Sport</h2><p>Empowering women in sport and promoting gender equality in Cyprus, by creating opportunities, highlighting role models and inspiring communities.</p><p class="dc-flag-note">Under the auspices of the Commissioner for Gender Equality of the Republic of Cyprus.</p><span class="dc-flag-cta">Discover the initiative ${arrow}</span></div><ul class="dc-flag-facts">${[
+        ['mic','7','podcast episodes with women who have shaped Cypriot sport'],
+        ['school','Schools','open discussions with the girls and boys who will shape the future of sport'],
+        ['spark','Launch','introduced to partners and the media at a press conference']
+      ].map(([i,n,p])=>`<li>${dqIcon(i)}<strong>${n}</strong><span>${p}</span></li>`).join('')}</ul></a></div></section>
+      <section class="dc-initiatives"><div class="dn-wrap"><div class="dq-head"><p class="dn-eyebrow">More initiatives</p><h2>On the pitch.<br>And beyond it.</h2><p>From the athletes we support to the colleagues who give blood every year, giving back is something the whole Unicars family takes part in.</p></div><div class="dc-cards">${[
+        ['trophy','Sport','MVP of the Week by Unicars','Recognising standout performances in Cypriot sport, celebrated at a star-studded awards night.'],
+        ['medal','Sport','Unicars Sports Team','We stand behind Cypriot athletes on their way to the top, as part of our long-term support for sport on the island.'],
+        ['drop','Community','Blood donation','Regular blood donation has become a lasting value for the Unicars family, with our people giving year after year.']
+      ].map(([i,t,h,p])=>`<article class="dc-card"><span class="dc-card-top">${dqIcon(i)}<span class="dc-tag">${t}</span></span><h3>${h}</h3><p>${p}</p></article>`).join('')}</div></div></section>
       ${close('Sustainability at Unicars.','Read how we measure our impact on people, operations and the environment.',btn('Sustainability','#sustainability','light')+btn('News & stories','#news','ghost'))}`,
 
     'women-sport': () => `${hero('women-sport','Women & Sport','Sport is about more than winning.','The Unicars Women &amp; Sport initiative empowers women in sport and promotes gender equality in Cyprus, by creating opportunities, highlighting role models and inspiring communities. It runs under the auspices of the Commissioner for Gender Equality of the Republic of Cyprus.')}
