@@ -682,8 +682,8 @@ html .smart-results-page .smart-vehicle:hover{border-color:#d5dde5;box-shadow:0 
 html .smart-results-page .smart-vehicle:focus-within{outline:none;border-color:#d5dde5}
 html .smart-results-page .smart-vehicle .smart-gallery,html .smart-results-page .smart-vehicle .smart-gallery-slide{background:linear-gradient(180deg,#f3f5f7,#fbfcfd)}
 html .smart-results-page .smart-vehicle .smart-gallery-slide{height:196px}
-html .smart-results-page .smart-vehicle .smart-gallery-slide img:not(.photo-cover){padding:24px 18px 18px;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-html .smart-results-page .smart-vehicle:hover .smart-gallery-slide img:not(.photo-cover){transform:scale(1.04)}
+html .smart-results-page .smart-vehicle .smart-gallery-slide img{width:100%;height:100%;padding:0;object-fit:cover;mix-blend-mode:normal;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+html .smart-results-page .smart-vehicle:hover .smart-gallery-slide img{transform:scale(1.04)}
 html .smart-results-page .smart-vehicle .smart-gallery-caption{display:none}
 html .smart-results-page .smart-vehicle .smart-gallery:not(:has(.smart-gallery-controls)) .smart-gallery-count{display:none}
 html .smart-results-page .smart-vehicle-copy,html .smart-results-page .smart-vehicle:only-child .smart-vehicle-copy{padding:22px 22px 22px}
