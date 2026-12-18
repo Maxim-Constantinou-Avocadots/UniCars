@@ -530,3 +530,24 @@ footer .footer-legal button:hover{color:#fff}
 .dn-subnav{transition:top .6s cubic-bezier(.22,1,.36,1)}
 body:has(.header.is-scrolled:not(.is-hidden)) .dn-subnav{top:76px}
 @media(max-width:1100px){body:has(.header.is-scrolled:not(.is-hidden)) .dn-subnav{top:64px}}
+/* ---------- Vision & values page ---------- */
+.dv-seal .dq-seal-core strong{font-size:clamp(64px,6vw,92px)}
+.dv-statements{padding:112px 0 40px}
+.dv-statements .dn-wrap{display:grid;gap:0}
+.dv-statement{display:grid;grid-template-columns:minmax(200px,.32fr) 1fr;gap:48px;align-items:start;padding:56px 0;border-top:1px solid #e3e8ee}
+.dv-statement:first-child{border-top:0;padding-top:0}
+.dv-label{display:flex;align-items:center;gap:14px;margin:6px 0 0;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#5f6e7c}
+.dv-label .dq-icon{box-sizing:content-box;padding:12px;border-radius:50%;background:#0058df;color:#fff}
+.dv-statement h2{margin:0;max-width:1000px;font-family:Archivo,Figtree,sans-serif;font-size:clamp(30px,3.6vw,56px);line-height:1.08;font-weight:500;letter-spacing:-.04em;color:#0f1b29;text-wrap:balance}
+.dv-values{padding:96px 0 120px;background:#f3f5f7}
+.dv-values .dn-wrap{display:block}
+.dv-grid{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:0;padding:0}
+.dv-card{display:flex;flex-direction:column;padding:30px 26px 34px;border:1px solid #e3e8ee;border-radius:22px;background:#fff;transition:transform .3s,box-shadow .3s}
+.dv-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px #0f1b2926}
+.dv-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:44px}
+.dv-card-top .dq-icon{box-sizing:content-box;padding:13px;border-radius:50%;background:#e8f0fd;color:#0058df}
+.dv-card h3{margin:0 0 12px;font-family:Archivo,Figtree,sans-serif;font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.dv-card p{margin:0;font-size:15px;line-height:1.6;color:#4a5866}
+@media(max-width:1300px){.dv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.dv-statement{grid-template-columns:1fr;gap:20px;padding:40px 0}.dv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.dv-statements{padding:64px 0 16px}.dv-values{padding:64px 0 72px}.dv-grid{grid-template-columns:1fr}.dv-card-top{margin-bottom:28px}}
