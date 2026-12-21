@@ -20,7 +20,12 @@ test('Homepage opens with a campaign slider, each slide with Discover and Book a
  for(const c of campaigns){assert.ok(ids.has(c.model),c.model);assert.match(c.image,/^assets\/campaign-source\//);}
  assert.match(js,/data-hs-discover href="#range-/);
  assert.match(js,/data-hs-drive href="#test-drive\?model=/);
- assert.match(js,/data-hs-pause/);
+ // No play/pause button: the slideshow stops when a visitor picks a campaign.
+ assert.ok(!js.includes('data-hs-pause'));
+ assert.match(js,/if\(user\)\{heroState\.paused=true/);
+ // Every campaign has a name for the index and caption colours that keep the text readable.
+ const lum=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b;};
+ for(const c of campaigns){assert.ok(c.name,c.id);assert.equal(c.tone.length,3,c.id);for(const t of c.tone){const l=lum(t),ink=lum(c.light?'#14233f':'#ffffff');assert.ok((Math.max(l,ink)+.05)/(Math.min(l,ink)+.05)>=7,`${c.id} ${t}`);}}
  // Smart Search follows the slider instead of leading the page.
  assert.ok(js.indexOf('heroSlider()')<js.indexOf('smart-band'));
 });
