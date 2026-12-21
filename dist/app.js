@@ -88,6 +88,7 @@ else if(/^(range-|model-|smart-vehicle-|ehub-car-)/.test(id)){
 }
 else if(id==='smart-search'){html='<div id="smartSearchPage"></div>';}
 else if(id==='brands'){html=window.renderUniBrands();}
+else if(id==='compare'||id.startsWith('compare?')){html=window.renderUniCompare(id);}
 else if(id==='cars'){html=window.renderUniPrices({title:'Explore the model range.',description:'Compare models and published starting prices across our five brands.',breadcrumb:'Explore vehicles / All models',route:'cars',rangeNav:true});}
 else if(rangePages[id]){html=window.renderUniPrices({...rangePages[id],route:id,category:id==='virtual-showroom'?'':id,rangeNav:true});}
 else if(id==='electric-hub'){html=window.renderUniElectricHub();}

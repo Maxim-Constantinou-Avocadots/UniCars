@@ -27,6 +27,18 @@ A car's collection decides its product page. The rule lives in `dist/product-pag
 - **New price list:** upload the PDF to *Price list PDF*, then update the prices in Car Versions and the dates in *Price note* and *FAQs*. The listing cards read the date from *Price note*, so start it with the month, for example `December 2026 Unicars prices…`.
 - **Empty field:** the page uses a general text in its place, so a new car can start with just the basics.
 
+## Compare models
+
+Every model card has a **Compare** box. Visitors pick up to three cars, or versions of the same car, and see them side by side on `#compare`. The page builds itself from the CMS, so there is nothing extra to fill in:
+
+- **Price, power, engine and gearbox:** the fields of the version in Car Versions.
+- **Range, fuel use, 0–100 km/h, torque, CO₂ and charging:** the version's *Summary*, with the wordings listed above. For electric cars also use `Up to 574 km of WLTP range`, `DC charging peaks at 165 kW` and `15.4–17.6 kWh/100 km`. If a figure is not in *Summary*, the page looks in *Equipment comparison*.
+- **Highlights and wheels:** *Equipment summary* and *Wheels* of the version.
+- **Equipment rows:** *Equipment comparison* for the trim, then *Equipment summary* and *Included*.
+- **Warranty:** *Warranty* of the car.
+
+A missing fact shows as *Not listed*. A row is left out when fewer than two of the cars have the fact. Labels such as *Quickest* appear only when every car has the figure. Fuel use is not ranked between plug-in hybrids and other cars. Hidden cars leave the comparison by themselves. eHub cars keep their own comparison.
+
 ## Add a car to Product Page A
 
 1. Car Pages: fill in Title, Brand, Model, Model key (for example `audi-a6-allroad`, unique, no spaces), Body style, Hero photo, Price list PDF, and tick *Show on website*.
