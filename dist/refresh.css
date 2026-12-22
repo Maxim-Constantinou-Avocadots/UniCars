@@ -718,3 +718,11 @@ html .smart-results-page .smart-pilot-note{margin-top:24px;padding:28px 0 80px;b
 @media(max-width:1000px){.sr-hero-grid{grid-template-columns:1fr;gap:32px}.sr-hero{padding-bottom:96px}}
 @media(max-width:700px){.sr-hero{margin-inline:-20px;padding:24px 0 88px}html .smart-results-page .sr-hero .home-frame{padding-inline:20px}.sr-hero-top{margin-bottom:24px}.sr-criteria{margin-top:20px}html .smart-results-page .smart-results-composer{padding:16px;border-radius:20px}html .smart-results-page .smart-results-composer .smart-composer-foot{flex-direction:column;align-items:stretch}html .smart-results-page .smart-results-composer .smart-composer-foot>span{display:none}html .smart-results-page .smart-results-filters{margin-bottom:40px;border-radius:20px}html .smart-results-page .smart-results-filters>summary{padding:14px 18px}html .smart-results-page .smart-results-filters .smart-filter-grid{grid-template-columns:1fr 1fr;padding:4px 18px 18px}html .smart-results-page .smart-results-heading{flex-direction:column;align-items:flex-start;gap:14px}html .smart-results-page .smart-sort-control{width:100%}html .smart-results-page .smart-sort-control .smart-filter-select{flex:1}html .smart-results-page .smart-sort-control select{min-width:0}html .smart-results-page .smart-source-tabs{width:100%;flex-wrap:nowrap;overflow-x:auto}html .smart-results-page .smart-source-tabs button{flex:1 0 auto;padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){html .smart-results-page .smart-vehicle,html .smart-results-page .smart-vehicle img{transition:none!important}html .smart-results-page .smart-vehicle:hover{transform:none}}
+
+/* ---------- Footer credit ---------- */
+footer .footer-made{display:grid;gap:4px;justify-items:start}
+footer .footer-credit{font-size:13px;color:#7f93ab;text-decoration:none;transition:color .2s}
+footer .footer-credit b{font-weight:600;color:#d3dbe5;transition:color .2s}
+footer .footer-credit:hover,footer .footer-credit:hover b{color:#fff}
+footer .footer-credit:focus-visible{outline:2px solid #73a8ff;outline-offset:3px;border-radius:4px}
+footer .footer-credit-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
