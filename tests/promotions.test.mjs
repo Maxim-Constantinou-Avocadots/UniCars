@@ -56,7 +56,7 @@ test('Versions that share a trim name keep their full names, and one photo can s
   assert.ok(versions.every(v => v.src === polo.packageImage));
 });
 test('The banner opens the landing page, and other slides keep the model page', () => {
-  const linked = linkBanners(campaigns, list);
+  const linked = linkBanners(campaigns, [raval, kodiaq]);
   assert.equal(linked[0].promo, 'cupra-raval');
   assert.equal(linked[0].title, 'A');
   assert.equal(linked[1].promo, undefined);
