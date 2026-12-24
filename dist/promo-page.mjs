@@ -105,17 +105,19 @@ function requestForm(root, box, p, version) {
     }
     if (focus) box.querySelector(focus)?.focus({preventScroll: true});
   }
+  // A new step starts at its first line, even when the button that opened it was lower down the page.
+  const next = () => { draw('h2'); if (box.getBoundingClientRect().top < 100) document.getElementById('lpForm').scrollIntoView({block: 'start'}); };
   const showErrors = () => { draw(); const first = ['city', 'name', 'phone', 'email', 'consent'].find(k => err[k]); if (first) box.querySelector(`[name="${first}"]`)?.focus(); };
   async function send() {
     if (busy) return;
     busy = true; err = {}; draw();
-    const values = requestValues(data, p, version(), location.href), next = {};
-    for (const [role, value] of Object.entries(values)) if (field(role)) next[target(role)] = value;
-    store.setValues({...store.getState().values, ...next});
+    const values = requestValues(data, p, version(), location.href), sent = {};
+    for (const [role, value] of Object.entries(values)) if (field(role)) sent[target(role)] = value;
+    store.setValues({...store.getState().values, ...sent});
     const outcome = await store.submit().catch(() => false);
     busy = false;
     if (!root.isConnected) return;
-    if (outcome) { step = 3; track('promotion_request', p, {intent: data.drive ? 'test drive' : 'price', version: version()?.name}); draw('h2'); document.getElementById('lpForm').scrollIntoView({block: 'nearest'}); return; }
+    if (outcome) { step = 3; track('promotion_request', p, {intent: data.drive ? 'test drive' : 'price', version: version()?.name}); next(); return; }
     const errors = store.getState().errors;
     for (const key of ['name', 'phone', 'email', 'consent']) if (errors[target(key)]) err[key] = errors[target(key)];
     if (!Object.keys(err).length) err.form = `Your request wasn’t sent. Please try again, or call ${p.phone}.`;
@@ -125,7 +127,7 @@ function requestForm(root, box, p, version) {
     event.preventDefault();
     err = check(step, data);
     if (Object.keys(err).length) return showErrors();
-    if (step === 1) { step = 2; draw('h2'); track('promotion_form_step2', p); } else send();
+    if (step === 1) { step = 2; next(); track('promotion_form_step2', p); } else send();
   });
   const read = event => {
     const t = event.target;
@@ -137,7 +139,7 @@ function requestForm(root, box, p, version) {
     if (err[key]) { delete err[key]; const note = document.getElementById('lpErr-' + key); if (note) note.hidden = true; t.removeAttribute('aria-invalid'); }
   };
   box.addEventListener('input', read); box.addEventListener('change', read);
-  box.addEventListener('click', event => { if (event.target.closest('.lp-back')) { step = 1; err = {}; draw('h2'); } });
+  box.addEventListener('click', event => { if (event.target.closest('.lp-back')) { step = 1; err = {}; next(); } });
   (async () => {
     try {
       const config = (await (await fetch('data/wix-forms.json')).json()).campaign;
