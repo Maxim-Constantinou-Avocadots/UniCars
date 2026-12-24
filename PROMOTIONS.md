@@ -11,7 +11,7 @@ The page address is `/#promo-` plus *Page address*, for example `/#promo-cupra-r
 *Model key* makes the link. When a promotion is live, that model's slide on the homepage banner opens the landing page from **Discover**. The Launches & offers page and the offer cards do the same. *Book a test drive* on the banner still opens the full test-drive form. Slides without a promotion keep opening the model page.
 
 - **New slide:** add *Banner artwork* (2000 × 750 px) to a promotion whose model has no slide yet.
-- **Change a slide:** fill in *Banner artwork*, *Banner title* or *Banner line*. Empty fields keep what the slide has now.
+- **Change a slide:** fill in *Banner artwork*, *Banner title* or *Banner line*. Empty fields keep what the slide has now. New artwork takes *Background colour* as its caption colour.
 - **End date:** the page and the slide come down the day after.
 - **Untick *Show on website*:** the page closes and the slide goes back to the model page.
 

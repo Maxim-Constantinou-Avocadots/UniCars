@@ -122,7 +122,9 @@ export function linkBanners(campaigns, list) {
   for (const p of live) ended.delete(p.modelKey);
   const kept = campaigns.filter(c => !ended.has(c.model)).map(c => {
     const p = live.find(x => x.modelKey && x.modelKey === c.model);
-    return p ? {...c, promo: p.id, title: p.banner.title || c.title, line: p.banner.line || c.line, image: p.banner.image || c.image} : c;
+    return p ? {...c, promo: p.id, title: p.banner.title || c.title, line: p.banner.line || c.line,
+      // New artwork brings its own caption colour.
+      ...(p.banner.image ? {image: p.banner.image, tone: [p.colour, p.colour, p.colour], light: false} : {})} : c;
   });
   const added = live.filter(p => p.banner.image && !campaigns.some(c => c.model === p.modelKey)).map(p => ({
     id: 'promo-' + p.id, brand: p.brand, title: p.banner.title || p.title, line: p.banner.line, name: p.name, type: p.launch ? 'launch' : 'offer',

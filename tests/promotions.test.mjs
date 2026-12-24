@@ -10,10 +10,10 @@ const [raval, kodiaq, polo] = list;
 const model = {model: 'Raval', equipment: '', versions: [
   {id: 'raval-plus', title: 'Raval Plus 37 kWh', trimName: 'Raval Plus', price: 30900, powertrain: 'electric', powerPs: 135, batteryKwh: 37, summary: 'The 37 kWh LFP battery gives the Raval Plus 305–328 km of WLTP range. The motor delivers 264 Nm and takes the car from 0 to 100 km/h in 9.9 seconds. DC charging peaks at 90 kW.'},
   {id: 'raval-endurance', title: 'Raval Endurance 52 kWh', trimName: 'Endurance', price: 34900, powertrain: 'electric', powerPs: 211, batteryKwh: 52, summary: 'Endurance has the longest WLTP range at 413–446 km. Its 52 kWh NMC battery supports up to 105 kW DC charging. With 290 Nm of torque it reaches 100 km/h in 7.1 seconds. Consumption is 13.6–14.8 kWh/100 km combined WLTP.'}]};
-const campaigns = [{id: 'cupra-raval', model: 'cupra-raval', title: 'A', line: 'a', image: 'a.webp'}, {id: 'troc', model: 'volkswagen-t-roc', title: 'B', line: 'b', image: 'b.webp'}];
+const campaigns = [{id: 'cupra-raval', model: 'cupra-raval', title: 'A', line: 'a', image: 'a.webp'}, {id: 'troc', model: 'volkswagen-tiguan', title: 'B', line: 'b', image: 'b.webp'}];
 
 test('Records become landing pages and every field used exists in the collection', () => {
-  assert.deepEqual(list.map(p => p.id), ['cupra-raval', 'skoda-kodiaq', 'volkswagen-id-polo']);
+  assert.deepEqual(list.map(p => p.id), ['cupra-raval', 'skoda-kodiaq', 'volkswagen-id-polo', 'volkswagen-t-roc', 'audi-q4-e-tron', 'volkswagen-id-3-neo']);
   const keys = new Set(seed.collection.fields.map(f => f.key));
   for (const item of seed.items) for (const key of Object.keys(item)) assert.ok(keys.has(key), key);
   const used = [...read('dist/promo-core.mjs').matchAll(/\bdata\.(\w+)/g)].map(m => m[1]);
@@ -65,6 +65,14 @@ test('The banner opens the landing page, and other slides keep the model page', 
   assert.match(js, /campaignHref=c=>c\.promo\?'#promo-'\+c\.promo:'#range-'\+c\.model/);
   assert.match(js, /data-hs-discover\]'\)\.href=campaignHref\(c\)/);
   assert.match(read('dist/app.js'), /startsWith\('promo-'\)\)\{html=window\.renderUniPromo/);
+});
+test('New artwork on an existing slide replaces its words and caption colour', () => {
+  const [slide] = linkBanners([{id: 'troc', model: 'volkswagen-t-roc', title: 'Old', line: 'old', image: 'old.webp', tone: ['#eee', '#eee', '#eee'], light: true}], list);
+  assert.equal(slide.title, 'The new Volkswagen T-Roc');
+  assert.equal(slide.line, 'Now from €28,900.');
+  assert.equal(slide.light, false);
+  assert.deepEqual(slide.tone, ['#2b2420', '#2b2420', '#2b2420']);
+  assert.match(slide.image, /^https:\/\/static\.wixstatic\.com/);
 });
 test('A promotion with artwork adds a slide, and an ended one removes its slide', () => {
   const added = linkBanners(campaigns, promotions([{title: 'New', published: true, modelKey: 'seat-leon', brand: 'seat', bannerImage: 'https://static.wixstatic.com/media/x.jpg'}], '2026-12-24'));
