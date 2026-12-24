@@ -18,7 +18,7 @@ test('Homepage opens with a campaign slider, each slide with Discover and Book a
  assert.ok(campaigns.length>=10);
  const ids=new Set(JSON.parse(read('dist/data/vehicles.json')).vehicles.map(v=>v.modelId||v.id));
  for(const c of campaigns){assert.ok(ids.has(c.model),c.model);assert.match(c.image,/^assets\/campaign-source\//);}
- assert.match(js,/data-hs-discover href="#range-/);
+ assert.match(js,/data-hs-discover href="\$\{campaignHref\(first\)\}"/);
  assert.match(js,/data-hs-drive href="#test-drive\?model=/);
  // No play/pause button: the slideshow stops when a visitor picks a campaign.
  assert.ok(!js.includes('data-hs-pause'));

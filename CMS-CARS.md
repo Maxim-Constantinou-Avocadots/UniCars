@@ -69,3 +69,4 @@ One entry per line, parts separated by ` | `. The format is shown in each field'
 - `dist/data/vehicle-library.json`, `ehub.json` and `vehicles.json` are the original import snapshots. They no longer drive any car page or listing. Do not edit cars there.
 - `data-imports/cms-backup-2026-12-15/` holds all records as they were before photo and PDF fields became pickers.
 - `dist/car-view.mjs` is the compiled Product Page A template. It was recovered from the live site on 15 December 2026; its uncompiled source is not in this repository.
+- Promotion landing pages use Car Pages and Car Versions too: see `PROMOTIONS.md`.

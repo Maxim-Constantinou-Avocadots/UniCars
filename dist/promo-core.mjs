@@ -1,0 +1,126 @@
+// Promotions collection → landing pages and homepage banners. Pure functions, no page code.
+import {mediaUrl, brandName, slug} from './cms-values.mjs';
+import {facts} from './compare-core.mjs';
+
+export const lines = text => String(text || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+const rows = text => lines(text).map(line => line.split('|').map(x => x.trim()));
+export const euro = n => '€' + Math.round(n).toLocaleString('en-IE');
+const text = value => String(value ?? '').trim();
+const day = value => text(value?.$date || value).slice(0, 10);
+const colour = value => /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(text(value)) ? text(value) : '#1d2437';
+export const today = (now = new Date()) => new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Nicosia'}).format(now);
+
+// "live", "early" (before Start date) or "ended" (the day after End date).
+export const stage = (data, now = today()) => day(data.endDate) && day(data.endDate) < now ? 'ended' : day(data.startDate) > now ? 'early' : 'live';
+
+export function promotion(data, now) {
+  const id = slug(data.pageAddress || data.modelKey || data.title);
+  if (data.published !== true || !text(data.title) || !id) return null;
+  return {
+    id, stage: stage(data, now), order: data.sortOrder ?? 9999,
+    title: text(data.title), brand: brandName(data.brand), name: text(data.shortName) || text(data.title), modelKey: text(data.modelKey),
+    launch: !/offer/i.test(data.promotionType || ''),
+    banner: {image: mediaUrl(data.bannerImage), title: text(data.bannerTitle), line: text(data.bannerLine)},
+    intro: text(data.intro), price: text(data.priceText), conditions: text(data.priceConditions),
+    hero: {src: mediaUrl(data.heroImage), alt: text(data.heroAlt) || text(data.title), fade: Math.min(60, Math.max(0, Number(data.heroFade ?? 30) || 0))},
+    colour: colour(data.backgroundColour),
+    secondButton: text(data.secondButton),
+    choose: {title: text(data.chooseTitle), text: text(data.chooseText), note: text(data.priceNote)},
+    showVersions: data.showVersions === true, defaultVersion: text(data.defaultVersion).toLowerCase(),
+    packageImage: mediaUrl(data.packageImage), packageAlt: text(data.packageAlt) || text(data.title),
+    figures: rows(data.figures).filter(x => x.length > 2).map(([value, unit, label]) => ({value, unit, label})),
+    formTitle: text(data.formTitle) || 'Book your test drive', availability: text(data.availability),
+    stories: [1, 2, 3].map(n => ({src: mediaUrl(data[`story${n}Image`]), title: text(data[`story${n}Title`]), text: text(data[`story${n}Text`]), alt: text(data[`story${n}Alt`])})).filter(x => x.title),
+    kitTitle: text(data.equipmentTitle) || 'Standard equipment', kit: lines(data.equipment),
+    showRange: data.showRangePlanner === true,
+    cover: rows(data.cover).filter(x => x[1]).map(([big, title, detail = '']) => ({big, title, text: detail})),
+    faqs: rows(data.faqs).filter(x => x[1]).map(([q, a]) => ({q, a})),
+    closing: {title: text(data.closingTitle) || 'Take the next step.', text: text(data.closingText), src: mediaUrl(data.closingImage), alt: text(data.closingAlt)},
+    showroom: lines(data.showroom), phone: text(data.phone) || '22 204 222', legal: text(data.legal)
+  };
+}
+export const promotions = (items, now) => {
+  const seen = new Set();
+  return items.map(x => promotion(x, now)).filter(p => p && !seen.has(p.id) && seen.add(p.id)).sort((a, b) => a.order - b.order);
+};
+
+// {price} in any text becomes the lowest price in Car Versions, so a price is only ever edited once.
+export function fill(value, price) {
+  if (typeof value === 'string') return value.replaceAll('{price}', price ? euro(price) : 'the current price');
+  if (Array.isArray(value)) return value.map(x => fill(x, price));
+  return value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fill(v, price)])) : value;
+}
+
+const shown = value => value.lo === value.hi ? value.lo : value.hi;
+export function versionsOf(promo, model) {
+  if (!promo.showVersions || !model) return [];
+  const names = model.versions.map(v => v.trimName);
+  return model.versions.map(v => {
+    const f = facts({model, version: v});
+    const own = v.trimName && names.filter(n => n === v.trimName).length === 1;
+    const name = !own ? v.title : v.trimName.toLowerCase().includes(model.model.toLowerCase()) ? v.trimName : `${model.model} ${v.trimName}`;
+    const range = f.range ? Number(f.range.hi) : 0, electric = v.powertrain === 'electric';
+    return {
+      id: v.id, name, price: v.price, range, src: mediaUrl(v.photo),
+      line: [f.battery && electric && `${shown(f.battery)} kWh battery`, range && `up to ${range} km`, v.powerPs && `${v.powerPs} PS`].filter(Boolean).join(', '),
+      figures: [
+        range && {value: range, unit: 'km', label: electric ? 'Range, up to' : 'Electric range, up to'},
+        f.fuel && {value: shown(f.fuel), unit: 'l/100 km', label: 'Combined fuel use, up to'},
+        f.sprint && {value: f.sprint.lo, unit: 's', label: '0 to 100 km/h'},
+        v.powerPs && {value: v.powerPs, unit: 'PS', label: 'Maximum power'},
+        f.dc && {value: shown(f.dc), unit: 'kW', label: 'DC fast charging, up to'}
+      ].filter(Boolean).slice(0, 4)
+    };
+  });
+}
+export function startVersion(promo, versions) {
+  const at = versions.findIndex(v => promo.defaultVersion && [v.id, v.name].some(x => x.toLowerCase() === promo.defaultVersion));
+  return at < 0 ? versions.reduce((best, v, i) => v.price < versions[best].price ? i : best, 0) : at;
+}
+export const chargeDays = (range, km) => Math.max(1, Math.floor(range / km));
+
+/* ---- Request form. The questions, rules and inbox belong to the "Unicars - Offer enquiries" form in Wix. ---- */
+// Local numbers are typed without a country code: 99 123456 → +35799123456.
+export function phoneNumber(value) {
+  const raw = text(value).replace(/[^\d+]/g, '');
+  if (!raw) return '';
+  if (raw.startsWith('+')) return raw;
+  if (raw.startsWith('00')) return '+' + raw.slice(2);
+  return raw.length === 11 && raw.startsWith('357') ? '+' + raw : raw.length === 8 ? '+357' + raw : raw;
+}
+export function check(step, form) {
+  const err = {};
+  if (step === 1) { if (!form.city) err.city = 'Please choose a city so the right team calls you.'; return err; }
+  if (text(form.name).length < 2) err.name = 'Please enter your name.';
+  const phone = phoneNumber(form.phone);
+  if ((form.drive || phone) && !/^\+\d{10,15}$/.test(phone)) err.phone = 'Please enter a phone number, for example 99 123456.';
+  if (!/^\S+@\S+\.\S{2,}$/.test(text(form.email))) err.email = 'Please enter an email like name@example.com.';
+  if (form.consent !== true) err.consent = 'Please tick this so we can reply to you.';
+  return err;
+}
+export function requestValues(form, promo, version, page) {
+  return {
+    intent: form.drive ? 'Request a test drive' : 'Ask about this offer',
+    offer: [promo.title, version?.name, version && euro(version.price)].filter(Boolean).join(' · ').slice(0, 300),
+    name: text(form.name), email: text(form.email), phone: phoneNumber(form.phone), city: form.city,
+    message: form.drive ? '' : 'Please send price and finance options.', consent: form.consent === true, page
+  };
+}
+
+/* ---- Homepage banner ---- */
+// Links each banner to its promotion by model key. A promotion with its own banner artwork updates or adds a slide;
+// an ended promotion takes its slide down.
+export function linkBanners(campaigns, list) {
+  const ended = new Set(list.filter(p => p.stage === 'ended').map(p => p.modelKey));
+  const live = list.filter(p => p.stage === 'live');
+  for (const p of live) ended.delete(p.modelKey);
+  const kept = campaigns.filter(c => !ended.has(c.model)).map(c => {
+    const p = live.find(x => x.modelKey && x.modelKey === c.model);
+    return p ? {...c, promo: p.id, title: p.banner.title || c.title, line: p.banner.line || c.line, image: p.banner.image || c.image} : c;
+  });
+  const added = live.filter(p => p.banner.image && !campaigns.some(c => c.model === p.modelKey)).map(p => ({
+    id: 'promo-' + p.id, brand: p.brand, title: p.banner.title || p.title, line: p.banner.line, name: p.name, type: p.launch ? 'launch' : 'offer',
+    model: p.modelKey, image: p.banner.image, tone: [p.colour, p.colour, p.colour], promo: p.id
+  }));
+  return [...added, ...kept];
+}

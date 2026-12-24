@@ -19,6 +19,7 @@ The original Sites preview is retained at https://unicars-navigation-concept.avo
 | Car finance | `/#finance` |
 | Book a test drive | `/#test-drive` |
 | Contact | `/#contact` |
+| Promotion landing page | `/#promo-cupra-raval`, one per record in *Promotions* (`PROMOTIONS.md`) |
 
 ## Run locally
 
