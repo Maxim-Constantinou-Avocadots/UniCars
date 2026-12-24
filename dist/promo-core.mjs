@@ -54,15 +54,21 @@ export function fill(value, price) {
 const shown = value => value.lo === value.hi ? value.lo : value.hi;
 export function versionsOf(promo, model) {
   if (!promo.showVersions || !model) return [];
-  const names = model.versions.map(v => v.trimName);
+  // Trim names are used only when every version has its own; otherwise all versions keep their full CMS name.
+  const names = model.versions.map(v => v.trimName), ownNames = names.every(Boolean) && new Set(names).size === names.length;
   return model.versions.map(v => {
     const f = facts({model, version: v});
-    const own = v.trimName && names.filter(n => n === v.trimName).length === 1;
-    const name = !own ? v.title : v.trimName.toLowerCase().includes(model.model.toLowerCase()) ? v.trimName : `${model.model} ${v.trimName}`;
+    const name = !ownNames ? v.title : v.trimName.toLowerCase().includes(model.model.toLowerCase()) ? v.trimName : `${model.model} ${v.trimName}`;
     const range = f.range ? Number(f.range.hi) : 0, electric = v.powertrain === 'electric';
     return {
-      id: v.id, name, price: v.price, range, src: mediaUrl(v.photo),
-      line: [f.battery && electric && `${shown(f.battery)} kWh battery`, range && `up to ${range} km`, v.powerPs && `${v.powerPs} PS`].filter(Boolean).join(', '),
+      id: v.id, name, price: v.price, range, src: promo.packageImage || mediaUrl(v.photo),
+      // Facts the name already gives are not repeated.
+      line: [
+        f.battery && electric && !name.includes(`${shown(f.battery)} kWh`) && `${shown(f.battery)} kWh battery`,
+        range && `up to ${range} km`,
+        !name.includes(`${v.powerPs} PS`) && v.powerPs && `${v.powerPs} PS`,
+        f.sprint && name.includes(`${v.powerPs} PS`) && `0 to 100 km/h in ${f.sprint.lo} s`
+      ].filter(Boolean).join(', ').replace(/^u/, 'U'),
       figures: [
         range && {value: range, unit: 'km', label: electric ? 'Range, up to' : 'Electric range, up to'},
         f.fuel && {value: shown(f.fuel), unit: 'l/100 km', label: 'Combined fuel use, up to'},

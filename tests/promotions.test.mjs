@@ -6,14 +6,14 @@ import {promotions, fill, versionsOf, startVersion, chargeDays, check, phoneNumb
 const read = f => readFileSync(f, 'utf8');
 const seed = JSON.parse(read('data-imports/promotions-2026-12-24.json'));
 const list = promotions(seed.items, '2026-12-24');
-const [raval, kodiaq] = list;
+const [raval, kodiaq, polo] = list;
 const model = {model: 'Raval', equipment: '', versions: [
   {id: 'raval-plus', title: 'Raval Plus 37 kWh', trimName: 'Raval Plus', price: 30900, powertrain: 'electric', powerPs: 135, batteryKwh: 37, summary: 'The 37 kWh LFP battery gives the Raval Plus 305–328 km of WLTP range. The motor delivers 264 Nm and takes the car from 0 to 100 km/h in 9.9 seconds. DC charging peaks at 90 kW.'},
   {id: 'raval-endurance', title: 'Raval Endurance 52 kWh', trimName: 'Endurance', price: 34900, powertrain: 'electric', powerPs: 211, batteryKwh: 52, summary: 'Endurance has the longest WLTP range at 413–446 km. Its 52 kWh NMC battery supports up to 105 kW DC charging. With 290 Nm of torque it reaches 100 km/h in 7.1 seconds. Consumption is 13.6–14.8 kWh/100 km combined WLTP.'}]};
 const campaigns = [{id: 'cupra-raval', model: 'cupra-raval', title: 'A', line: 'a', image: 'a.webp'}, {id: 'troc', model: 'volkswagen-t-roc', title: 'B', line: 'b', image: 'b.webp'}];
 
 test('Records become landing pages and every field used exists in the collection', () => {
-  assert.deepEqual(list.map(p => p.id), ['cupra-raval', 'skoda-kodiaq']);
+  assert.deepEqual(list.map(p => p.id), ['cupra-raval', 'skoda-kodiaq', 'volkswagen-id-polo']);
   const keys = new Set(seed.collection.fields.map(f => f.key));
   for (const item of seed.items) for (const key of Object.keys(item)) assert.ok(keys.has(key), key);
   const used = [...read('dist/promo-core.mjs').matchAll(/\bdata\.(\w+)/g)].map(m => m[1]);
@@ -43,6 +43,17 @@ test('Versions, prices and figures come from Car Versions', () => {
   const text = fill(raval, 29900);
   assert.equal(text.price, 'From €29,900,');
   assert.equal(text.faqs[0].q, 'Is €29,900 the full price?');
+});
+test('Versions that share a trim name keep their full names, and one photo can serve them all', () => {
+  const summary = 'Up to 331 km of WLTP range and 0–100 km/h in 9.5 seconds. DC charging peaks at 88 kW.';
+  const versions = versionsOf(polo, {model: 'ID. Polo', equipment: '', versions: [
+    {id: '1', title: 'ID. Polo 37 kWh Trend · 116 PS', trimName: 'Trend', price: 26900, powertrain: 'electric', powerPs: 116, batteryKwh: 37, summary, photo: 'https://static.wixstatic.com/media/a.jpg'},
+    {id: '2', title: 'ID. Polo 37 kWh Life · 116 PS', trimName: 'Life', price: 29900, powertrain: 'electric', powerPs: 116, batteryKwh: 37, summary},
+    {id: '3', title: 'ID. Polo 52 kWh Life · 211 PS', trimName: 'Life', price: 35900, powertrain: 'electric', powerPs: 211, batteryKwh: 52, summary}]});
+  assert.equal(versions[0].name, 'ID. Polo 37 kWh Trend · 116 PS');
+  assert.equal(versions[0].line, 'Up to 331 km, 0 to 100 km/h in 9.5 s');
+  assert.equal(startVersion(polo, versions), 2);
+  assert.ok(versions.every(v => v.src === polo.packageImage));
 });
 test('The banner opens the landing page, and other slides keep the model page', () => {
   const linked = linkBanners(campaigns, list);

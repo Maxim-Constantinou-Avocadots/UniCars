@@ -19,7 +19,7 @@ The page address is `/#promo-` plus *Page address*, for example `/#promo-cupra-r
 
 1. Duplicate a record, or start a new one. Fill in Title, Brand, Short name, Model key and Page address.
 2. Fill in Intro, Price text, Price conditions, Main photo, Background colour, Phone and Legal text.
-3. For a model with several versions, tick *Show versions*. Names, photos, figures and prices come from Car Versions. For one package at one price, leave it unticked and use *Package photo* and *Package figures*.
+3. For a model with several versions, tick *Show versions*. Names, photos, figures and prices come from Car Versions. Fill in *Package photo* as well to show one photo for every version; a car cut out on white works best. For one package at one price, leave it unticked and use *Package photo* and *Package figures*.
 4. Tick *Show on website*.
 
 An empty section doesn't show. `{price}` in any text becomes the lowest price in Car Versions, so a price is only edited once. In lists, write one entry per line with parts separated by ` | `.
