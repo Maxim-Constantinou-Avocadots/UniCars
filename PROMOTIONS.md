@@ -18,7 +18,7 @@ The page address is `/#promo-` plus *Page address*, for example `/#promo-cupra-r
 ## Add a promotion
 
 1. Duplicate a record, or start a new one. Fill in Title, Brand, Short name, Model key and Page address.
-2. Fill in Intro, Price text, Price conditions, Main photo, Background colour, Phone and Legal text.
+2. Fill in Intro, Price text, Price conditions, Main photo, Background colour, Phone and Legal text. Add up to three *Hero points*. If the car is cut off in the main photo, change *Photo focus*: 0 is the left edge of the photo, 100 the right.
 3. For a model with several versions, tick *Show versions*. Names, photos, figures and prices come from Car Versions. Fill in *Package photo* as well to show one photo for every version; a car cut out on white works best. For one package at one price, leave it unticked and use *Package photo* and *Package figures*.
 4. Tick *Show on website*.
 
