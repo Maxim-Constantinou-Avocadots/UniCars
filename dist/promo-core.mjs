@@ -25,7 +25,6 @@ export function promotion(data, now) {
     hero: {src: mediaUrl(data.heroImage), alt: text(data.heroAlt) || text(data.title), fade: Math.min(60, Math.max(0, Number(data.heroFade ?? 22) || 0)), focus: Math.min(100, Math.max(0, Number(data.heroFocus ?? 50)))},
     points: lines(data.heroPoints).slice(0, 3),
     colour: colour(data.backgroundColour),
-    secondButton: text(data.secondButton),
     choose: {title: text(data.chooseTitle), text: text(data.chooseText), note: text(data.priceNote)},
     showVersions: data.showVersions === true, defaultVersion: text(data.defaultVersion).toLowerCase(),
     packageImage: mediaUrl(data.packageImage), packageAlt: text(data.packageAlt) || text(data.title),
@@ -97,20 +96,29 @@ export function phoneNumber(value) {
 }
 export function check(step, form) {
   const err = {};
-  if (step === 1) { if (!form.city) err.city = 'Please choose a city so the right team calls you.'; return err; }
+  if (step === 1) { if (form.intent === 'drive' && !form.city) err.city = 'Please choose a city so the right team calls you.'; return err; }
   if (text(form.name).length < 2) err.name = 'Please enter your name.';
   const phone = phoneNumber(form.phone);
-  if ((form.drive || phone) && !/^\+\d{10,15}$/.test(phone)) err.phone = 'Please enter a phone number, for example 99 123456.';
+  if ((form.intent !== 'price' || phone) && !/^\+\d{10,15}$/.test(phone)) err.phone = 'Please enter a phone number, for example 99 123456.';
   if (!/^\S+@\S+\.\S{2,}$/.test(text(form.email))) err.email = 'Please enter an email like name@example.com.';
   if (form.consent !== true) err.consent = 'Please tick this so we can reply to you.';
   return err;
 }
-export function requestValues(form, promo, version, page) {
+// What the visitor can say matters to them. Range only makes sense for electric cars.
+export const priorities = electric => ['A lower price', 'Monthly payments', 'Space', ...(electric ? ['Driving range'] : ['Fuel economy']), 'Performance', 'Comfort and technology'];
+// `versions` is how many the promotion has: with a choice and none picked, the advisor sees that the visitor is unsure.
+export function requestValues(form, promo, version, page, versions = 0) {
+  const message = [
+    form.intent === 'price' && 'Please send price and finance options.',
+    form.intent === 'help' && 'Please call me and help me choose.',
+    form.matters?.length && `What matters most: ${form.matters.join(', ')}.`,
+    versions > 1 && !version && 'Not sure which version yet.'
+  ].filter(Boolean).join(' ');
   return {
-    intent: form.drive ? 'Request a test drive' : 'Ask about this offer',
+    intent: form.intent === 'drive' ? 'Request a test drive' : 'Ask about this offer',
     offer: [promo.title, version?.name, version && euro(version.price)].filter(Boolean).join(' · ').slice(0, 300),
     name: text(form.name), email: text(form.email), phone: phoneNumber(form.phone), city: form.city,
-    message: form.drive ? '' : 'Please send price and finance options.', consent: form.consent === true, page
+    message, consent: form.consent === true, page
   };
 }
 
