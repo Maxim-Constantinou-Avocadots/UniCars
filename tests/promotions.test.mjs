@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {promotions, fill, versionsOf, startVersion, chargeDays, check, phoneNumber, requestValues, linkBanners, stage} from '../dist/promo-core.mjs';
+import {feature, promotions, fill, versionsOf, startVersion, chargeDays, check, phoneNumber, requestValues, linkBanners, stage} from '../dist/promo-core.mjs';
 
 const read = f => readFileSync(f, 'utf8');
 const seed = JSON.parse(read('data-imports/promotions-2026-12-24.json'));
@@ -82,6 +82,12 @@ test('A promotion with artwork adds a slide, and an ended one removes its slide'
   assert.deepEqual(ended.map(c => c.id), ['troc']);
   const early = linkBanners(campaigns, promotions([{...seed.items[0], startDate: '2027-01-01'}], '2026-12-24'));
   assert.equal(early[0].promo, undefined);
+});
+test('Equipment lines split into a name, a detail and a fitting icon', () => {
+  assert.deepEqual(feature('Rear-view camera, with front and rear sensors'), {name: 'Rear-view camera', detail: 'With front and rear sensors', icon: 'camera'});
+  assert.deepEqual(feature('Side Assist with Rear Traffic Alert'), {name: 'Side Assist', detail: 'With Rear Traffic Alert', icon: 'radar'});
+  assert.deepEqual(feature('12.9-inch touchscreen'), {name: '12.9-inch touchscreen', detail: '', icon: 'screen'});
+  for (const item of seed.items) for (const line of (item.equipment || '').split('\n').filter(Boolean)) assert.notEqual(feature(line).icon, 'tick', line);
 });
 test('The request form checks each step and fills the Wix offer form', () => {
   assert.ok(check(1, {intent: 'drive'}).city);

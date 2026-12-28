@@ -10,6 +10,18 @@ const day = value => text(value?.$date || value).slice(0, 10);
 const colour = value => /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(text(value)) ? text(value) : '#1d2437';
 export const today = (now = new Date()) => new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Nicosia'}).format(now);
 
+// "Rear-view camera, with front and rear sensors" → name and detail, plus the icon that suits it.
+const ICONS = [
+  [/carplay|android auto/i, 'phone'], [/wireless.*charg/i, 'charge'], [/vehicle to|bidirectional/i, 'home'], [/cable/i, 'plug'],
+  [/camera|parking sensor/i, 'camera'], [/cruise|cockpit|driver display/i, 'gauge'], [/side assist|traffic alert|front assist/i, 'radar'], [/lane/i, 'lane'],
+  [/navigation/i, 'pin'], [/screen|display|infotainment/i, 'screen'], [/climate|air condition/i, 'climate'], [/headl(?:ight|amp)|led/i, 'light'],
+  [/keyless|digital key/i, 'key'], [/alarm|airbag/i, 'shield'], [/gearbox|dsg|transmission/i, 'gears'], [/seat/i, 'seat'], [/tailgate|boot/i, 'tailgate'], [/wheel|bumper/i, 'wheel']
+];
+export function feature(line) {
+  const [, name, detail] = line.match(/^(.{6,}?)(?:\s*[|,]\s*|\s+(?=with\s))(.+)$/i) || [, line, ''];
+  return {name, detail: detail && detail[0].toUpperCase() + detail.slice(1), icon: ICONS.find(([words]) => words.test(name))?.[1] || ICONS.find(([words]) => words.test(line))?.[1] || 'tick'};
+}
+
 // "live", "early" (before Start date) or "ended" (the day after End date).
 export const stage = (data, now = today()) => day(data.endDate) && day(data.endDate) < now ? 'ended' : day(data.startDate) > now ? 'early' : 'live';
 
@@ -31,7 +43,7 @@ export function promotion(data, now) {
     figures: rows(data.figures).filter(x => x.length > 2).map(([value, unit, label]) => ({value, unit, label})),
     formTitle: text(data.formTitle) || 'Book your test drive', availability: text(data.availability),
     stories: [1, 2, 3].map(n => ({src: mediaUrl(data[`story${n}Image`]), title: text(data[`story${n}Title`]), text: text(data[`story${n}Text`]), alt: text(data[`story${n}Alt`])})).filter(x => x.title),
-    kitTitle: text(data.equipmentTitle) || 'Standard equipment', kit: lines(data.equipment),
+    kitTitle: text(data.equipmentTitle) || 'Standard equipment', kit: lines(data.equipment).map(feature), kitPhoto: {src: mediaUrl(data.equipmentImage), alt: text(data.equipmentAlt)},
     showRange: data.showRangePlanner === true,
     cover: rows(data.cover).filter(x => x[1]).map(([big, title, detail = '']) => ({big, title, text: detail})),
     faqs: rows(data.faqs).filter(x => x[1]).map(([q, a]) => ({q, a})),

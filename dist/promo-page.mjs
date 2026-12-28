@@ -10,6 +10,26 @@ const svg = path => `<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
 const arrow = svg('<path d="M5 12h14m-6-6 6 6-6 6"/>'), cross = svg('<path d="M6 6l12 12M18 6 6 18"/>'), tick = svg('<path d="m5 12 5 5 9-10"/>');
 const phoneIcon = svg('<path d="M5 4h4l2 5-3 2a16 16 0 0 0 5 5l2-3 5 2v4c-8 2-18-8-15-15Z"/>');
 const shield = svg('<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6Z"/><path d="m9 12 2 2 4-4"/>'), wrench = svg('<path d="M14 6a5 5 0 0 0-6 6l-5 5 4 4 5-5a5 5 0 0 0 6-6l-3 3-4-4Z"/>');
+const KIT = {
+  tick, shield: svg('<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6Z"/><path d="M12 8.5v4M12 15.5v.01"/>'),
+  screen: svg('<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 20.5h6M7 9h4M7 12.5h2.5"/><circle cx="15.5" cy="11" r="2"/>'),
+  phone: svg('<rect x="4" y="3" width="9" height="18" rx="2"/><path d="M7.5 18h2M16 9.5a4 4 0 0 1 0 5M18.6 7a8 8 0 0 1 0 10"/>'),
+  charge: svg('<rect x="7" y="2.5" width="10" height="14" rx="2"/><path d="m12.5 6-2 3.5h3l-2 3.5M4 18.5c4.5 2.6 11.5 2.6 16 0"/>'),
+  climate: svg('<path d="M12 3v18M4.2 7.500l15.6 9M19.8 7.500l-15.6 9M9.5 4.5 12 7l2.5-2.500M9.5 19.5 12 17l2.5 2.5"/>'),
+  gauge: svg('<path d="M4.5 18a9 9 0 1 1 15 0M12 14l4-5"/><circle cx="12" cy="14" r="1.3"/><path d="M7 14h.01M9 9.500h.01"/>'),
+  camera: svg('<path d="M4 7.500h3.500L9 5h6l1.5 2.500H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.500a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.3"/>'),
+  radar: svg('<path d="M9 9.5 10 7h4l1 2.500M8.5 9.500h7V15h-7ZM5.5 8.500a7 7 0 0 0 0 7.500M2.8 6.500a11 11 0 0 0 0 11.500M18.5 8.500a7 7 0 0 1 0 7.500M21.2 6.500a11 11 0 0 1 0 11.5"/>'),
+  lane: svg('<path d="M6 3 3 21M18 3l3 18M12 4v3M12 10.500v3M12 17v3"/>'),
+  plug: svg('<path d="M8.5 3v5M15.5 3v5M6 8h12v3a6 6 0 0 1-12 0ZM12 17v4"/>'),
+  home: svg('<path d="m3.5 11.5 8.5-8 8.5 8M6 9.500V20h12V9.500M12.8 10l-2 3.200h2.600l-2 3.3"/>'),
+  light: svg('<path d="M12 5.500c5 0 8 2.8 8 6.500s-3 6.5-8 6.500c-1.3-4-1.3-9 0-13ZM8 7 3 6M7.3 12H3M8 17l-5 1"/>'),
+  key: svg('<circle cx="8" cy="15.5" r="4.5"/><path d="m11.5 12.5 8.5-8.500M16.5 7.500l2.5 2.5"/>'),
+  pin: svg('<path d="M12 21c4-4.5 6.5-7.8 6.5-11.200a6.5 6.5 0 0 0-13 0C5.5 13.2 8 16.5 12 21Z"/><circle cx="12" cy="9.8" r="2.3"/>'),
+  gears: svg('<path d="M6 6v12M12 6v12M18 6v6H6"/><circle cx="6" cy="4.5" r="1.5"/><circle cx="12" cy="4.5" r="1.5"/><circle cx="18" cy="4.5" r="1.5"/><circle cx="6" cy="19.5" r="1.5"/><circle cx="12" cy="19.5" r="1.5"/>'),
+  seat: svg('<path d="M7 3.500c2 0 2.5 1 2.8 2.500L11 13h5.500a2 2 0 0 1 2 2v1.500H10a3 3 0 0 1-3-2.400L5.2 6A2 2 0 0 1 7 3.500ZM9 20.500h9"/>'),
+  tailgate: svg('<path d="M3 18v-6l3-5h8M3 18h13v-5L14 7l6-3.500M19 9v6m-2-2 2 2 2-2" /><circle cx="7.5" cy="18" r="1.8"/>'),
+  wheel: svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M20.5 9.200l-6.6 2.200M17.3 19.300l-4.1-5.700M6.7 19.300l4.1-5.700M3.5 9.200l6.6 2.2"/>')
+};
 const bare = price => String(price || '').replace(/[,.]\s*$/, ''), sentence = text => text ? text[0].toUpperCase() + text.slice(1) : '';
 const LOGOS = {Volkswagen: 'volkswagen', 'Škoda': 'skoda', CUPRA: 'cupra', Audi: 'audi', SEAT: 'seat'};
 const brandMark = p => LOGOS[p.brand] ? `<i aria-hidden="true"><img src="${e(window.uniAsset(`assets/brands/${LOGOS[p.brand]}.svg`))}" alt="" width="20" height="20"></i>` : '';
@@ -50,7 +70,7 @@ function page(p, versions, v, km) {
 <div class="lp-pick-car"><div data-lp-stage>${stageMarkup(p, v)}</div><dl class="lp-figs" data-lp-figures aria-live="polite">${figures(v?.figures || p.figures)}</dl></div>
 <div class="lp-pick-side">${versions.length ? `<fieldset class="lp-versions" aria-label="Choose a version">${versions.map((x, i) => `<label class="lp-v"><input type="radio" name="lpVersion" value="${i}" ${x === v ? 'checked' : ''}><span><i aria-hidden="true">${tick}</i><span><b>${e(x.name)}</b><em>${e(x.line)}</em></span><span class="num">${euro(x.price)}</span></span></label>`).join('')}</fieldset>` : `<p class="lp-price is-side"><strong class="num">${e(bare(p.price))}</strong><span>${e(sentence(p.conditions))}</span></p>${p.points.length ? `<ul class="lp-check is-side">${p.points.map(x => `<li>${tick}<span>${e(x)}</span></li>`).join('')}</ul>` : ''}`}<div class="lp-pick-cta">${book('versions')}${versions.length > 1 ? helpMe('versions') : quote('versions')}</div>${p.choose.note ? `<p class="lp-note">${e(p.choose.note)}</p>` : ''}</div></div></section>
 ${p.stories.length ? `<div class="lp-wrap lp-stories${p.stories.some(s => s.src) ? '' : ' is-text'}">${p.stories.map(s => `<section class="lp-story">${s.src ? `<figure>${img(s.src, s.alt || s.title, {sizes: '(max-width:760px) 100vw, 800px'})}</figure>` : ''}<div><h3>${e(s.title)}</h3><p>${e(s.text)}</p></div></section>`).join('')}</div>` : ''}
-${p.kit.length ? `<section class="lp-wrap lp-kit"><h2>${e(p.kitTitle)}</h2><ul class="lp-check">${p.kit.map(k => `<li>${tick}<span>${e(k)}</span></li>`).join('')}</ul></section>` : ''}
+${p.kit.length ? `<section class="lp-kit${p.kitPhoto.src ? ' has-photo' : ''}"><div class="lp-wrap"><div class="lp-kit-top" ${p.kitPhoto.src ? `style="${back};--tone:${p.colour}"` : ''}>${img(p.kitPhoto.src, p.kitPhoto.alt, {sizes: '(max-width:1376px) 100vw, 1296px'})}<h2>${e(p.kitTitle)}</h2></div><ul>${p.kit.map(k => `<li><i aria-hidden="true">${KIT[k.icon]}</i><div><b>${e(k.name)}</b>${k.detail ? `<span>${e(k.detail)}</span>` : ''}</div></li>`).join('')}</ul>${p.kitPhoto.src ? '<p class="lp-note">The picture may show optional equipment.</p>' : ''}</div></section>` : ''}
 ${p.showRange && v?.range ? `<section class="lp-range" style="${back}"><div class="lp-wrap"><div><h2>How often would you charge?</h2><p>Set your daily drive and see how long one full charge lasts.</p><div class="lp-slider"><label for="lpKm"><span>Your daily drive</span><output for="lpKm" data-lp-km>${km} km</output></label><input id="lpKm" type="range" min="10" max="150" step="5" value="${km}"></div></div><div class="lp-answer" data-lp-range aria-live="polite">${rangeMarkup(v, km)}</div></div></section>` : ''}
 <section class="lp-wrap lp-next"><h2>What happens next</h2><ol class="lp-steps">${[['Send your request', 'Choose what you’d like and leave your details. You don’t need to know the exact version.'], ['We call you', 'A Unicars advisor agrees a day and time that suits you, and answers your first questions.'], ['Take the wheel', 'Drive the car, talk through price and finance, then decide in your own time.']].map(([t, d], i) => `<li><span class="num" aria-hidden="true">${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol></section>
 ${p.cover.length ? `<section class="lp-cover"><div class="lp-wrap"><h2>Looked after, long after you collect the keys.</h2><dl>${p.cover.map(c => `<div><dt class="num">${e(c.big)}</dt><dd><b>${e(c.title)}</b>${e(c.text)}</dd></div>`).join('')}</dl></div></section>` : ''}
