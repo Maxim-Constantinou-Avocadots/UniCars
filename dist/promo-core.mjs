@@ -35,7 +35,7 @@ export function promotion(data, now) {
     banner: {image: mediaUrl(data.bannerImage), title: text(data.bannerTitle), line: text(data.bannerLine)},
     intro: text(data.intro), price: text(data.priceText), conditions: text(data.priceConditions),
     hero: {src: mediaUrl(data.heroImage), alt: text(data.heroAlt) || text(data.title), fade: Math.min(60, Math.max(0, Number(data.heroFade ?? 22) || 0)), focus: Math.min(100, Math.max(0, Number(data.heroFocus ?? 50)))},
-    points: lines(data.heroPoints).slice(0, 3),
+    points: lines(data.heroPoints).slice(0, 4),
     colour: colour(data.backgroundColour),
     choose: {title: text(data.chooseTitle), text: text(data.chooseText), note: text(data.priceNote)},
     showVersions: data.showVersions === true, defaultVersion: text(data.defaultVersion).toLowerCase(),

@@ -144,3 +144,13 @@ test('Story photos arrive one at a time while scrolling, and rest before and aft
   const css = readFileSync(new URL('../dist/promo.css', import.meta.url), 'utf8');
   assert.match(css, /prefers-reduced-motion:no-preference\)\{\n\.lp-chapters\.is-scene/);
 });
+
+test('Hero tags hold only what the CMS says about the offer, and the page has its own request form', () => {
+  const source = readFileSync(new URL('../dist/promo-page.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(source, /years in Cyprus/);
+  assert.match(source, /<section class="lp-end" data-lp-request[^]*data-lp-inline/);
+  const records = JSON.parse(readFileSync(new URL('../data-imports/promotions-2026-12-24.json', import.meta.url), 'utf8'));
+  const found = JSON.stringify(records).match(/"heroPoints":"[^"]+"/g);
+  assert.equal(found.length, 6);
+  for (const points of found) { assert.equal(points.split('\\n').length, 4); assert.doesNotMatch(points, /cyprus|unicars|importer/i); }
+});
