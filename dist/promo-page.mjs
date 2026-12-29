@@ -49,6 +49,13 @@ const track = (event, promo, detail = {}) => window.dataLayer?.push({event, prom
 function figures(list) { return list.map(f => `<div><dt>${e(f.label)}</dt><dd class="num">${e(f.value)}${f.unit ? `<small>${e(f.unit)}</small>` : ''}</dd></div>`).join(''); }
 // The version's price stands behind the car, as large as the car itself.
 const stageMarkup = (p, v) => `<p class="lp-ghost num" aria-hidden="true">${euro(v.price)}</p>${img(v.src, `${p.brand} ${v.name}`, {sizes: '(max-width:1100px) 100vw, 1100px'})}`;
+// One card per version. The words every name starts with ("ID. Polo") go on their own small line.
+function versionCards(versions, v) {
+  const names = versions.map(x => x.name.split(' ')), top = Math.max(...versions.map(x => x.range || 0));
+  let same = 0;
+  while (names.length > 1 && names.every(n => n.length > same + 1 && n[same] === names[0][same])) same++;
+  return versions.map((x, i) => `<label class="lp-v"><input type="radio" name="lpVersion" value="${i}" ${x === v ? 'checked' : ''}><span class="lp-card"><span class="lp-card-top"><span><small>${e(names[i].slice(0, same).join(' '))}</small> <b>${e(names[i].slice(same).join(' '))}</b></span><i aria-hidden="true">${tick}</i></span><span class="num lp-card-price">${euro(x.price)}</span>${top && x.range ? `<span class="lp-meter" aria-hidden="true"><span style="width:${Math.round(x.range / top * 100)}%"></span></span>` : ''}<span class="lp-card-facts">${x.figures.map(f => `<span><span>${e(f.label)}</span> <b>${e(f.value)} ${e(f.unit)}</b></span>`).join('')}</span></span></label>`).join('');
+}
 function rangeMarkup(v, km) {
   const days = chargeDays(v.range, km);
   return `<p>In the ${e(v.name)}, about every</p><p class="num" style="color:#fff">${days}<small>${days === 1 ? 'day' : 'days'}</small></p><ul class="lp-days" aria-hidden="true">${'<li></li>'.repeat(days)}</ul><p>Based on the official WLTP range of up to ${v.range} km. Your range depends on speed, load, climate control and driving style.</p>`;
@@ -62,9 +69,9 @@ function page(p, versions, v, km) {
 <div class="lp-act">${book('hero')}${quote('hero')}</div>${helpMe('hero')}</div></div></section>
 ${versions.length ? `<section class="lp-pick"><div class="lp-wrap"><div class="lp-pick-head"><h2>${e(p.choose.title || p.title)}</h2>${p.choose.text ? `<p class="lp-lead">${e(p.choose.text)}</p>` : ''}</div>
 <div class="lp-floor" data-lp-stage>${stageMarkup(p, v)}</div>
-<dl class="lp-figs" data-lp-figures>${figures(v.figures)}</dl>
-<fieldset class="lp-versions" aria-label="Choose a version">${versions.map((x, i) => `<label class="lp-v"><input type="radio" name="lpVersion" value="${i}" ${x === v ? 'checked' : ''}><span><b>${e(x.name)}</b><em>${e(x.line)}</em><span class="num">${euro(x.price)}</span></span></label>`).join('')}</fieldset>
-<div class="lp-pick-cta">${book('versions')}${helpMe('versions')}</div>${p.choose.note ? `<p class="lp-note">${e(p.choose.note)}</p>` : ''}</div></section>`
+${versions.length > 1 ? `<div class="lp-steps"><p data-lp-count role="status"></p><div><button type="button" data-lp-step="-1" aria-label="Previous version">${arrowBack}</button><button type="button" data-lp-step="1" aria-label="Next version">${arrow}</button></div></div>` : ''}</div>
+<fieldset class="lp-versions" aria-label="Choose a version"><div data-lp-cards>${versionCards(versions, v)}</div></fieldset>
+<div class="lp-wrap"><div class="lp-pick-cta">${book('versions')}${helpMe('versions')}</div>${p.choose.note ? `<p class="lp-note">${e(p.choose.note)}</p>` : ''}</div></section>`
 : `<section class="lp-pack">${img(p.packageImage, p.packageAlt, {sizes: '(max-width:1100px) 100vw, 60vw'})}<div><h2>${e(p.choose.title || p.title)}</h2>${p.choose.text ? `<p class="lp-lead">${e(p.choose.text)}</p>` : ''}${p.price ? `<p class="lp-price"><strong class="num">${e(bare(p.price))}</strong><span>${e(sentence(p.conditions))}</span></p>` : ''}<dl class="lp-figs">${figures(p.figures)}</dl><div class="lp-pick-cta">${book('versions')}${quote('versions')}</div>${p.choose.note ? `<p class="lp-note">${e(p.choose.note)}</p>` : ''}</div></section>`}
 ${p.stories.length ? p.stories.some(s => s.src) ? `<div class="lp-chapters" style="${back};--tone:${p.colour}">${p.stories.map(s => `<section class="lp-chapter">${img(s.src || p.hero.src, s.alt || s.title)}<div class="lp-wrap"><h2>${e(s.title)}</h2><p>${e(s.text)}</p></div></section>`).join('')}</div>` : `<div class="lp-says" style="${back}"><div class="lp-wrap">${p.stories.map(s => `<section><h2>${e(s.title)}</h2><p>${e(s.text)}</p></section>`).join('')}</div></div>` : ''}
 ${p.kit.length ? `<section class="lp-kit${p.kitPhoto.src ? ' has-photo' : ''}"><div class="lp-kit-top" ${p.kitPhoto.src ? `style="${back};--tone:${p.colour}"` : ''}>${img(p.kitPhoto.src, p.kitPhoto.alt, {})}<h2 class="lp-wrap">${e(p.kitTitle)}</h2></div><div class="lp-wrap"><ul>${p.kit.map(k => `<li><i aria-hidden="true">${KIT[k.icon]}</i><div><b>${e(k.name)}</b>${k.detail ? `<span>${e(k.detail)}</span>` : ''}</div></li>`).join('')}</ul>${p.kitPhoto.src ? '<p class="lp-note">The picture may show optional equipment.</p>' : ''}</div></section>` : ''}
@@ -97,6 +104,8 @@ export async function mountPromo(root, id) {
   const $ = name => root.querySelector(`[data-lp-${name}]`);
   const form = requestForm(root, $('dialog'), p, versions, model?.versions.some(x => x.powertrain === 'electric'));
   root.addEventListener('click', event => {
+    const step = event.target.closest('[data-lp-step]');
+    if (step) return choose(versions.indexOf(current) + Number(step.dataset.lpStep));
     const slide = event.target.closest('[data-lp-slide]');
     if (slide) return $('strip').scrollBy({left: slide.dataset.lpSlide * $('strip').clientWidth * .7, behavior: still ? 'auto' : 'smooth'});
     const button = event.target.closest('[data-lp-ask]');
@@ -106,16 +115,41 @@ export async function mountPromo(root, id) {
     form.open(intent, from === 'versions' && intent !== 'help' ? current : undefined);
     track('promotion_book_click', p, {intent, position: from});
   });
-  root.addEventListener('change', event => {
-    if (event.target.name !== 'lpVersion') return;
-    current = versions[Number(event.target.value)];
+  const row = $('cards'), cards = row ? [...row.children] : [];
+  const place = card => card.offsetLeft - (row.clientWidth - card.offsetWidth) / 2;
+  // Shows a version everywhere on the page. The row moves so its card is in full view.
+  function show(index, behavior) {
+    current = versions[index];
+    if ($('count')) $('count').textContent = `${index + 1} of ${versions.length} versions`;
+    root.querySelectorAll('[data-lp-step]').forEach(x => { x.disabled = !versions[index + Number(x.dataset.lpStep)]; });
+    if (behavior) row.scrollTo({left: place(cards[index]), behavior: still ? 'auto' : behavior});
+  }
+  function choose(index, behavior = 'smooth') {
+    if (!versions[index] || versions[index] === current) return;
+    cards[index].querySelector('input').checked = true;
+    show(index, behavior);
     const old = $('stage').querySelector('img').src;
-    $('figures').innerHTML = figures(current.figures);
     $('stage').querySelector('.lp-ghost').textContent = euro(current.price);
     if (photo(current.src, 1600) !== old) $('stage').innerHTML = stageMarkup(p, current);
     if ($('range') && current.range) $('range').innerHTML = rangeMarkup(current, km);
     track('promotion_version', p, {version: current.name});
-  });
+  }
+  if (row) {
+    show(versions.indexOf(current), 'auto');
+    root.addEventListener('change', event => { if (event.target.name === 'lpVersion') choose(Number(event.target.value)); });
+    // On a phone, the card a swipe stops on is the chosen one.
+    let touched = false, rest;
+    row.addEventListener('touchstart', () => { touched = true; }, {passive: true});
+    row.addEventListener('scroll', () => {
+      if (!touched) return;
+      clearTimeout(rest);
+      rest = setTimeout(() => {
+        touched = false;
+        const far = card => Math.abs(place(card) - row.scrollLeft);
+        if (row.clientWidth <= 760) choose(cards.indexOf(cards.reduce((a, b) => far(b) < far(a) ? b : a)), null);
+      }, 160);
+    }, {passive: true});
+  }
   root.addEventListener('input', event => {
     if (event.target.id !== 'lpKm') return;
     km = Number(event.target.value); $('km').textContent = km + ' km'; $('range').innerHTML = rangeMarkup(current, km);
