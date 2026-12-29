@@ -1,7 +1,6 @@
 /* Promotion landing page (#promo-…). One page for every record in the Promotions collection; see promo-page.mjs. */
-/* It has its own short header and footer, so nothing competes with the promotion. */
-body.is-promo>:is(.header,footer,.prototype-bar,.legacy-rail,.mobile-action){display:none!important}
-html:has(body.is-promo){scroll-padding-top:100px}
+/* The site’s own header and footer stay in place, as on every page. Only the shortcut bars give way to the page’s booking bar. */
+body.is-promo>:is(.legacy-rail,.mobile-action){display:none!important}
 .lp{--ink:#17232d;--muted:#435769;--blue:#0058df;--blue-deep:#0048b9;--paper:#f3f5f7;--soft:#e8eff8;--line:#dce4ec;container-type:inline-size;background:#fff;color:var(--ink);font-family:Figtree,Arial,sans-serif;font-size:17px;line-height:1.6}
 .lp *{box-sizing:border-box}
 :where(.lp) h1,:where(.lp) h2,:where(.lp) h3,:where(.lp) p,:where(.lp) ul,:where(.lp) ol,:where(.lp) dl,:where(.lp) dd,:where(.lp) fieldset,:where(.lp) figure{margin:0;padding:0}
@@ -25,15 +24,6 @@ html:has(body.is-promo){scroll-padding-top:100px}
 .lp .lp-btn.is-white i{border-color:var(--line);background:var(--soft);color:var(--blue)}
 .lp .lp-btn.is-white:hover{border-color:#8ea1b4}
 .lp a:focus-visible,.lp button:focus-visible,.lp summary:focus-visible{outline:3px solid #73a8ff;outline-offset:3px}
-
-/* Header: logo, phone, one action. No menu to leak visitors into. */
-.lp-head{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-.lp-head .lp-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
-.lp-head img{width:158px;height:auto}
-.lp-head-side{display:flex;align-items:center;gap:28px}
-.lp .lp-tel{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
-.lp .lp-tel:hover{color:var(--blue)}
-.lp-tel svg{color:var(--blue)}
 
 /* Hero: soft band, copy and booking form beside the car. The form is on the first screen, for visitors who arrive from an ad. */
 .lp-hero{background:var(--paper)}
@@ -156,7 +146,7 @@ html:has(.lp-dialog[open]) body{padding-right:var(--lp-gap,0)}
 .lp-err{margin-top:8px!important;color:#ad263a;font-size:15px;line-height:1.4}
 .lp-ok{position:relative;display:flex;gap:12px;font-size:16px;line-height:1.45;color:var(--muted);cursor:pointer}
 .lp-ok input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--blue)}
-.lp-policy,.lp .lp-foot a{text-decoration:underline}
+.lp-policy{text-decoration:underline}
 .lp-policy{display:inline-flex;align-items:center;min-height:32px;margin-left:34px;font-size:15px;text-underline-offset:3px}
 .lp-form .lp-btn{width:100%;min-height:60px;font-size:17px}
 .lp-send{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
@@ -248,14 +238,12 @@ html:has(.lp-dialog[open]) body{padding-right:var(--lp-gap,0)}
 .lp-end-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-radius:20px;overflow:hidden;color:#fff}
 .lp-end-copy{padding:72px 64px}
 .lp-end-copy>p{max-width:27em;margin-top:18px;color:#d9e1ec}
-.lp-end-card>img{width:100%;height:100%;min-height:440px;max-height:560px;object-fit:cover;object-position:50% 40%}
+.lp-end-card>img{width:100%;height:100%;min-height:440px;object-fit:cover;object-position:50% 40%}
 .lp-end-copy>.lp-visit{margin-top:44px;padding-top:24px;border-top:1px solid rgb(255 255 255/22%);font-size:16px;color:#d9e1ec}
 .lp-visit b{color:#fff;font-weight:600}
-.lp-foot{border-top:1px solid var(--line);font-size:14px;line-height:1.6;color:#52677b}
-.lp-foot .lp-wrap{display:grid;gap:16px;padding-block:32px 40px}
-.lp-foot nav{display:flex;flex-wrap:wrap;gap:4px 24px}
-.lp .lp-foot a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);text-underline-offset:3px}
-.lp-foot p{max-width:100em}
+.lp .lp-tel{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;color:#fff;font-weight:600;text-decoration:none}
+.lp .lp-tel:hover{text-decoration:underline;text-underline-offset:4px}
+.lp-legal{padding-bottom:56px;font-size:14px;line-height:1.6;color:#52677b}
 .lp-bar{display:none}
 
 @container (max-width:1100px){
@@ -270,10 +258,6 @@ html:has(.lp-dialog[open]) body{padding-right:var(--lp-gap,0)}
 }
 @container (max-width:760px){
 .lp-wrap{padding-inline:20px}
-.lp-head .lp-wrap{height:68px}
-.lp-head img{width:132px}
-.lp-head .lp-btn,.lp-head .lp-tel span{display:none}
-.lp-head .lp-tel{width:44px;justify-content:center;border-radius:12px;background:var(--soft)}
 .lp-hero .lp-wrap{gap:18px;padding-block:20px 40px}
 .lp-pill{display:none}
 .lp-hero h1{margin-top:0;font-size:clamp(36px,10.4cqw,52px)}
