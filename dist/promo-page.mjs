@@ -9,7 +9,7 @@ const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', 
 const svg = path => `<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
 const arrow = svg('<path d="M5 12h14m-6-6 6 6-6 6"/>'), cross = svg('<path d="M6 6l12 12M18 6 6 18"/>'), tick = svg('<path d="m5 12 5 5 9-10"/>');
 const phoneIcon = svg('<path d="M5 4h4l2 5-3 2a16 16 0 0 0 5 5l2-3 5 2v4c-8 2-18-8-15-15Z"/>');
-const shield = svg('<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6Z"/><path d="m9 12 2 2 4-4"/>'), wrench = svg('<path d="M14 6a5 5 0 0 0-6 6l-5 5 4 4 5-5a5 5 0 0 0 6-6l-3 3-4-4Z"/>');
+const arrowBack = svg('<path d="M19 12H5m6 6-6-6 6-6"/>');
 const KIT = {
   tick, shield: svg('<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6Z"/><path d="M12 8.5v4M12 15.5v.01"/>'),
   screen: svg('<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 20.5h6M7 9h4M7 12.5h2.5"/><circle cx="15.5" cy="11" r="2"/>'),
@@ -32,15 +32,13 @@ const KIT = {
 };
 const bare = price => String(price || '').replace(/[,.]\s*$/, ''), sentence = text => text ? text[0].toUpperCase() + text.slice(1) : '';
 const LOGOS = {Volkswagen: 'volkswagen', 'Škoda': 'skoda', CUPRA: 'cupra', Audi: 'audi', SEAT: 'seat'};
-const brandMark = p => LOGOS[p.brand] ? `<i aria-hidden="true"><img src="${e(window.uniAsset(`assets/brands/${LOGOS[p.brand]}.svg`))}" alt="" width="20" height="20"></i>` : '';
-// The three figures on the hero photo: the selected version's, or the package's.
-const headline = (p, versions, v) => (v?.figures || p.figures).slice(0, 3);
+const brandMark = p => LOGOS[p.brand] ? `<img src="${e(window.uniAsset(`assets/brands/${LOGOS[p.brand]}.svg`))}" alt="" width="40" height="40">` : '';
 // Wix Media resizes on request, so phones never download the full photo.
 export function photo(src, width) {
   if (!src.startsWith('https://static.wixstatic.com/media/') || src.includes('/v1/')) return src;
   return `${src}/v1/fit/w_${width},h_${width},q_85,enc_auto/photo.${/\.png$/i.test(src) ? 'png' : 'jpg'}`;
 }
-const img = (src, alt, {sizes = '100vw', eager = false} = {}) => src ? `<img src="${e(photo(src, 1600))}" srcset="${[700, 1100, 1600, 2200].map(w => `${e(photo(src, w))} ${w}w`).join(',')}" sizes="${sizes}" alt="${e(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">` : '';
+const img = (src, alt, {sizes = '100vw', eager = false} = {}) => src ? `<img src="${e(photo(src, 1600))}" srcset="${[700, 1100, 1600, 2200, 2800].map(w => `${e(photo(src, w))} ${w}w`).join(',')}" sizes="${sizes}" alt="${e(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">` : '';
 // Every button that opens the request form. data-lp-ask says what the visitor wants.
 const ask = (intent, label, cls, from) => `<button type="button" class="lp-btn ${cls}" data-lp-ask="${intent}" data-lp-from="${from}" aria-haspopup="dialog"><span>${label}</span><i aria-hidden="true">${arrow}</i></button>`;
 const book = from => ask('drive', 'Book a test drive', 'is-blue', from), quote = from => ask('price', 'Get price and finance', 'is-white', from);
@@ -49,32 +47,46 @@ const tel = number => 'tel:+357' + number.replace(/\D/g, '');
 const track = (event, promo, detail = {}) => window.dataLayer?.push({event, promotion: promo.id, ...detail});
 
 function figures(list) { return list.map(f => `<div><dt>${e(f.label)}</dt><dd class="num">${e(f.value)}${f.unit ? `<small>${e(f.unit)}</small>` : ''}</dd></div>`).join(''); }
-function stageMarkup(p, v) {
-  const cut = v?.src;
-  return `<div class="lp-stage ${cut ? 'is-cutout' : 'is-photo'}">${cut ? img(v.src, `${p.brand} ${v.name}`, {sizes: '(max-width:1100px) 100vw, 760px'}) : img(p.packageImage, p.packageAlt, {sizes: '(max-width:1100px) 100vw, 860px'})}</div>`;
-}
+// The version's price stands behind the car, as large as the car itself.
+const stageMarkup = (p, v) => `<p class="lp-ghost num" aria-hidden="true">${euro(v.price)}</p>${img(v.src, `${p.brand} ${v.name}`, {sizes: '(max-width:1100px) 100vw, 1100px'})}`;
 function rangeMarkup(v, km) {
   const days = chargeDays(v.range, km);
   return `<p>In the ${e(v.name)}, about every</p><p class="num" style="color:#fff">${days}<small>${days === 1 ? 'day' : 'days'}</small></p><ul class="lp-days" aria-hidden="true">${'<li></li>'.repeat(days)}</ul><p>Based on the official WLTP range of up to ${v.range} km. Your range depends on speed, load, climate control and driving style.</p>`;
 }
 
+// Figures run from the last version's value to the new one, so the difference is easy to see.
+function roll(list, before, now) {
+  const start = performance.now(), cells = [...list.querySelectorAll('dd')];
+  const step = time => {
+    const t = Math.min(1, (time - start) / 600), ease = 1 - (1 - t) ** 3;
+    cells.forEach((cell, i) => {
+      const end = parseFloat(now[i].value), from = before[i], places = (String(now[i].value).split('.')[1] || '').length;
+      if (cell.isConnected && from !== end && !isNaN(from) && !isNaN(end)) cell.firstChild.textContent = t === 1 ? now[i].value : (from + (end - from) * ease).toFixed(places);
+    });
+    if (t < 1 && list.isConnected) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 function page(p, versions, v, km) {
   const back = `background:${p.colour}`;
-  return `<section class="lp-hero"><div class="lp-wrap">
-<div class="lp-copy"><p class="lp-pill">${brandMark(p)}<span>${p.launch ? 'New from' : 'Offer from'} ${e(p.brand)}</span></p><h1>${e(p.title)}</h1><p class="lp-intro">${e(p.intro)}</p>${p.price ? `<p class="lp-price"><strong class="num">${e(bare(p.price))}</strong><span>${e(sentence(p.conditions))}</span></p>` : ''}</div>
-<div class="lp-visual" style="${back};--fade:${p.hero.fade}%;--focus:${p.hero.focus}%"><div class="lp-visual-photo">${img(p.hero.src, p.hero.alt, {sizes: '(max-width:1100px) 100vw, 760px', eager: true})}</div>${p.availability ? `<p class="lp-status"><i aria-hidden="true"></i>${e(p.availability)}</p>` : ''}<dl>${figures(headline(p, versions, v))}</dl></div>
-<div class="lp-act" data-lp-act>${book('hero')}${quote('hero')}${helpMe('hero')}${p.points.length ? `<ul class="lp-trust">${p.points.map((x, i) => `<li>${[shield, tick, wrench][i]}<span>${e(x)}</span></li>`).join('')}</ul>` : ''}</div>
-</div></section>
-<section class="lp-pick" id="lpPick"><div class="lp-wrap"><div class="lp-pick-head"><h2>${e(p.choose.title || p.title)}</h2>${p.choose.text ? `<p class="lp-lead">${e(p.choose.text)}</p>` : ''}</div>
-<div class="lp-pick-car"><div data-lp-stage>${stageMarkup(p, v)}</div><dl class="lp-figs" data-lp-figures aria-live="polite">${figures(v?.figures || p.figures)}</dl></div>
-<div class="lp-pick-side">${versions.length ? `<fieldset class="lp-versions" aria-label="Choose a version">${versions.map((x, i) => `<label class="lp-v"><input type="radio" name="lpVersion" value="${i}" ${x === v ? 'checked' : ''}><span><i aria-hidden="true">${tick}</i><span><b>${e(x.name)}</b><em>${e(x.line)}</em></span><span class="num">${euro(x.price)}</span></span></label>`).join('')}</fieldset>` : `<p class="lp-price is-side"><strong class="num">${e(bare(p.price))}</strong><span>${e(sentence(p.conditions))}</span></p>${p.points.length ? `<ul class="lp-check is-side">${p.points.map(x => `<li>${tick}<span>${e(x)}</span></li>`).join('')}</ul>` : ''}`}<div class="lp-pick-cta">${book('versions')}${versions.length > 1 ? helpMe('versions') : quote('versions')}</div>${p.choose.note ? `<p class="lp-note">${e(p.choose.note)}</p>` : ''}</div></div></section>
-${p.stories.length ? `<div class="lp-wrap lp-stories${p.stories.some(s => s.src) ? '' : ' is-text'}">${p.stories.map(s => `<section class="lp-story">${s.src ? `<figure>${img(s.src, s.alt || s.title, {sizes: '(max-width:760px) 100vw, 800px'})}</figure>` : ''}<div><h3>${e(s.title)}</h3><p>${e(s.text)}</p></div></section>`).join('')}</div>` : ''}
-${p.kit.length ? `<section class="lp-kit${p.kitPhoto.src ? ' has-photo' : ''}"><div class="lp-wrap"><div class="lp-kit-top" ${p.kitPhoto.src ? `style="${back};--tone:${p.colour}"` : ''}>${img(p.kitPhoto.src, p.kitPhoto.alt, {sizes: '(max-width:1376px) 100vw, 1296px'})}<h2>${e(p.kitTitle)}</h2></div><ul>${p.kit.map(k => `<li><i aria-hidden="true">${KIT[k.icon]}</i><div><b>${e(k.name)}</b>${k.detail ? `<span>${e(k.detail)}</span>` : ''}</div></li>`).join('')}</ul>${p.kitPhoto.src ? '<p class="lp-note">The picture may show optional equipment.</p>' : ''}</div></section>` : ''}
+  const long = p.title.length > 22;
+  return `<section class="lp-hero${long ? ' is-long' : ''}" style="${back};--tone:${p.colour};--focus:${p.hero.focus}%"><div class="lp-hero-photo">${img(p.hero.src, p.hero.alt, {sizes: '(max-width:1100px) 100vw, 75vw', eager: true})}</div><div class="lp-wrap">
+<div class="lp-copy"><p class="lp-from">${brandMark(p)}<span>${e(p.availability || `${p.launch ? 'New from' : 'Offer from'} ${p.brand}`)}</span></p><h1>${e(p.title)}</h1><p class="lp-intro">${e(p.intro)}</p>${p.price ? `<p class="lp-price"><strong class="num">${e(bare(p.price))}</strong><span>${e(sentence(p.conditions))}</span></p>` : ''}
+<div class="lp-act">${book('hero')}${quote('hero')}</div>${helpMe('hero')}</div></div></section>
+${versions.length ? `<section class="lp-pick"><div class="lp-wrap"><div class="lp-pick-head"><h2>${e(p.choose.title || p.title)}</h2>${p.choose.text ? `<p class="lp-lead">${e(p.choose.text)}</p>` : ''}</div>
+<div class="lp-floor" data-lp-stage>${stageMarkup(p, v)}</div>
+<dl class="lp-figs" data-lp-figures>${figures(v.figures)}</dl>
+<fieldset class="lp-versions" aria-label="Choose a version">${versions.map((x, i) => `<label class="lp-v"><input type="radio" name="lpVersion" value="${i}" ${x === v ? 'checked' : ''}><span><b>${e(x.name)}</b><em>${e(x.line)}</em><span class="num">${euro(x.price)}</span></span></label>`).join('')}</fieldset>
+<div class="lp-pick-cta">${book('versions')}${helpMe('versions')}</div>${p.choose.note ? `<p class="lp-note">${e(p.choose.note)}</p>` : ''}</div></section>`
+: `<section class="lp-pack">${img(p.packageImage, p.packageAlt, {sizes: '(max-width:1100px) 100vw, 60vw'})}<div><h2>${e(p.choose.title || p.title)}</h2>${p.choose.text ? `<p class="lp-lead">${e(p.choose.text)}</p>` : ''}${p.price ? `<p class="lp-price"><strong class="num">${e(bare(p.price))}</strong><span>${e(sentence(p.conditions))}</span></p>` : ''}<dl class="lp-figs">${figures(p.figures)}</dl><div class="lp-pick-cta">${book('versions')}${quote('versions')}</div>${p.choose.note ? `<p class="lp-note">${e(p.choose.note)}</p>` : ''}</div></section>`}
+${p.stories.length ? p.stories.some(s => s.src) ? `<div class="lp-chapters" style="${back};--tone:${p.colour}">${p.stories.map(s => `<section class="lp-chapter">${img(s.src || p.hero.src, s.alt || s.title)}<div class="lp-wrap"><h2>${e(s.title)}</h2><p>${e(s.text)}</p></div></section>`).join('')}</div>` : `<div class="lp-says" style="${back}"><div class="lp-wrap">${p.stories.map(s => `<section><h2>${e(s.title)}</h2><p>${e(s.text)}</p></section>`).join('')}</div></div>` : ''}
+${p.kit.length ? `<section class="lp-kit${p.kitPhoto.src ? ' has-photo' : ''}"><div class="lp-kit-top" ${p.kitPhoto.src ? `style="${back};--tone:${p.colour}"` : ''}>${img(p.kitPhoto.src, p.kitPhoto.alt, {})}<h2 class="lp-wrap">${e(p.kitTitle)}</h2></div><div class="lp-wrap"><ul>${p.kit.map(k => `<li><i aria-hidden="true">${KIT[k.icon]}</i><div><b>${e(k.name)}</b>${k.detail ? `<span>${e(k.detail)}</span>` : ''}</div></li>`).join('')}</ul>${p.kitPhoto.src ? '<p class="lp-note">The picture may show optional equipment.</p>' : ''}</div></section>` : ''}
 ${p.showRange && v?.range ? `<section class="lp-range" style="${back}"><div class="lp-wrap"><div><h2>How often would you charge?</h2><p>Set your daily drive and see how long one full charge lasts.</p><div class="lp-slider"><label for="lpKm"><span>Your daily drive</span><output for="lpKm" data-lp-km>${km} km</output></label><input id="lpKm" type="range" min="10" max="150" step="5" value="${km}"></div></div><div class="lp-answer" data-lp-range aria-live="polite">${rangeMarkup(v, km)}</div></div></section>` : ''}
-<section class="lp-wrap lp-next"><h2>What happens next</h2><ol class="lp-steps">${[['Send your request', 'Choose what you’d like and leave your details. You don’t need to know the exact version.'], ['We call you', 'A Unicars advisor agrees a day and time that suits you, and answers your first questions.'], ['Take the wheel', 'Drive the car, talk through price and finance, then decide in your own time.']].map(([t, d], i) => `<li><span class="num" aria-hidden="true">${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol></section>
+${p.gallery.length > 1 ? `<section class="lp-gallery"><div class="lp-wrap"><h2>Take a closer look.</h2><div><button type="button" data-lp-slide="-1" aria-label="Previous photos">${arrowBack}</button><button type="button" data-lp-slide="1" aria-label="More photos">${arrow}</button></div></div><ul data-lp-strip tabindex="0" aria-label="Photos of the ${e(p.name)}">${p.gallery.map(x => `<li>${img(x.src, x.alt, {sizes: '(max-width:760px) 86vw, 900px'})}</li>`).join('')}</ul></section>` : ''}
 ${p.cover.length ? `<section class="lp-cover"><div class="lp-wrap"><h2>Looked after, long after you collect the keys.</h2><dl>${p.cover.map(c => `<div><dt class="num">${e(c.big)}</dt><dd><b>${e(c.title)}</b>${e(c.text)}</dd></div>`).join('')}</dl></div></section>` : ''}
-${p.faqs.length ? `<section class="lp-faq"><div class="lp-wrap"><h2>Before you book</h2><div>${p.faqs.map((q, i) => `<details ${i ? '' : 'open'}><summary>${e(q.q)}${svg('<path d="M12 5v14M5 12h14"/>')}</summary><p>${e(q.a)}</p></details>`).join('')}</div></div></section>` : ''}
-<section class="lp-end"><div class="lp-wrap"><div class="lp-end-card" style="${back}"><div class="lp-end-copy"><h2>${e(p.closing.title)}</h2><p>${e(p.closing.text)}</p><div class="lp-actions">${book('end')}${quote('end')}</div>${p.showroom.length ? `<p class="lp-visit">${p.showroom.map((x, i) => i ? e(x) : `<b>${e(x)}</b>`).join('<br>')}<br><a class="lp-tel" href="${tel(p.phone)}">${phoneIcon}Call ${e(p.phone)}</a></p>` : ''}</div>${img(p.closing.src || p.hero.src, p.closing.alt, {sizes: '(max-width:760px) 100vw, 620px'})}</div></div></section>
+${p.faqs.length ? `<section class="lp-faq"><div class="lp-wrap"><h2>Before you book</h2><div>${[{q: 'What happens after I send a request?', a: 'An advisor calls you to agree a day and time and answers your first questions. You drive the car, talk through price and finance, then decide in your own time.'}, ...p.faqs].map((q, i) => `<details ${i ? '' : 'open'}><summary>${e(q.q)}${svg('<path d="M12 5v14M5 12h14"/>')}</summary><p>${e(q.a)}</p></details>`).join('')}</div></div></section>` : ''}
+<section class="lp-end" style="${back};--tone:${p.colour}">${img(p.closing.src || p.hero.src, p.closing.alt)}<div class="lp-wrap"><div><h2>${e(p.closing.title)}</h2><p>${e(p.closing.text)}</p><div class="lp-act">${book('end')}${quote('end')}</div></div>${p.showroom.length ? `<p class="lp-visit">${p.showroom.map((x, i) => i ? e(x) : `<b>${e(x)}</b>`).join('<br>')}<br><a class="lp-tel" href="${tel(p.phone)}">${phoneIcon}Call ${e(p.phone)}</a></p>` : ''}</div></section>
 ${p.legal ? `<p class="lp-wrap lp-legal">${e(p.legal)}</p>` : ''}
 <div class="lp-bar" data-lp-bar><span><small>${e(p.name)}</small><b>${e(bare(p.price))}</b></span>${book('bar')}</div>
 <dialog class="lp-dialog" data-lp-dialog aria-labelledby="lpTitle"><button type="button" class="lp-x" data-lp-close aria-label="Close">${cross}</button><div class="lp-side" style="${back};--focus:${p.hero.focus}%"><div class="lp-side-photo">${img(p.hero.src, '', {sizes: '420px'})}</div><div class="lp-side-text" data-lp-side></div></div><div class="lp-form" data-lp-form><p class="lp-wait" role="status">Preparing your form…</p></div></dialog>`;
@@ -92,12 +104,15 @@ export async function mountPromo(root, id) {
   const model = promo.modelKey ? (await range().catch(() => [])).find(m => m.id === promo.modelKey) : null;
   if (!root.isConnected) return;
   const p = fill(promo, model?.price), versions = versionsOf(promo, model);
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let current = versions[startVersion(promo, versions)], km = 40;
   document.title = p.title + ' | Unicars';
   root.innerHTML = page(p, versions, current, km);
   const $ = name => root.querySelector(`[data-lp-${name}]`);
   const form = requestForm(root, $('dialog'), p, versions, model?.versions.some(x => x.powertrain === 'electric'));
   root.addEventListener('click', event => {
+    const slide = event.target.closest('[data-lp-slide]');
+    if (slide) return $('strip').scrollBy({left: slide.dataset.lpSlide * $('strip').clientWidth * .7, behavior: still ? 'auto' : 'smooth'});
     const button = event.target.closest('[data-lp-ask]');
     if (!button) return;
     const {lpAsk: intent, lpFrom: from} = button.dataset;
@@ -108,7 +123,11 @@ export async function mountPromo(root, id) {
   root.addEventListener('change', event => {
     if (event.target.name !== 'lpVersion') return;
     current = versions[Number(event.target.value)];
-    $('stage').innerHTML = stageMarkup(p, current); $('figures').innerHTML = figures(current.figures);
+    const before = [...$('figures').querySelectorAll('dd')].map(x => parseFloat(x.textContent)), old = $('stage').querySelector('img').src;
+    $('figures').innerHTML = figures(current.figures);
+    $('stage').querySelector('.lp-ghost').textContent = euro(current.price);
+    if (photo(current.src, 1600) !== old) $('stage').innerHTML = stageMarkup(p, current);
+    if (!still) { roll($('figures'), before, current.figures); for (const x of $('stage').children) x.animate([{transform: x.matches('img') ? 'translateX(3%)' : 'none', opacity: x.matches('img') ? .4 : 0}, {transform: 'none', opacity: 1}], {duration: 500, easing: 'cubic-bezier(.2,.7,.2,1)'}); }
     if ($('range') && current.range) $('range').innerHTML = rangeMarkup(current, km);
     track('promotion_version', p, {version: current.name});
   });
@@ -141,7 +160,7 @@ function requestForm(root, dialog, p, versions, electric) {
   const say = () => WORDS[data.intent];
   function drawSide() {
     const v = version();
-    side.innerHTML = `<p class="lp-side-kind">${say().name}</p><p class="lp-side-name num">${e(v?.name || p.name)}</p><p class="lp-side-price">${v ? euro(v.price) : e(bare(p.price))}</p><p class="lp-side-tel">Prefer to talk? <a href="${tel(p.phone)}">Call ${e(p.phone)}</a></p>`;
+    side.innerHTML = `<p class="lp-side-kind">${say().name}</p><p class="lp-side-name num">${e(v?.name || p.name)}</p><p class="lp-side-price">${v ? euro(v.price) : e(bare(p.price))}</p>${p.points.length ? `<ul class="lp-side-points">${p.points.map(x => `<li>${tick}<span>${e(x)}</span></li>`).join('')}</ul>` : ''}<p class="lp-side-tel">Prefer to talk? <a href="${tel(p.phone)}">Call ${e(p.phone)}</a></p>`;
   }
   const head = sub => `<div class="lp-prog" role="img" aria-label="Step ${step} of 2"><b class="is-on"></b><b ${step > 1 ? 'class="is-on"' : ''}></b></div><h2 id="lpTitle" tabindex="-1">${e(step === 1 ? say().title : 'How can we reach you?')}</h2><p class="lp-form-sub">${e(sub)}</p>`;
   const cities = () => `<fieldset aria-describedby="lpErr-city"><legend>Your nearest city ${data.intent === 'drive' ? '' : optional}</legend><div class="lp-chips">${(field('city')?.choices || []).map(c => chip('radio', 'city', c.value, data.city === c.value)).join('')}</div>${error('city')}</fieldset>`;
