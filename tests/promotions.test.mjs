@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {feature, promotions, fill, versionsOf, startVersion, chargeDays, check, phoneNumber, requestValues, linkBanners, stage} from '../dist/promo-core.mjs';
+import {reasons, feature, promotions, fill, versionsOf, startVersion, chargeDays, check, phoneNumber, requestValues, linkBanners, stage} from '../dist/promo-core.mjs';
 
 const read = f => readFileSync(f, 'utf8');
 const seed = JSON.parse(read('data-imports/promotions-2026-12-24.json'));
@@ -113,4 +113,18 @@ test('Landing pages use the site’s own buttons and never resize them', () => {
   const page = read('dist/promo-page.mjs'), css = read('dist/promo.css');
   assert.equal([...page.matchAll(/class="[^"]*lp-btn/g)].length, [...page.matchAll(/class="button [^"]*action-button lp-btn/g)].length);
   assert.doesNotMatch(css, /lp-btn[^{}]*\{[^}]*(min-height|padding|border-radius|background)/);
+});
+
+test('Trust points: standard reasons fit the car, and ratings and reviews show only when filled in', () => {
+  const raval = list.find(x => x.id === 'cupra-raval');
+  assert.equal(raval.rating, undefined);
+  assert.deepEqual(raval.reviews, []);
+  assert.match(reasons(raval, true)[0].title, /CUPRA/);
+  assert.match(reasons(raval, true)[3].title, /charging/);
+  assert.doesNotMatch(reasons(raval, false)[3].title, /charging/);
+  const filled = promotions([{...seed.items[0], rating: '4.7 | 25 Google reviews | https://example.com', reviews: 'Great | Maria | Nicosia', whyUnicars: 'One | Two'}], '2026-12-24')[0];
+  assert.equal(filled.rating.score, '4.7');
+  assert.equal(filled.reviews[0].name, 'Maria');
+  assert.equal(reasons(filled, true).length, 1);
+  assert.equal(promotions([{...seed.items[0], rating: 'great | x'}], '2026-12-24')[0].rating, undefined);
 });

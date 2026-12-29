@@ -2,7 +2,7 @@
 // versions, prices and figures come from Car Versions.
 import {range} from './car-data.mjs';
 import {loadPromotions} from './promo-data.mjs';
-import {fill, euro, versionsOf, startVersion, chargeDays, check, requestValues, priorities} from './promo-core.mjs';
+import {fill, euro, versionsOf, startVersion, chargeDays, check, requestValues, priorities, reasons} from './promo-core.mjs';
 import {createFormStore, FORM_ERROR} from './js/wix/form-store.js';
 
 const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -42,7 +42,7 @@ const img = (src, alt, {sizes = '100vw', eager = false} = {}) => src ? `<img src
 // Every button that opens the request form. data-lp-ask says what the visitor wants.
 const ask = (intent, label, cls, from) => `<button type="button" class="button ${cls} action-button lp-btn" data-lp-ask="${intent}" data-lp-from="${from}" aria-haspopup="dialog"><span>${label}</span><span class="action-icon">${arrow}</span></button>`;
 const book = from => ask('drive', 'Book a test drive', 'primary', from), quote = from => ask('price', 'Get price and finance', 'secondary', from);
-const helpMe = from => `<p class="lp-help">Not sure what you need? <button type="button" data-lp-ask="help" data-lp-from="${from}" aria-haspopup="dialog">We’ll help you choose</button></p>`;
+const helpMe = from => `<p class="lp-help">${from === 'hero' ? 'No obligation to buy. ' : ''}Not sure what you need? <button type="button" data-lp-ask="help" data-lp-from="${from}" aria-haspopup="dialog">We’ll help you choose</button></p>`;
 const tel = number => 'tel:+357' + number.replace(/\D/g, '');
 const track = (event, promo, detail = {}) => window.dataLayer?.push({event, promotion: promo.id, ...detail});
 
@@ -61,23 +61,28 @@ function rangeMarkup(v, km) {
   return `<p>In the ${e(v.name)}, about every</p><p class="num" style="color:#fff">${days}<small>${days === 1 ? 'day' : 'days'}</small></p><ul class="lp-days" aria-hidden="true">${'<li></li>'.repeat(days)}</ul><p>Based on the official WLTP range of up to ${v.range} km. Your range depends on speed, load, climate control and driving style.</p>`;
 }
 
-function page(p, versions, v, km) {
+// Proof in the first screen: the cover on this car, and how long Unicars has been here.
+const trustRow = p => `<ul class="lp-trust">${[...p.cover.slice(0, 3), {big: '80 years', title: 'In Cyprus'}].map(c => `<li>${KIT[/battery/i.test(c.title) ? 'charge' : /roadside/i.test(c.title) ? 'phone' : /cyprus/i.test(c.title) ? 'pin' : 'shield']}<span><b>${e(c.big)}</b>${e(c.title)}</span></li>`).join('')}</ul>`;
+const score = p => p.rating ? `<p class="lp-score"><b>${e(p.rating.score)}</b><span>out of 5, ${p.rating.link ? `<a href="${e(p.rating.link)}" target="_blank" rel="noopener">${e(p.rating.source)}</a>` : e(p.rating.source)}</span></p>` : '';
+function page(p, versions, v, km, electric) {
   const back = `background:${p.colour}`;
   const long = p.title.length > 22;
   return `<section class="lp-hero${long ? ' is-long' : ''}" style="${back};--tone:${p.colour};--focus:${p.hero.focus}%"><div class="lp-hero-photo">${img(p.hero.src, p.hero.alt, {sizes: '(max-width:1100px) 100vw, 75vw', eager: true})}</div><div class="lp-wrap">
-<div class="lp-copy"><p class="lp-from">${brandMark(p)}<span>${e(p.availability || `${p.launch ? 'New from' : 'Offer from'} ${p.brand}`)}</span></p><h1>${e(p.title)}</h1><p class="lp-intro">${e(p.intro)}</p>${p.price ? `<p class="lp-price"><strong class="num">${e(bare(p.price))}</strong><span>${e(sentence(p.conditions))}</span></p>` : ''}
-<div class="lp-act">${book('hero')}${quote('hero')}</div>${helpMe('hero')}</div></div></section>
+<div class="lp-copy"><p class="lp-from">${brandMark(p)}<span>${e(p.availability || `Authorised ${p.brand} importer in Cyprus`)}</span></p><h1>${e(p.title)}</h1><p class="lp-intro">${e(p.intro)}</p>${p.price ? `<p class="lp-price"><strong class="num">${e(bare(p.price))}</strong><span>${e(sentence(p.conditions))}</span></p>` : ''}
+<div class="lp-act">${book('hero')}${quote('hero')}</div>${helpMe('hero')}${score(p)}</div></div>${trustRow(p)}</section>
 ${versions.length ? `<section class="lp-pick"><div class="lp-wrap"><div class="lp-pick-head"><h2>${e(p.choose.title || p.title)}</h2>${p.choose.text ? `<p class="lp-lead">${e(p.choose.text)}</p>` : ''}</div>
 <div class="lp-floor" data-lp-stage>${stageMarkup(p, v)}</div>
 ${versions.length > 1 ? `<div class="lp-steps"><p data-lp-count role="status"></p><div><button type="button" data-lp-step="-1" aria-label="Previous version">${arrowBack}</button><button type="button" data-lp-step="1" aria-label="Next version">${arrow}</button></div></div>` : ''}</div>
 <fieldset class="lp-versions" aria-label="Choose a version"><div data-lp-cards>${versionCards(versions, v)}</div></fieldset>
 <div class="lp-wrap"><div class="lp-pick-cta">${book('versions')}${helpMe('versions')}</div>${p.choose.note ? `<p class="lp-note">${e(p.choose.note)}</p>` : ''}</div></section>`
 : `<section class="lp-pack">${img(p.packageImage, p.packageAlt, {sizes: '(max-width:1100px) 100vw, 60vw'})}<div><h2>${e(p.choose.title || p.title)}</h2>${p.choose.text ? `<p class="lp-lead">${e(p.choose.text)}</p>` : ''}${p.price ? `<p class="lp-price"><strong class="num">${e(bare(p.price))}</strong><span>${e(sentence(p.conditions))}</span></p>` : ''}<dl class="lp-figs">${figures(p.figures)}</dl><div class="lp-pick-cta">${book('versions')}${quote('versions')}</div>${p.choose.note ? `<p class="lp-note">${e(p.choose.note)}</p>` : ''}</div></section>`}
+<section class="lp-cover"><div class="lp-wrap">${p.cover.length ? `<h2>Looked after, long after you collect the keys.</h2><dl>${p.cover.map(c => `<div><dt class="num">${e(c.big)}</dt><dd><b>${e(c.title)}</b>${e(c.text)}</dd></div>`).join('')}</dl>` : ''}
+<h3>Why buy from Unicars</h3><ul class="lp-why">${reasons(p, electric).map(x => `<li><i aria-hidden="true">${KIT[x.icon]}</i><b>${e(x.title)}</b><p>${e(x.text)}</p></li>`).join('')}</ul>
+${p.reviews.length ? `<h3>What our customers say</h3>${score(p)}<div class="lp-reviews">${p.reviews.map(x => `<figure><blockquote>${e(x.quote)}</blockquote><figcaption><b>${e(x.name)}</b>${e(x.detail)}</figcaption></figure>`).join('')}</div>` : ''}</div></section>
 ${p.stories.length ? p.stories.some(s => s.src) ? `<div class="lp-chapters" style="${back};--tone:${p.colour}">${p.stories.map(s => `<section class="lp-chapter">${img(s.src || p.hero.src, s.alt || s.title)}<div class="lp-wrap"><h2>${e(s.title)}</h2><p>${e(s.text)}</p></div></section>`).join('')}</div>` : `<div class="lp-says" style="${back}"><div class="lp-wrap">${p.stories.map(s => `<section><h2>${e(s.title)}</h2><p>${e(s.text)}</p></section>`).join('')}</div></div>` : ''}
 ${p.kit.length ? `<section class="lp-kit${p.kitPhoto.src ? ' has-photo' : ''}"><div class="lp-kit-top" ${p.kitPhoto.src ? `style="${back};--tone:${p.colour}"` : ''}>${img(p.kitPhoto.src, p.kitPhoto.alt, {})}<h2 class="lp-wrap">${e(p.kitTitle)}</h2></div><div class="lp-wrap"><ul>${p.kit.map(k => `<li><i aria-hidden="true">${KIT[k.icon]}</i><div><b>${e(k.name)}</b>${k.detail ? `<span>${e(k.detail)}</span>` : ''}</div></li>`).join('')}</ul>${p.kitPhoto.src ? '<p class="lp-note">The picture may show optional equipment.</p>' : ''}</div></section>` : ''}
 ${p.showRange && v?.range ? `<section class="lp-range" style="${back}"><div class="lp-wrap"><div><h2>How often would you charge?</h2><p>Set your daily drive and see how long one full charge lasts.</p><div class="lp-slider"><label for="lpKm"><span>Your daily drive</span><output for="lpKm" data-lp-km>${km} km</output></label><input id="lpKm" type="range" min="10" max="150" step="5" value="${km}"></div></div><div class="lp-answer" data-lp-range aria-live="polite">${rangeMarkup(v, km)}</div></div></section>` : ''}
 ${p.gallery.length > 1 ? `<section class="lp-gallery"><div class="lp-wrap"><h2>Take a closer look.</h2><div><button type="button" data-lp-slide="-1" aria-label="Previous photos">${arrowBack}</button><button type="button" data-lp-slide="1" aria-label="More photos">${arrow}</button></div></div><ul data-lp-strip tabindex="0" aria-label="Photos of the ${e(p.name)}">${p.gallery.map(x => `<li>${img(x.src, x.alt, {sizes: '(max-width:760px) 86vw, 900px'})}</li>`).join('')}</ul></section>` : ''}
-${p.cover.length ? `<section class="lp-cover"><div class="lp-wrap"><h2>Looked after, long after you collect the keys.</h2><dl>${p.cover.map(c => `<div><dt class="num">${e(c.big)}</dt><dd><b>${e(c.title)}</b>${e(c.text)}</dd></div>`).join('')}</dl></div></section>` : ''}
 ${p.faqs.length ? `<section class="lp-faq"><div class="lp-wrap"><h2>Before you book</h2><div>${[{q: 'What happens after I send a request?', a: 'An advisor calls you to agree a day and time and answers your first questions. You drive the car, talk through price and finance, then decide in your own time.'}, ...p.faqs].map((q, i) => `<details ${i ? '' : 'open'}><summary>${e(q.q)}${svg('<path d="M12 5v14M5 12h14"/>')}</summary><p>${e(q.a)}</p></details>`).join('')}</div></div></section>` : ''}
 <section class="lp-end" style="${back};--tone:${p.colour}">${img(p.closing.src || p.hero.src, p.closing.alt)}<div class="lp-wrap"><div><h2>${e(p.closing.title)}</h2><p>${e(p.closing.text)}</p><div class="lp-act">${book('end')}${quote('end')}</div></div>${p.showroom.length ? `<p class="lp-visit">${p.showroom.map((x, i) => i ? e(x) : `<b>${e(x)}</b>`).join('<br>')}<br><a class="lp-tel" href="${tel(p.phone)}">${phoneIcon}Call ${e(p.phone)}</a></p>` : ''}</div></section>
 ${p.legal ? `<p class="lp-wrap lp-legal">${e(p.legal)}</p>` : ''}
@@ -99,10 +104,11 @@ export async function mountPromo(root, id) {
   const p = fill(promo, model?.price), versions = versionsOf(promo, model);
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let current = versions[startVersion(promo, versions)], km = 40;
+  const electric = model?.versions.some(x => x.powertrain === 'electric');
   document.title = p.title + ' | Unicars';
-  root.innerHTML = page(p, versions, current, km);
+  root.innerHTML = page(p, versions, current, km, electric);
   const $ = name => root.querySelector(`[data-lp-${name}]`);
-  const form = requestForm(root, $('dialog'), p, versions, model?.versions.some(x => x.powertrain === 'electric'));
+  const form = requestForm(root, $('dialog'), p, versions, electric);
   root.addEventListener('click', event => {
     const step = event.target.closest('[data-lp-step]');
     if (step) return choose(versions.indexOf(current) + Number(step.dataset.lpStep));
@@ -192,7 +198,7 @@ function requestForm(root, dialog, p, versions, electric) {
     } else if (step === 1) {
       box.innerHTML = `${head(say().sub)}<form class="lp-f" novalidate>${data.intent === 'help' ? matters() : data.intent === 'price' ? which() + cities() : cities() + which()}<button class="button primary action-button lp-btn" type="submit"><span>Continue</span><span class="action-icon">${arrow}</span></button></form>`;
     } else {
-      box.innerHTML = `${head('We’ll only use your details to answer this request.')}<form class="lp-f" novalidate>${input('name', 'Your name', 'type="text" autocomplete="name"')}<div class="lp-two">${input('phone', data.intent === 'price' ? `Phone ${optional}` : 'Phone', 'type="tel" inputmode="tel" autocomplete="tel"')}${input('email', 'Email address', 'type="email" inputmode="email" autocomplete="email"')}</div><div><label class="lp-ok"><input type="checkbox" name="consent" aria-describedby="lpErr-consent" ${data.consent ? 'checked' : ''}><span>${e(field('consent')?.label || 'I agree to be contacted about this enquiry.')}</span></label><a class="lp-policy" href="https://www.unicars.com/en/privacy.php" target="_blank" rel="noopener">Privacy policy</a>${error('consent')}</div>${error('form')}<div class="lp-send"><button class="lp-back" type="button">Back</button><button class="button primary action-button lp-btn" type="submit" ${busy ? 'disabled' : ''}><span>${busy ? 'Sending…' : say().send}</span><span class="action-icon">${arrow}</span></button></div><p class="lp-calm">No obligation to buy.</p></form>`;
+      box.innerHTML = `${head('We’ll only use your details to answer this request.')}<form class="lp-f" novalidate>${input('name', 'Your name', 'type="text" autocomplete="name"')}<div class="lp-two">${input('phone', data.intent === 'price' ? `Phone ${optional}` : 'Phone', 'type="tel" inputmode="tel" autocomplete="tel"')}${input('email', 'Email address', 'type="email" inputmode="email" autocomplete="email"')}</div><div><label class="lp-ok"><input type="checkbox" name="consent" aria-describedby="lpErr-consent" ${data.consent ? 'checked' : ''}><span>${e(field('consent')?.label || 'I agree to be contacted about this enquiry.')}</span></label><a class="lp-policy" href="https://www.unicars.com/en/privacy.php" target="_blank" rel="noopener">Privacy policy</a>${error('consent')}</div>${error('form')}<div class="lp-send"><button class="lp-back" type="button">Back</button><button class="button primary action-button lp-btn" type="submit" ${busy ? 'disabled' : ''}><span>${busy ? 'Sending…' : say().send}</span><span class="action-icon">${arrow}</span></button></div><p class="lp-calm">No obligation to buy. Unicars is the authorised ${e(p.brand)} importer in Cyprus.</p></form>`;
     }
     if (focus) { box.querySelector(focus)?.focus({preventScroll: true}); box.scrollTop = dialog.scrollTop = 0; }
   }

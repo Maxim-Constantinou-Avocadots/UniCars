@@ -47,10 +47,23 @@ export function promotion(data, now) {
     kitTitle: text(data.equipmentTitle) || 'Standard equipment', kit: lines(data.equipment).map(feature), kitPhoto: {src: mediaUrl(data.equipmentImage), alt: text(data.equipmentAlt)},
     showRange: data.showRangePlanner === true,
     cover: rows(data.cover).filter(x => x[1]).map(([big, title, detail = '']) => ({big, title, text: detail})),
+    why: rows(data.whyUnicars).filter(x => x[1]).slice(0, 4).map(([title, detail]) => ({title, text: detail})),
+    rating: rows(data.rating).filter(x => x[1] && /^[1-5]([.,]\d)?$/.test(x[0])).map(([score, source, link = '']) => ({score, source, link: /^https:\/\//.test(link) ? link : ''}))[0],
+    reviews: rows(data.reviews).filter(x => x[1]).slice(0, 3).map(([quote, name, detail = '']) => ({quote, name, detail})),
     faqs: rows(data.faqs).filter(x => x[1]).map(([q, a]) => ({q, a})),
     closing: {title: text(data.closingTitle) || 'Take the next step.', text: text(data.closingText), src: mediaUrl(data.closingImage), alt: text(data.closingAlt)},
     showroom: lines(data.showroom), phone: text(data.phone) || '22 204 222', legal: text(data.legal)
   };
+}
+// Why buy from Unicars, when *Why Unicars* is empty. Sources: the site's About, Quality and Servicing pages.
+export function reasons(p, electric) {
+  const list = p.why.length ? p.why : [
+    {title: `Authorised ${p.brand} importer`, text: 'Genuine parts, and staff trained by factory trainers.'},
+    {title: 'Five cities across Cyprus', text: 'Showrooms and workshops in Nicosia, Limassol, Larnaca, Paphos and Paralimni.'},
+    {title: 'ISO 9001 since 2006', text: 'Our quality management is certified to the international standard.'},
+    electric ? {title: 'Our own charging network', text: 'Plus Cyprus’s first high-voltage battery repair centre.'} : {title: 'Two-year guarantee', text: 'On all workshop work and the genuine parts we fit.'}
+  ];
+  return list.map(x => ({...x, icon: [[/charg|battery|electric/i, 'charge'], [/importer|official|authori[sz]ed/i, 'shield'], [/cit(y|ies)|showroom|near/i, 'pin'], [/guarantee|parts|workshop/i, 'gears']].find(([words]) => words.test(x.title))?.[1] || 'tick'}));
 }
 export const promotions = (items, now) => {
   const seen = new Set();
