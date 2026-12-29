@@ -108,3 +108,9 @@ test('The request form checks each step and fills the Wix offer form', () => {
   for (const f of form.fields.filter(f => f.required)) assert.ok(values[hints[f.target].role], f.label);
   for (const f of form.fields.filter(f => f.choices.length)) assert.ok(f.choices.some(c => c.value === values[hints[f.target].role]), f.label);
 });
+
+test('Landing pages use the site’s own buttons and never resize them', () => {
+  const page = read('dist/promo-page.mjs'), css = read('dist/promo.css');
+  assert.equal([...page.matchAll(/class="[^"]*lp-btn/g)].length, [...page.matchAll(/class="button [^"]*action-button lp-btn/g)].length);
+  assert.doesNotMatch(css, /lp-btn[^{}]*\{[^}]*(min-height|padding|border-radius|background)/);
+});

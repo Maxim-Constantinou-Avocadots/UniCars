@@ -40,8 +40,8 @@ export function photo(src, width) {
 }
 const img = (src, alt, {sizes = '100vw', eager = false} = {}) => src ? `<img src="${e(photo(src, 1600))}" srcset="${[700, 1100, 1600, 2200, 2800].map(w => `${e(photo(src, w))} ${w}w`).join(',')}" sizes="${sizes}" alt="${e(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">` : '';
 // Every button that opens the request form. data-lp-ask says what the visitor wants.
-const ask = (intent, label, cls, from) => `<button type="button" class="lp-btn ${cls}" data-lp-ask="${intent}" data-lp-from="${from}" aria-haspopup="dialog"><span>${label}</span><i aria-hidden="true">${arrow}</i></button>`;
-const book = from => ask('drive', 'Book a test drive', 'is-blue', from), quote = from => ask('price', 'Get price and finance', 'is-white', from);
+const ask = (intent, label, cls, from) => `<button type="button" class="button ${cls} action-button lp-btn" data-lp-ask="${intent}" data-lp-from="${from}" aria-haspopup="dialog"><span>${label}</span><span class="action-icon">${arrow}</span></button>`;
+const book = from => ask('drive', 'Book a test drive', 'primary', from), quote = from => ask('price', 'Get price and finance', 'secondary', from);
 const helpMe = from => `<p class="lp-help">Not sure what you need? <button type="button" data-lp-ask="help" data-lp-from="${from}" aria-haspopup="dialog">We’ll help you choose</button></p>`;
 const tel = number => 'tel:+357' + number.replace(/\D/g, '');
 const track = (event, promo, detail = {}) => window.dataLayer?.push({event, promotion: promo.id, ...detail});
@@ -79,7 +79,7 @@ ${p.legal ? `<p class="lp-wrap lp-legal">${e(p.legal)}</p>` : ''}
 }
 
 function closed(root) {
-  root.innerHTML = `<div class="lp-wrap lp-state"><h1 style="font-size:clamp(38px,5cqw,64px);line-height:1.04">This promotion isn’t running.</h1><p>See what’s new and on offer from every Unicars brand.</p><a class="lp-btn is-blue" href="#offers"><span>See launches &amp; offers</span><i aria-hidden="true">${arrow}</i></a></div>`;
+  root.innerHTML = `<div class="lp-wrap lp-state"><h1 style="font-size:clamp(38px,5cqw,64px);line-height:1.04">This promotion isn’t running.</h1><p>See what’s new and on offer from every Unicars brand.</p><a class="button primary action-button lp-btn" href="#offers"><span>See launches &amp; offers</span><span class="action-icon">${arrow}</span></a></div>`;
 }
 
 export async function mountPromo(root, id) {
@@ -154,11 +154,11 @@ function requestForm(root, dialog, p, versions, electric) {
   function draw(focus) {
     drawSide();
     if (step === 3) {
-      box.innerHTML = `<div class="lp-done" role="status"><i aria-hidden="true">${tick}</i><h2 id="lpTitle" tabindex="-1">Thank you, ${e(data.name.trim().split(/\s+/)[0])}.</h2><p>${say().done}</p><button class="lp-btn is-blue" type="button" data-lp-close><span>Back to the page</span><i aria-hidden="true">${arrow}</i></button></div>`;
+      box.innerHTML = `<div class="lp-done" role="status"><i aria-hidden="true">${tick}</i><h2 id="lpTitle" tabindex="-1">Thank you, ${e(data.name.trim().split(/\s+/)[0])}.</h2><p>${say().done}</p><button class="button primary action-button lp-btn" type="button" data-lp-close><span>Back to the page</span><span class="action-icon">${arrow}</span></button></div>`;
     } else if (step === 1) {
-      box.innerHTML = `${head(say().sub)}<form class="lp-f" novalidate>${data.intent === 'help' ? matters() : data.intent === 'price' ? which() + cities() : cities() + which()}<button class="lp-btn is-blue" type="submit"><span>Continue</span><i aria-hidden="true">${arrow}</i></button></form>`;
+      box.innerHTML = `${head(say().sub)}<form class="lp-f" novalidate>${data.intent === 'help' ? matters() : data.intent === 'price' ? which() + cities() : cities() + which()}<button class="button primary action-button lp-btn" type="submit"><span>Continue</span><span class="action-icon">${arrow}</span></button></form>`;
     } else {
-      box.innerHTML = `${head('We’ll only use your details to answer this request.')}<form class="lp-f" novalidate>${input('name', 'Your name', 'type="text" autocomplete="name"')}<div class="lp-two">${input('phone', data.intent === 'price' ? `Phone ${optional}` : 'Phone', 'type="tel" inputmode="tel" autocomplete="tel"')}${input('email', 'Email address', 'type="email" inputmode="email" autocomplete="email"')}</div><div><label class="lp-ok"><input type="checkbox" name="consent" aria-describedby="lpErr-consent" ${data.consent ? 'checked' : ''}><span>${e(field('consent')?.label || 'I agree to be contacted about this enquiry.')}</span></label><a class="lp-policy" href="https://www.unicars.com/en/privacy.php" target="_blank" rel="noopener">Privacy policy</a>${error('consent')}</div>${error('form')}<div class="lp-send"><button class="lp-back" type="button">Back</button><button class="lp-btn is-blue" type="submit" ${busy ? 'disabled' : ''}><span>${busy ? 'Sending…' : say().send}</span><i aria-hidden="true">${arrow}</i></button></div><p class="lp-calm">No obligation to buy.</p></form>`;
+      box.innerHTML = `${head('We’ll only use your details to answer this request.')}<form class="lp-f" novalidate>${input('name', 'Your name', 'type="text" autocomplete="name"')}<div class="lp-two">${input('phone', data.intent === 'price' ? `Phone ${optional}` : 'Phone', 'type="tel" inputmode="tel" autocomplete="tel"')}${input('email', 'Email address', 'type="email" inputmode="email" autocomplete="email"')}</div><div><label class="lp-ok"><input type="checkbox" name="consent" aria-describedby="lpErr-consent" ${data.consent ? 'checked' : ''}><span>${e(field('consent')?.label || 'I agree to be contacted about this enquiry.')}</span></label><a class="lp-policy" href="https://www.unicars.com/en/privacy.php" target="_blank" rel="noopener">Privacy policy</a>${error('consent')}</div>${error('form')}<div class="lp-send"><button class="lp-back" type="button">Back</button><button class="button primary action-button lp-btn" type="submit" ${busy ? 'disabled' : ''}><span>${busy ? 'Sending…' : say().send}</span><span class="action-icon">${arrow}</span></button></div><p class="lp-calm">No obligation to buy.</p></form>`;
     }
     if (focus) { box.querySelector(focus)?.focus({preventScroll: true}); box.scrollTop = dialog.scrollTop = 0; }
   }
@@ -212,7 +212,7 @@ function requestForm(root, dialog, p, versions, electric) {
       store.start();
     } catch { shown = 'failed'; fail(); }
   })();
-  function fail() { drawSide(); box.innerHTML = `<h2 id="lpTitle" tabindex="-1">${e(say().title)}</h2><p class="lp-form-sub">The form didn’t load. Call us and we’ll arrange it.</p><a class="lp-btn is-blue" style="margin-top:22px" href="${tel(p.phone)}"><span>Call ${e(p.phone)}</span><i aria-hidden="true">${phoneIcon}</i></a>`; }
+  function fail() { drawSide(); box.innerHTML = `<h2 id="lpTitle" tabindex="-1">${e(say().title)}</h2><p class="lp-form-sub">The form didn’t load. Call us and we’ll arrange it.</p><a class="button primary action-button lp-btn" style="margin-top:22px" href="${tel(p.phone)}"><span>Call ${e(p.phone)}</span><span class="action-icon">${phoneIcon}</span></a>`; }
   return {
     open(intent, chosen) {
       if (busy) return dialog.showModal();
