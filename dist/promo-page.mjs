@@ -39,10 +39,10 @@ export function photo(src, width, quality = 85) {
   return `${src}/v1/fit/w_${width},h_${width},q_${quality},enc_auto/photo.${/\.png$/i.test(src) ? 'png' : 'jpg'}`;
 }
 const img = (src, alt, {sizes = '100vw', eager = false} = {}) => src ? `<img src="${e(photo(src, 1600, eager ? 92 : 85))}" srcset="${[700, 1100, 1600, 2200, 2800].map(w => `${e(photo(src, w, eager ? 92 : 85))} ${w}w`).join(',')}" sizes="${sizes}" alt="${e(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">` : '';
-// Every button that opens the request form. data-lp-ask says what the visitor wants.
-const ask = (intent, label, cls, from) => `<button type="button" class="button ${cls} action-button lp-btn" data-lp-ask="${intent}" data-lp-from="${from}" aria-haspopup="dialog"><span>${label}</span><span class="action-icon">${arrow}</span></button>`;
+// Every button leads to the request form at the end of the page. data-lp-ask says what the visitor wants, and the form opens on it.
+const ask = (intent, label, cls, from) => `<button type="button" class="button ${cls} action-button lp-btn" data-lp-ask="${intent}" data-lp-from="${from}"><span>${label}</span><span class="action-icon">${arrow}</span></button>`;
 const book = from => ask('drive', 'Book a test drive', 'primary', from), quote = from => ask('price', 'Get price and finance', 'secondary', from);
-const helpMe = from => `<p class="lp-help">${from === 'hero' ? 'No obligation to buy. ' : ''}Not sure what you need? <button type="button" data-lp-ask="help" data-lp-from="${from}" aria-haspopup="dialog">We’ll help you choose</button></p>`;
+const helpMe = from => `<p class="lp-help">${from === 'hero' ? 'No obligation to buy. ' : ''}Not sure what you need? <button type="button" data-lp-ask="help" data-lp-from="${from}">We’ll help you choose</button></p>`;
 const tel = number => 'tel:+357' + number.replace(/\D/g, '');
 const track = (event, promo, detail = {}) => window.dataLayer?.push({event, promotion: promo.id, ...detail});
 
@@ -95,10 +95,9 @@ ${p.kit.length ? `<section class="lp-kit${p.kitPhoto.src ? ' has-photo' : ''}"><
 ${p.showRange && v?.range ? `<section class="lp-range" style="${back}"><div class="lp-wrap"><div><h2>How often would you charge?</h2><p>Set your daily drive and see how long one full charge lasts.</p><div class="lp-slider"><label for="lpKm"><span>Your daily drive</span><output for="lpKm" data-lp-km>${km} km</output></label><input id="lpKm" type="range" min="10" max="150" step="5" value="${km}"></div></div><div class="lp-answer" data-lp-range aria-live="polite">${rangeMarkup(v, km)}</div></div></section>` : ''}
 ${p.gallery.length > 1 ? `<section class="lp-gallery"><div class="lp-wrap"><h2>Take a closer look.</h2><div><button type="button" data-lp-slide="-1" aria-label="Previous photos">${arrowBack}</button><button type="button" data-lp-slide="1" aria-label="More photos">${arrow}</button></div></div><ul data-lp-strip tabindex="0" aria-label="Photos of the ${e(p.name)}">${p.gallery.map(x => `<li>${img(x.src, x.alt, {sizes: '(max-width:760px) 86vw, 900px'})}</li>`).join('')}</ul></section>` : ''}
 ${p.faqs.length ? questions(p) : ''}
-<section class="lp-end" data-lp-request style="${back};--tone:${p.colour}">${img(p.closing.src || p.hero.src, p.closing.alt)}<div class="lp-wrap"><div class="lp-end-copy"><h2>${e(p.closing.title)}</h2><p>${e(p.closing.text)}</p>${p.showroom.length ? `<p class="lp-visit">${p.showroom.map((x, i) => i ? e(x) : `<b>${e(x)}</b>`).join('<br>')}<br><a class="lp-tel" href="${tel(p.phone)}">${phoneIcon}Call ${e(p.phone)}</a></p>` : ''}</div><div class="lp-form is-inline" data-lp-inline><p class="lp-wait" role="status">Preparing your form…</p></div></div></section>
+<section class="lp-end" data-lp-request style="${back};--tone:${p.colour}">${img(p.closing.src || p.hero.src, p.closing.alt)}<div class="lp-wrap"><div class="lp-end-copy"><h2>${e(p.closing.title)}</h2><p>${e(p.closing.text)}</p>${p.showroom.length ? `<p class="lp-visit">${p.showroom.map((x, i) => i ? e(x) : `<b>${e(x)}</b>`).join('<br>')}<br><a class="lp-tel" href="${tel(p.phone)}">${phoneIcon}Call ${e(p.phone)}</a></p>` : ''}</div><div class="lp-form" data-lp-inline><p class="lp-wait" role="status">Preparing your form…</p></div></div></section>
 ${p.legal ? `<p class="lp-wrap lp-legal">${e(p.legal)}</p>` : ''}
-<div class="lp-bar" data-lp-bar><span><small>${e(p.name)}</small><b>${e(bare(p.price))}</b></span>${book('bar')}</div>
-<dialog class="lp-dialog" data-lp-dialog aria-labelledby="lpTitle"><button type="button" class="lp-x" data-lp-close aria-label="Close">${cross}</button><div class="lp-side" style="${back};--focus:${p.hero.focus}%"><div class="lp-side-photo">${img(p.hero.src, '', {sizes: '420px'})}</div><div class="lp-side-text" data-lp-side></div></div><div class="lp-form" data-lp-form><p class="lp-wait" role="status">Preparing your form…</p></div></dialog>`;
+<div class="lp-bar" data-lp-bar><span><small>${e(p.name)}</small><b>${e(bare(p.price))}</b></span>${book('bar')}</div>`;
 }
 
 function closed(root) {
@@ -119,8 +118,9 @@ export async function mountPromo(root, id) {
   document.title = p.title + ' | Unicars';
   root.innerHTML = page(p, versions, current, km, electric);
   const $ = name => root.querySelector(`[data-lp-${name}]`);
-  const form = requestForm(root, $('dialog'), p, versions, electric);
-  requestForm(root, null, p, versions, electric, $('inline'));
+  const form = requestForm(root, $('inline'), p, versions, electric, still);
+  // The site header's own "Book a Test Drive" leads here too, while this page is open (see openRequest in app.js).
+  root.lpTest = () => { form.open('drive'); track('promotion_book_click', p, {intent: 'drive', position: 'header'}); };
   root.addEventListener('click', event => {
     const step = event.target.closest('[data-lp-step]');
     if (step) return choose(versions.indexOf(current) + Number(step.dataset.lpStep));
@@ -217,70 +217,48 @@ function scene(box, bar, still) {
   fit(); draw();
 }
 
-// The request form opens over the page: step 1 is what they want, step 2 is how to reach them.
-// With `card`, the same request sits on the page itself, with every field in one step.
-// The answers go to the "Unicars - Offer enquiries" form in Wix, and stay filled in if the visitor closes and comes back.
-function requestForm(root, dialog, p, versions, electric, card) {
-  const box = card || dialog.querySelector('[data-lp-form]'), side = dialog?.querySelector('[data-lp-side]');
-  const id = card ? 'lpCard' : 'lp', from = card ? 'page' : 'popup';
+// The request form on the closing photo. Every button on the page scrolls here with the right choice already made.
+// The answers go to the "Unicars - Offer enquiries" form in Wix.
+function requestForm(root, box, p, versions, electric, still) {
   const data = {intent: 'drive', version: '', city: '', matters: [], name: '', phone: '', email: '', consent: false};
-  let step = 1, err = {}, store, roles = {}, busy = false, shown = '';
+  let sent = false, err = {}, store, roles = {}, busy = false, shown = '';
   const target = role => Object.keys(roles).find(k => roles[k].role === role);
   const field = role => store?.getState().form?.fields.find(f => f.target === target(role));
   const version = () => data.intent === 'help' ? undefined : versions[data.version === '' ? -1 : Number(data.version)];
-  const error = key => `<p class="lp-err" id="${id}Err-${key}" role="alert" ${err[key] ? '' : 'hidden'}>${e(err[key])}</p>`;
+  const error = key => `<p class="lp-err" id="lpErr-${key}" role="alert" ${err[key] ? '' : 'hidden'}>${e(err[key])}</p>`;
   const chip = (type, name, value, on) => `<label class="lp-c"><input type="${type}" name="${name}" value="${e(value)}" ${on ? 'checked' : ''}><span>${e(value)}</span></label>`;
-  const input = (key, label, attrs) => `<label><span class="lab">${label}</span><input class="lp-in" name="${key}" value="${e(data[key])}" aria-describedby="${id}Err-${key}" ${err[key] ? 'aria-invalid="true"' : ''} ${attrs}>${error(key)}</label>`;
+  const input = (key, label, attrs) => `<label><span class="lab">${label}</span><input class="lp-in" name="${key}" value="${e(data[key])}" aria-describedby="lpErr-${key}" ${err[key] ? 'aria-invalid="true"' : ''} ${attrs}>${error(key)}</label>`;
   const optional = '<small>(optional)</small>';
   const WORDS = {
-    drive: {title: p.formTitle, sub: 'Tell us where. We’ll call you to agree a day and time.', send: 'Request my test drive', done: 'We have your request. An advisor will call you to agree a day and time.', name: 'Test drive'},
-    price: {title: 'Get your price and finance options', sub: 'Tell us what you have in mind and we’ll send you the options.', send: 'Send me my options', done: 'We have your request. An advisor will be in touch with your price and finance options.', name: 'Price and finance'},
-    help: {title: 'Let’s find the right one for you', sub: 'Tell us what matters to you. An advisor will call and talk you through it.', send: 'Ask an advisor to call me', done: 'We have your request. An advisor will call to help you choose.', name: 'Help choosing'}
+    drive: {title: p.formTitle, sub: 'Leave your details and we’ll call you to agree a day and time.', send: 'Request my test drive', done: 'We have your request. An advisor will call you to agree a day and time.'},
+    price: {title: 'Get your price and finance options', sub: 'Leave your details and we’ll send you the options.', send: 'Send me my options', done: 'We have your request. An advisor will be in touch with your price and finance options.'},
+    help: {title: 'Let’s find the right one for you', sub: 'Leave your details and an advisor will call to help you choose.', send: 'Ask an advisor to call me', done: 'We have your request. An advisor will call to help you choose.'}
   };
   const say = () => WORDS[data.intent];
-  function drawSide() {
-    if (!side) return;
-    const v = version();
-    side.innerHTML = `<p class="lp-side-kind">${say().name}</p><p class="lp-side-name num">${e(v?.name || p.name)}</p><p class="lp-side-price">${v ? euro(v.price) : e(bare(p.price))}</p>${p.points.length ? `<ul class="lp-side-points">${p.points.map(x => `<li>${tick}<span>${e(x)}</span></li>`).join('')}</ul>` : ''}<p class="lp-side-tel">Prefer to talk? <a href="${tel(p.phone)}">Call ${e(p.phone)}</a></p>`;
-  }
-  const head = sub => `<div class="lp-prog" role="img" aria-label="Step ${step} of 2"><b class="is-on"></b><b ${step > 1 ? 'class="is-on"' : ''}></b></div><h2 id="lpTitle" tabindex="-1">${e(step === 1 ? say().title : 'How can we reach you?')}</h2><p class="lp-form-sub">${e(sub)}</p>`;
-  const cities = () => `<fieldset aria-describedby="${id}Err-city"><legend>Your nearest city ${data.intent === 'drive' ? '' : optional}</legend><div class="lp-chips">${(field('city')?.choices || []).map(c => chip('radio', 'city', c.value, data.city === c.value)).join('')}</div>${error('city')}</fieldset>`;
   const which = () => versions.length > 1 ? `<label><span class="lab">Which version?</span><span class="lp-select"><select class="lp-in" name="version"><option value="">I’m not sure yet</option>${versions.map((v, i) => `<option value="${i}" ${data.version === String(i) ? 'selected' : ''}>${e(v.name)}, ${euro(v.price)}</option>`).join('')}</select>${svg('<path d="m6 9 6 6 6-6"/>')}</span></label>` : '';
   const matters = () => `<fieldset><legend>What matters most to you? <small>Choose any that apply.</small></legend><div class="lp-chips is-two">${priorities(electric).map(x => chip('checkbox', 'matters', x, data.matters.includes(x))).join('')}</div></fieldset>`;
-  const consent = () => `<div><label class="lp-ok"><input type="checkbox" name="consent" aria-describedby="${id}Err-consent" ${data.consent ? 'checked' : ''}><span>${e(field('consent')?.label || 'I agree to be contacted about this enquiry.')}</span></label><a class="lp-policy" href="https://www.unicars.com/en/privacy.php" target="_blank" rel="noopener">Privacy policy</a>${error('consent')}</div>`;
+  const consent = () => `<div><label class="lp-ok"><input type="checkbox" name="consent" aria-describedby="lpErr-consent" ${data.consent ? 'checked' : ''}><span>${e(field('consent')?.label || 'I agree to be contacted about this enquiry.')}</span></label><a class="lp-policy" href="https://www.unicars.com/en/privacy.php" target="_blank" rel="noopener">Privacy policy</a>${error('consent')}</div>`;
   const person = () => `${input('name', 'Your name', 'type="text" autocomplete="name"')}<div class="lp-two">${input('phone', data.intent === 'price' ? `Phone ${optional}` : 'Phone', 'type="tel" inputmode="tel" autocomplete="tel"')}${input('email', 'Email address', 'type="email" inputmode="email" autocomplete="email"')}</div>`;
-  const cityList = () => `<label><span class="lab">Nearest city ${data.intent === 'drive' ? '' : optional}</span><span class="lp-select"><select class="lp-in" name="city" aria-describedby="${id}Err-city" ${err.city ? 'aria-invalid="true"' : ''}><option value="">Choose a city</option>${(field('city')?.choices || []).map(c => `<option value="${e(c.value)}" ${data.city === c.value ? 'selected' : ''}>${e(c.value)}</option>`).join('')}</select>${svg('<path d="m6 9 6 6 6-6"/>')}</span>${error('city')}</label>`;
+  const cityList = () => `<label><span class="lab">Nearest city ${data.intent === 'drive' ? '' : optional}</span><span class="lp-select"><select class="lp-in" name="city" aria-describedby="lpErr-city" ${err.city ? 'aria-invalid="true"' : ''}><option value="">Choose a city</option>${(field('city')?.choices || []).map(c => `<option value="${e(c.value)}" ${data.city === c.value ? 'selected' : ''}>${e(c.value)}</option>`).join('')}</select>${svg('<path d="m6 9 6 6 6-6"/>')}</span>${error('city')}</label>`;
   const kinds = () => `<fieldset><legend>What would you like?</legend><div class="lp-chips">${[['drive', 'Test drive'], ['price', 'Price and finance'], ['help', 'Help choosing']].map(([value, label]) => `<label class="lp-c"><input type="radio" name="intent" value="${value}" ${data.intent === value ? 'checked' : ''}><span>${label}</span></label>`).join('')}</div></fieldset>`;
   const sendButton = () => `<button class="button primary action-button lp-btn" type="submit" ${busy ? 'disabled' : ''}><span>${busy ? 'Sending…' : say().send}</span><span class="action-icon">${arrow}</span></button>`;
-  function drawCard(focus) {
-    box.innerHTML = step === 3 ? `<div class="lp-done" role="status"><i aria-hidden="true">${tick}</i><h3 tabindex="-1">Thank you, ${e(data.name.trim().split(/\s+/)[0])}.</h3><p>${say().done}</p></div>`
-      : `<h3>${e(say().title)}</h3><p class="lp-form-sub">${{drive: 'Leave your details and we’ll call you to agree a day and time.', price: 'Leave your details and we’ll send you the options.', help: 'Leave your details and an advisor will call to help you choose.'}[data.intent]}</p><form class="lp-f" novalidate>${kinds()}${person()}<div class="${versions.length > 1 && data.intent !== 'help' ? 'lp-two' : ''}">${cityList()}${data.intent === 'help' ? '' : which()}</div>${consent()}${error('form')}${sendButton()}<p class="lp-calm">No obligation to buy.</p></form>`;
-    if (focus) box.querySelector(focus)?.focus({preventScroll: true});
-    if (step === 3) box.scrollIntoView({block: 'center'});
-  }
   function draw(focus) {
-    if (card) return drawCard(focus);
-    drawSide();
-    if (step === 3) {
-      box.innerHTML = `<div class="lp-done" role="status"><i aria-hidden="true">${tick}</i><h2 id="lpTitle" tabindex="-1">Thank you, ${e(data.name.trim().split(/\s+/)[0])}.</h2><p>${say().done}</p><button class="button primary action-button lp-btn" type="button" data-lp-close><span>Back to the page</span><span class="action-icon">${arrow}</span></button></div>`;
-    } else if (step === 1) {
-      box.innerHTML = `${head(say().sub)}<form class="lp-f" novalidate>${data.intent === 'help' ? matters() : data.intent === 'price' ? which() + cities() : cities() + which()}<button class="button primary action-button lp-btn" type="submit"><span>Continue</span><span class="action-icon">${arrow}</span></button></form>`;
-    } else {
-      box.innerHTML = `${head('We’ll only use your details to answer this request.')}<form class="lp-f" novalidate>${person()}${consent()}${error('form')}<div class="lp-send"><button class="lp-back" type="button">Back</button>${sendButton()}</div><p class="lp-calm">No obligation to buy. Unicars is the authorised ${e(p.brand)} importer in Cyprus.</p></form>`;
-    }
-    if (focus) { box.querySelector(focus)?.focus({preventScroll: true}); box.scrollTop = dialog.scrollTop = 0; }
+    box.innerHTML = sent ? `<div class="lp-done" role="status"><i aria-hidden="true">${tick}</i><h3 tabindex="-1">Thank you, ${e(data.name.trim().split(/\s+/)[0])}.</h3><p>${say().done}</p></div>`
+      : `<h3 tabindex="-1">${e(say().title)}</h3><p class="lp-form-sub">${say().sub}</p><form class="lp-f" novalidate>${kinds()}${data.intent === 'help' ? matters() : ''}${person()}<div class="${versions.length > 1 && data.intent !== 'help' ? 'lp-two' : ''}">${cityList()}${data.intent === 'help' ? '' : which()}</div>${consent()}${error('form')}${sendButton()}<p class="lp-calm">No obligation to buy.</p></form>`;
+    if (focus) box.querySelector(focus)?.focus({preventScroll: true});
+    if (sent) box.scrollIntoView({block: 'center'});
   }
-  const showErrors = () => { draw(); const first = (card ? ['name', 'phone', 'email', 'city', 'consent'] : ['city', 'name', 'phone', 'email', 'consent']).find(k => err[k]); if (first) box.querySelector(`[name="${first}"]`)?.focus(); };
+  const showErrors = () => { draw(); const first = ['name', 'phone', 'email', 'city', 'consent'].find(k => err[k]); if (first) box.querySelector(`[name="${first}"]`)?.focus(); };
   async function send() {
     if (busy) return;
     busy = true; err = {}; draw();
-    const values = requestValues(data, p, version(), location.href, versions.length), sent = {};
-    for (const [role, value] of Object.entries(values)) if (field(role)) sent[target(role)] = value;
-    store.setValues({...store.getState().values, ...sent});
+    const values = requestValues({...data, matters: data.intent === 'help' ? data.matters : []}, p, version(), location.href, versions.length), answers = {};
+    for (const [role, value] of Object.entries(values)) if (field(role)) answers[target(role)] = value;
+    store.setValues({...store.getState().values, ...answers});
     const outcome = await store.submit().catch(() => false);
     busy = false;
     if (!root.isConnected) return;
-    if (outcome) { step = 3; track('promotion_request', p, {intent: data.intent, version: version()?.name, position: from}); draw(card ? 'h3' : 'h2'); data.consent = false; return; }
+    if (outcome) { sent = true; track('promotion_request', p, {intent: data.intent, version: version()?.name}); draw('h3'); data.consent = false; return; }
     const errors = store.getState().errors;
     for (const key of ['name', 'phone', 'email', 'consent']) if (errors[target(key)]) err[key] = errors[target(key)];
     if (!Object.keys(err).length) err.form = `Your request wasn’t sent. Please try again, or call ${p.phone}.`;
@@ -288,25 +266,20 @@ function requestForm(root, dialog, p, versions, electric, card) {
   }
   box.addEventListener('submit', event => {
     event.preventDefault();
-    err = card ? {...check(1, data), ...check(2, data)} : check(step, data);
+    err = {...check(1, data), ...check(2, data)};
     if (Object.keys(err).length) return showErrors();
-    if (step === 1 && !card) { step = 2; draw('h2'); track('promotion_form_step2', p, {intent: data.intent}); } else send();
+    send();
   });
   const read = event => {
     const t = event.target;
     if (t.name === 'consent') data.consent = t.checked;
     else if (t.name === 'matters') data.matters = [...box.querySelectorAll('[name=matters]:checked')].map(x => x.value);
-    else if (t.name in data) { data[t.name] = t.value; if (t.name === 'version') drawSide(); if (t.name === 'intent') { if (event.type === 'change') { err = {}; draw('[name=intent]:checked'); } return; } }
+    else if (t.name in data) { data[t.name] = t.value; if (t.name === 'intent') { if (event.type === 'change') { err = {}; draw('[name=intent]:checked'); } return; } }
     else return;
     const key = t.name;
-    if (err[key]) { delete err[key]; const note = document.getElementById(`${id}Err-${key}`); if (note) note.hidden = true; t.removeAttribute('aria-invalid'); }
+    if (err[key]) { delete err[key]; const note = document.getElementById('lpErr-' + key); if (note) note.hidden = true; t.removeAttribute('aria-invalid'); }
   };
   box.addEventListener('input', read); box.addEventListener('change', read);
-  dialog?.addEventListener('click', event => {
-    if (event.target.closest('.lp-back')) { step = 1; err = {}; draw('h2'); }
-    else if (event.target === dialog || event.target.closest('[data-lp-close]')) dialog.close();
-  });
-  dialog?.addEventListener('close', () => { document.documentElement.style.removeProperty('--lp-gap'); });
   (async () => {
     try {
       const config = (await (await fetch('data/wix-forms.json')).json()).campaign;
@@ -314,23 +287,23 @@ function requestForm(root, dialog, p, versions, electric, card) {
       store = createFormStore({formId: config.formId});
       store.subscribe(state => {
         if (shown || !box.isConnected) return;
-        if (state.form && !state.closed) { shown = 'ready'; draw(dialog?.open && 'h2'); }
+        if (state.form && !state.closed) { shown = 'ready'; draw(); }
         else if (state.closed || state.errors[FORM_ERROR]) { shown = 'failed'; fail(); }
       });
       store.start();
     } catch { shown = 'failed'; fail(); }
   })();
-  function fail() { drawSide(); box.innerHTML = `${card ? `<h3>${e(say().title)}</h3>` : `<h2 id="lpTitle" tabindex="-1">${e(say().title)}</h2>`}<p class="lp-form-sub">The form didn’t load. Call us and we’ll arrange it.</p><a class="button primary action-button lp-btn" style="margin-top:22px" href="${tel(p.phone)}"><span>Call ${e(p.phone)}</span><span class="action-icon">${phoneIcon}</span></a>`; }
+  function fail() { box.innerHTML = `<h3 tabindex="-1">${e(say().title)}</h3><p class="lp-form-sub">The form didn’t load. Call us and we’ll arrange it.</p><a class="button primary action-button lp-btn" style="margin-top:22px" href="${tel(p.phone)}"><span>Call ${e(p.phone)}</span><span class="action-icon">${phoneIcon}</span></a>`; }
   return {
     open(intent, chosen) {
-      if (busy) return dialog.showModal();
-      if (step === 3 || intent !== data.intent) step = 1;
-      data.intent = intent; err = {};
-      if (chosen) data.version = String(versions.indexOf(chosen));
-      // Keeps the page still when its scrollbar goes away behind the form.
-      document.documentElement.style.setProperty('--lp-gap', innerWidth - document.documentElement.clientWidth + 'px');
-      dialog.showModal();
-      if (shown === 'ready') draw('h2'); else if (shown === 'failed') fail(); else drawSide();
+      if (!busy) {
+        data.intent = intent; err = {}; sent = false;
+        if (chosen) data.version = String(versions.indexOf(chosen));
+        if (shown === 'ready') draw(); else if (shown === 'failed') fail();
+      }
+      box.scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'start'});
+      // With a mouse the visitor can type straight away. On a phone the keyboard would cover the form, so only the title takes focus.
+      (matchMedia('(hover:hover) and (pointer:fine)').matches && box.querySelector('[name=name]') || box.querySelector('h3'))?.focus({preventScroll: true});
     }
   };
 }

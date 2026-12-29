@@ -18,7 +18,7 @@ The page address is `/#promo-` plus *Page address*, for example `/#promo-cupra-r
 ## Add a promotion
 
 1. Duplicate a record, or start a new one. Fill in Title, Brand, Short name, Model key and Page address.
-2. Fill in Intro, Price text, Price conditions, Main photo, Background colour, Phone and Legal text. The *Main photo* runs off the right edge of the screen and fades into *Background colour*, so pick a dark colour from the photo itself. Use a photo at least 2200 px wide with no lettering on it, or it looks blurry on large screens. *Hero points* (up to four, about the car or the offer, never about the company) show as tags above the hero buttons and in the request form. If the car is cut off in the main photo, change *Photo focus*: 0 is the left edge of the photo, 100 the right.
+2. Fill in Intro, Price text, Price conditions, Main photo, Background colour, Phone and Legal text. The *Main photo* runs off the right edge of the screen and fades into *Background colour*, so pick a dark colour from the photo itself. Use a photo at least 2200 px wide with no lettering on it, or it looks blurry on large screens. *Hero points* (up to four, about the car or the offer, never about the company) show as tags above the hero buttons. If the car is cut off in the main photo, change *Photo focus*: 0 is the left edge of the photo, 100 the right.
 3. For a model with several versions, tick *Show versions*. Names, photos, figures and prices come from Car Versions. Fill in *Package photo* as well to show one photo for every version; a car cut out on white works best. For one package at one price, leave it unticked and use *Package photo* and *Package figures*.
 4. Tick *Show on website*.
 
@@ -32,7 +32,7 @@ Only use *Availability message* when it is true, and leave prices and small prin
 
 ## Requests
 
-The hero has two buttons, *Book a test drive* and *Get price and finance*, and a *We’ll help you choose* link for visitors who aren’t sure. Each opens the request form over the page, in two short steps. Nobody has to know the version: “I’m not sure yet” is the starting answer. The same request form also sits on the page, on the *Closing photo*, with every field in one step.
+The hero has two buttons, *Book a test drive* and *Get price and finance*, and a *We’ll help you choose* link for visitors who aren’t sure. Every button on the page, and the header’s *Book a Test Drive*, scrolls to the one request form on the *Closing photo* with the right choice already made. A version chosen in the version list is filled in too. Nobody has to know the version: “I’m not sure yet” is the starting answer.
 
 Requests go to **Unicars - Offer enquiries** in Wix Forms, and each one also creates or updates a contact. *Your message* says when someone wants price and finance options, wants help choosing, what matters most to them, or hasn’t picked a version. *Offer* holds the promotion, the chosen version and its price. *Page or vehicle* holds the full page address, including campaign tags such as `?utm_source=…`, which go before the `#`: `https://…/?utm_source=facebook#promo-cupra-raval`. A test-drive request needs a phone number; it is a request, not a confirmed appointment.
 
@@ -44,5 +44,5 @@ Requests go to **Unicars - Offer enquiries** in Wix Forms, and each one also cre
 - Trust points: the tags above the hero buttons come only from *Hero points*. *Why Unicars* replaces the four standard reasons. *Customer rating* and *Customer reviews* show only when filled in. Use only real, current reviews that the customer agreed to.
 - The header and footer are the site’s global ones. Never replace, shorten or hide them on a landing page.
 - `dist/home.js`: `uniConnectPromotions` links the banner; `campaignHref` picks landing page or model page.
-- Events go to `window.dataLayer` when a tag manager is present: `promotion_book_click`, `promotion_version`, `promotion_form_step2`, `promotion_request`.
+- Events go to `window.dataLayer` when a tag manager is present: `promotion_book_click`, `promotion_version`, `promotion_request`.
 - `data-imports/promotions-2026-12-24.json` holds the collection's fields and first two records. The CMS is the source of truth.

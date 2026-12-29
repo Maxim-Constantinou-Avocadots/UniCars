@@ -154,3 +154,12 @@ test('Hero tags hold only what the CMS says about the offer, and the page has it
   assert.equal(found.length, 6);
   for (const points of found) { assert.equal(points.split('\\n').length, 4); assert.doesNotMatch(points, /cyprus|unicars|importer/i); }
 });
+
+test('There is one request form: buttons lead to it, and nothing opens over the page', () => {
+  const read = name => readFileSync(new URL('../dist/' + name, import.meta.url), 'utf8');
+  const source = read('promo-page.mjs');
+  assert.doesNotMatch(source, /<dialog|showModal|aria-haspopup/);
+  assert.equal(source.match(/requestForm\(root/g).length, 2);
+  assert.match(source, /root\.lpTest = /);
+  assert.match(read('app.js'), /getElementById\('promoRoot'\)\?\.lpTest/);
+});
