@@ -241,7 +241,7 @@ html:has(.lp-dialog[open]) body{padding-right:var(--lp-gap,0)}
 .lp-faq .lp-wrap{padding-block:80px}
 .lp-qa{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;margin-top:36px}
 .lp-qs{display:grid;gap:10px}
-.lp-faq details{display:grid;border-radius:20px;background:var(--paper);transition:background-color .2s}
+.lp-faq details{display:grid;grid-template-rows:1fr auto;border-radius:20px;background:var(--paper);transition:background-color .2s}
 .lp-faq details:not([open]):hover{background:var(--soft)}
 .lp-faq summary{display:flex;align-items:center;gap:16px;min-height:72px;padding:12px 20px 12px 12px;border-radius:20px;font-size:18px;font-weight:500;line-height:1.35;cursor:pointer;list-style:none}
 .lp-faq summary::-webkit-details-marker{display:none}
