@@ -27,7 +27,7 @@ body.is-promo>:is(.legacy-rail,.mobile-action){display:none!important}
 
 /* Hero: the promotion's own colour, with the car running off the edge of the screen. */
 .lp-hero{position:relative;overflow:clip;color:#fff}
-.lp-hero-photo{position:absolute;inset:0 0 0 26%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 46%);mask-image:linear-gradient(90deg,transparent,#000 46%);animation:lp-arrive 1.6s cubic-bezier(.16,.8,.24,1) both}
+.lp-hero-photo{position:absolute;inset:0 0 0 34%;-webkit-mask-image:linear-gradient(90deg,transparent,rgb(0 0 0/40%) 14%,#000 38%);mask-image:linear-gradient(90deg,transparent,rgb(0 0 0/40%) 14%,#000 38%);animation:lp-arrive 1.6s cubic-bezier(.16,.8,.24,1) both}
 .lp-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50%) 50%}
 @keyframes lp-arrive{from{opacity:0;transform:translateX(5%) scale(1.06)}}
 .lp-hero .lp-wrap{position:relative;display:flex;align-items:center;min-height:clamp(600px,56cqw,860px);padding-block:56px 64px}
@@ -37,8 +37,8 @@ body.is-promo>:is(.legacy-rail,.mobile-action){display:none!important}
 .lp-hero h1{margin-top:22px;font-size:clamp(60px,7.6cqw,124px);line-height:.92;letter-spacing:-.065em}
 .lp-hero.is-long h1{font-size:clamp(52px,6cqw,98px)}
 .lp-intro{max-width:24em;margin-top:28px;font-size:21px;line-height:1.45;color:rgb(255 255 255/86%)}
-.lp-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:24px}
-.lp-price strong{font-size:44px;line-height:1.1;white-space:nowrap}
+.lp-price{margin-top:24px}
+.lp-price strong{display:block;margin-bottom:6px;font-size:48px;line-height:1.05}
 .lp-price span{font-size:16px;line-height:1.45;color:rgb(255 255 255/80%)}
 .lp-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .lp-act .lp-btn{min-height:66px;padding-left:26px;gap:26px;font-size:18px}
@@ -59,7 +59,7 @@ body.is-promo>:is(.legacy-rail,.mobile-action){display:none!important}
 .lp-floor{position:relative;display:grid;justify-items:center;margin-top:24px}
 .lp-floor>*{grid-area:1/1}
 .lp-floor .lp-ghost{align-self:start;z-index:-1;margin-inline:-40px;font-size:25cqw;font-weight:600;line-height:.9;letter-spacing:-.075em;white-space:nowrap;color:#d3dce5}
-.lp-floor img{width:min(1080px,84%);height:auto;margin-top:7cqw;mix-blend-mode:multiply}
+.lp-floor img{width:min(1080px,84%);height:auto;margin-top:11.5cqw;mix-blend-mode:multiply}
 .lp-figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:12px!important}
 .lp-figs div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px}
 .lp-pick .lp-figs div{align-items:center;text-align:center}
@@ -253,7 +253,7 @@ html:has(.lp-dialog[open]) body{padding-right:var(--lp-gap,0)}
 @container (max-width:1100px){
 .lp-hero-photo{position:relative;inset:auto;height:56cqw;-webkit-mask-image:linear-gradient(0deg,transparent,#000 34%);mask-image:linear-gradient(0deg,transparent,#000 34%)}
 .lp-hero .lp-wrap{min-height:0;margin-top:-64px;padding-block:0 48px}
-.lp-floor .lp-ghost{font-size:29cqw}.lp-floor img{width:100%;margin-top:12cqw}
+.lp-floor .lp-ghost{font-size:29cqw}.lp-floor img{width:100%;margin-top:17cqw}
 .lp-pack{grid-template-columns:minmax(0,1fr)}
 .lp-pack>img{min-height:0;height:62cqw}
 .lp-pack>div{padding:56px 40px 64px}
