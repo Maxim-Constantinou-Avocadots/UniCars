@@ -41,7 +41,7 @@ Requests go to **Unicars - Offer enquiries** in Wix Forms, and each one also cre
 - `dist/promo-core.mjs`: record → page data, form values and banner links (tested in `tests/promotions.test.mjs`).
 - `dist/promo-page.mjs`, `dist/promo.css`: the page. `dist/promotions.js` loads the collection once and handles the route.
 - Buttons are the site’s own (`button primary|secondary action-button`, `buttons.css`). Headings, text sizes and margins follow the site’s other pages. Never give a landing page its own.
-- Trust points: the row under the hero comes from *Warranty and cover* plus Unicars’ 80 years in Cyprus. *Why Unicars* replaces the four standard reasons. *Customer rating* and *Customer reviews* show only when filled in. Use only real, current reviews that the customer agreed to.
+- Trust points: the tags above the hero buttons come from *Hero points*, plus “80 years in Cyprus”. *Why Unicars* replaces the four standard reasons. *Customer rating* and *Customer reviews* show only when filled in. Use only real, current reviews that the customer agreed to.
 - The header and footer are the site’s global ones. Never replace, shorten or hide them on a landing page.
 - `dist/home.js`: `uniConnectPromotions` links the banner; `campaignHref` picks landing page or model page.
 - Events go to `window.dataLayer` when a tag manager is present: `promotion_book_click`, `promotion_version`, `promotion_form_step2`, `promotion_request`.

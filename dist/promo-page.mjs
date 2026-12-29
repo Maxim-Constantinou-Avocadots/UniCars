@@ -61,8 +61,8 @@ function rangeMarkup(v, km) {
   return `<p>In the ${e(v.name)}, about every</p><p class="num" style="color:#fff">${days}<small>${days === 1 ? 'day' : 'days'}</small></p><ul class="lp-days" aria-hidden="true">${'<li></li>'.repeat(days)}</ul><p>Based on the official WLTP range of up to ${v.range} km. Your range depends on speed, load, climate control and driving style.</p>`;
 }
 
-// Proof in the first screen: the cover on this car, and how long Unicars has been here.
-const trustRow = p => `<ul class="lp-trust">${[...p.cover.slice(0, 3), {big: '80 years', title: 'In Cyprus'}].map(c => `<li>${KIT[/battery/i.test(c.title) ? 'charge' : /roadside/i.test(c.title) ? 'phone' : /cyprus/i.test(c.title) ? 'pin' : 'shield']}<span><b>${e(c.big)}</b>${e(c.title)}</span></li>`).join('')}</ul>`;
+// Proof beside the headline, right before the buttons: *Hero points* from the CMS, and how long Unicars has been here.
+const tags = p => `<ul class="lp-tags">${[...p.points, '80 years in Cyprus'].map(x => `<li>${KIT[/battery|charg/i.test(x) ? 'charge' : /roadside|call/i.test(x) ? 'phone' : /cyprus/i.test(x) ? 'pin' : /seat/i.test(x) ? 'seat' : /gearbox|automatic/i.test(x) ? 'gears' : /warranty|cover|guarantee/i.test(x) ? 'shield' : 'tick']}${e(x)}</li>`).join('')}</ul>`;
 const score = p => p.rating ? `<p class="lp-score"><b>${e(p.rating.score)}</b><span>out of 5, ${p.rating.link ? `<a href="${e(p.rating.link)}" target="_blank" rel="noopener">${e(p.rating.source)}</a>` : e(p.rating.source)}</span></p>` : '';
 // Questions on one side, the chosen answer on a photo beside them. On smaller screens each answer opens under its question.
 const TOPICS = [[/after i send|call|contact/i, 'phone'], [/commit|obligation|warranty/i, 'shield'], [/month|financ|price|€|cost/i, 'euro'], [/away|where|travel/i, 'pin'], [/home/i, 'home'], [/charg|plug|electric|range/i, 'charge'], [/version|gti|quattro|sportback|add/i, 'gauge'], [/available|deliver|when/i, 'key']];
@@ -80,7 +80,7 @@ function page(p, versions, v, km, electric) {
   const long = p.title.length > 22;
   return `<section class="lp-hero${long ? ' is-long' : ''}" style="${back};--tone:${p.colour};--focus:${p.hero.focus}%"><div class="lp-hero-photo">${img(p.hero.src, p.hero.alt, {sizes: '(max-width:1100px) 100vw, 75vw', eager: true})}</div><div class="lp-wrap">
 <div class="lp-copy"><p class="lp-from">${brandMark(p)}<span>${e(p.availability || `Authorised ${p.brand} importer in Cyprus`)}</span></p><h1>${e(p.title)}</h1><p class="lp-intro">${e(p.intro)}</p>${p.price ? `<p class="lp-price"><strong class="num">${e(bare(p.price))}</strong><span>${e(sentence(p.conditions))}</span></p>` : ''}
-<div class="lp-act">${book('hero')}${quote('hero')}</div>${helpMe('hero')}${score(p)}</div></div>${trustRow(p)}</section>
+${tags(p)}<div class="lp-act">${book('hero')}${quote('hero')}</div>${helpMe('hero')}${score(p)}</div></div></section>
 ${versions.length ? `<section class="lp-pick"><div class="lp-wrap"><div class="lp-pick-head"><h2>${e(p.choose.title || p.title)}</h2>${p.choose.text ? `<p class="lp-lead">${e(p.choose.text)}</p>` : ''}</div>
 <div class="lp-floor" data-lp-stage>${stageMarkup(p, v)}</div>
 ${versions.length > 1 ? `<div class="lp-steps"><p data-lp-count role="status"></p><div><button type="button" data-lp-step="-1" aria-label="Previous version">${arrowBack}</button><button type="button" data-lp-step="1" aria-label="Next version">${arrow}</button></div></div>` : ''}</div>

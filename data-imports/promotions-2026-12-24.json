@@ -24,7 +24,7 @@
    {"key": "heroAlt", "displayName": "Main photo description", "type": "TEXT"},
    {"key": "heroFocus", "displayName": "Photo focus (%)", "type": "NUMBER", "description": "Which part of the photo stays in view: 0 is the left edge, 50 the middle, 100 the right."},
    {"key": "heroFade", "displayName": "Photo fade (%)", "type": "NUMBER", "description": "Not used at the moment. The main photo fades into the background colour by itself."},
-   {"key": "heroPoints", "displayName": "Hero points", "type": "TEXT", "description": "Up to three short reasons to choose the car, one per line. Shown beside the request form."},
+   {"key": "heroPoints", "displayName": "Hero points", "type": "TEXT", "description": "Up to three short trust points, one per line, such as 5-year warranty. Shown as tags above the hero buttons and beside the request form."},
    {"key": "backgroundColour", "displayName": "Background colour", "type": "TEXT", "description": "A dark colour from the artwork, for example #1d2437. Text on it is white."},
    {"key": "secondButton", "displayName": "Second button", "type": "TEXT", "description": "Optional. Scrolls to the versions or the package."},
    {"key": "chooseTitle", "displayName": "Versions title", "type": "TEXT"},
