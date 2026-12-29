@@ -121,31 +121,23 @@ export function phoneNumber(value) {
   if (raw.startsWith('00')) return '+' + raw.slice(2);
   return raw.length === 11 && raw.startsWith('357') ? '+' + raw : raw.length === 8 ? '+357' + raw : raw;
 }
-export function check(step, form) {
+export function check(form) {
   const err = {};
-  if (step === 1) { if (form.intent === 'drive' && !form.city) err.city = 'Please choose a city so the right team calls you.'; return err; }
   if (text(form.name).length < 2) err.name = 'Please enter your name.';
   const phone = phoneNumber(form.phone);
-  if ((form.intent !== 'price' || phone) && !/^\+\d{10,15}$/.test(phone)) err.phone = 'Please enter a phone number, for example 99 123456.';
+  if (!/^\+\d{10,15}$/.test(phone)) err.phone = 'Please enter a phone number, for example 99 123456.';
   if (!/^\S+@\S+\.\S{2,}$/.test(text(form.email))) err.email = 'Please enter an email like name@example.com.';
+  if (!form.city) err.city = 'Please choose a city so the right team calls you.';
   if (form.consent !== true) err.consent = 'Please tick this so we can reply to you.';
   return err;
 }
 // What the visitor can say matters to them. Range only makes sense for electric cars.
-export const priorities = electric => ['A lower price', 'Monthly payments', 'Space', ...(electric ? ['Driving range'] : ['Fuel economy']), 'Performance', 'Comfort and technology'];
-// `versions` is how many the promotion has: with a choice and none picked, the advisor sees that the visitor is unsure.
-export function requestValues(form, promo, version, page, versions = 0) {
-  const message = [
-    form.intent === 'price' && 'Please send price and finance options.',
-    form.intent === 'help' && 'Please call me and help me choose.',
-    form.matters?.length && `What matters most: ${form.matters.join(', ')}.`,
-    versions > 1 && !version && 'Not sure which version yet.'
-  ].filter(Boolean).join(' ');
+export function requestValues(form, promo, version, page) {
   return {
-    intent: form.intent === 'drive' ? 'Request a test drive' : 'Ask about this offer',
+    intent: 'Request a test drive',
     offer: [promo.title, version?.name, version && euro(version.price)].filter(Boolean).join(' · ').slice(0, 300),
     name: text(form.name), email: text(form.email), phone: phoneNumber(form.phone), city: form.city,
-    message, consent: form.consent === true, page
+    consent: form.consent === true, page
   };
 }
 

@@ -89,22 +89,16 @@ test('Equipment lines split into a name, a detail and a fitting icon', () => {
   assert.deepEqual(feature('12.9-inch touchscreen'), {name: '12.9-inch touchscreen', detail: '', icon: 'screen'});
   for (const item of seed.items) for (const line of (item.equipment || '').split('\n').filter(Boolean)) assert.notEqual(feature(line).icon, 'tick', line);
 });
-test('The request form checks each step and fills the Wix offer form', () => {
-  assert.ok(check(1, {intent: 'drive'}).city);
-  assert.deepEqual(check(1, {intent: 'help'}), {});
-  assert.deepEqual(Object.keys(check(2, {intent: 'drive'})), ['name', 'phone', 'email', 'consent']);
-  assert.deepEqual(check(2, {intent: 'price', name: 'Maria', phone: '', email: 'm@example.com', consent: true}), {});
-  assert.ok(check(2, {intent: 'help', name: 'Maria', phone: '', email: 'm@example.com', consent: true}).phone);
+test('The request form checks every field and fills the Wix offer form', () => {
+  assert.deepEqual(Object.keys(check({})), ['name', 'phone', 'email', 'city', 'consent']);
+  assert.deepEqual(check({name: 'Maria', phone: '99 123456', email: 'm@example.com', city: 'Nicosia', consent: true}), {});
   assert.equal(phoneNumber('99 123456'), '+35799123456');
   assert.equal(phoneNumber('00357 99 123456'), '+35799123456');
   assert.equal(phoneNumber('+44 7700 900123'), '+447700900123');
   const form = JSON.parse(read('tests/fixtures/wix-form-schemas.json')).campaign, hints = JSON.parse(read('dist/data/wix-forms.json')).campaign.hints;
-  const values = requestValues({intent: 'drive', name: 'Maria', phone: '99123456', email: 'm@example.com', city: 'Nicosia', consent: true}, raval, {name: 'Raval VZ', price: 37900}, 'https://x/#promo-cupra-raval');
+  const values = requestValues({name: 'Maria', phone: '99123456', email: 'm@example.com', city: 'Nicosia', consent: true}, raval, {name: 'Raval VZ', price: 37900}, 'https://x/#promo-cupra-raval');
   assert.equal(values.offer, 'The new CUPRA Raval · Raval VZ · €37,900');
-  const unsure = requestValues({intent: 'help', matters: ['A lower price', 'Driving range'], name: 'Maria', phone: '99123456', email: 'm@example.com', city: '', consent: true}, raval, undefined, 'https://x/', 3);
-  assert.equal(unsure.offer, 'The new CUPRA Raval');
-  assert.equal(unsure.message, 'Please call me and help me choose. What matters most: A lower price, Driving range. Not sure which version yet.');
-  assert.ok(form.fields.find(f => hints[f.target].role === 'intent').choices.some(c => c.value === unsure.intent));
+  assert.equal(requestValues({}, raval, undefined, 'https://x/').offer, 'The new CUPRA Raval');
   for (const f of form.fields.filter(f => f.required)) assert.ok(values[hints[f.target].role], f.label);
   for (const f of form.fields.filter(f => f.choices.length)) assert.ok(f.choices.some(c => c.value === values[hints[f.target].role]), f.label);
 });
@@ -162,4 +156,6 @@ test('There is one request form: buttons lead to it, and nothing opens over the 
   assert.equal(source.match(/requestForm\(root/g).length, 2);
   assert.match(source, /root\.lpTest = /);
   assert.match(read('app.js'), /getElementById\('promoRoot'\)\?\.lpTest/);
+  // One action everywhere (Maxim, 29 December 2026).
+  assert.doesNotMatch(source, /price and finance'|help you choose|Ask an advisor|What would you like/i);
 });

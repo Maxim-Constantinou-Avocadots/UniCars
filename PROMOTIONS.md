@@ -32,9 +32,9 @@ Only use *Availability message* when it is true, and leave prices and small prin
 
 ## Requests
 
-The hero has two buttons, *Book a test drive* and *Get price and finance*, and a *We’ll help you choose* link for visitors who aren’t sure. Every button on the page, and the header’s *Book a Test Drive*, scrolls to the one request form on the *Closing photo* with the right choice already made. A version chosen in the version list is filled in too. Nobody has to know the version: “I’m not sure yet” is the starting answer.
+There is one action on the page: *Book a test drive*. Every button, and the header’s *Book a Test Drive*, scrolls to the one request form on the *Closing photo*. It asks for name, phone, email, nearest city and consent. When the visitor clicks the button under the version list, the form names that version and sends it along.
 
-Requests go to **Unicars - Offer enquiries** in Wix Forms, and each one also creates or updates a contact. *Your message* says when someone wants price and finance options, wants help choosing, what matters most to them, or hasn’t picked a version. *Offer* holds the promotion, the chosen version and its price. *Page or vehicle* holds the full page address, including campaign tags such as `?utm_source=…`, which go before the `#`: `https://…/?utm_source=facebook#promo-cupra-raval`. A test-drive request needs a phone number; it is a request, not a confirmed appointment.
+Requests go to **Unicars - Offer enquiries** in Wix Forms, and each one also creates or updates a contact. *I would like to* always says “Request a test drive”. *Offer* holds the promotion, the chosen version and its price. *Page or vehicle* holds the full page address, including campaign tags such as `?utm_source=…`, which go before the `#`: `https://…/?utm_source=facebook#promo-cupra-raval`. A test-drive request needs a phone number; it is a request, not a confirmed appointment.
 
 ## For developers
 
