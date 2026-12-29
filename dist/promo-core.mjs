@@ -43,6 +43,7 @@ export function promotion(data, now) {
     figures: rows(data.figures).filter(x => x.length > 2).map(([value, unit, label]) => ({value, unit, label})),
     formTitle: text(data.formTitle) || 'Book your test drive', availability: text(data.availability),
     stories: [1, 2, 3].map(n => ({src: mediaUrl(data[`story${n}Image`]), title: text(data[`story${n}Title`]), text: text(data[`story${n}Text`]), alt: text(data[`story${n}Alt`])})).filter(x => x.title),
+    storiesSideBySide: data.storiesSideBySide === true,
     gallery: (Array.isArray(data.gallery) ? data.gallery : []).map(x => ({src: mediaUrl(x), alt: text(x.alt || x.description)})).filter(x => x.src),
     kitTitle: text(data.equipmentTitle) || 'Standard equipment', kit: lines(data.equipment).map(feature), kitPhoto: {src: mediaUrl(data.equipmentImage), alt: text(data.equipmentAlt)},
     showRange: data.showRangePlanner === true,

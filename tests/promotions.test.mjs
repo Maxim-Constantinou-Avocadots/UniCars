@@ -128,3 +128,9 @@ test('Trust points: standard reasons fit the car, and ratings and reviews show o
   assert.equal(reasons(filled, true).length, 1);
   assert.equal(promotions([{...seed.items[0], rating: 'great | x'}], '2026-12-24')[0].rating, undefined);
 });
+
+test('Stories sit side by side only when the record says so', () => {
+  assert.equal(polo.storiesSideBySide, true);
+  assert.ok(polo.stories.length === 3 && polo.stories.every(s => s.src && s.alt));
+  assert.equal(raval.storiesSideBySide, false);
+});

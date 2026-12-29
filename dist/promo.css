@@ -113,6 +113,11 @@ body.is-promo>:is(.legacy-rail,.mobile-action){display:none!important}
 .lp-chapter::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--tone),color-mix(in srgb,var(--tone) 60%,transparent) 26%,transparent 58%)}
 .lp-chapter .lp-wrap{position:absolute;z-index:1;inset:auto 0 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:20px 72px;padding-bottom:72px}
 .lp-chapter p{padding-bottom:6px;font-size:17px;line-height:1.6}
+.lp-trio{color:#fff}
+.lp-trio .lp-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:20px;padding-block:80px}
+.lp-trio img{width:100%;height:clamp(360px,31cqw,460px);border-radius:20px;object-fit:cover}
+.lp-trio h2{margin-top:26px;font-size:clamp(26px,2.1cqw,32px);line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+.lp-trio p{max-width:30em;margin-top:12px;font-size:17px;line-height:1.55;color:rgb(255 255 255/86%)}
 .lp-says{color:#fff}
 .lp-says .lp-wrap{padding-block:72px}
 .lp-says section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:16px 72px;padding-block:44px}
@@ -298,6 +303,7 @@ html:has(.lp-dialog[open]) body{padding-right:var(--lp-gap,0)}
 .lp-pack>img{min-height:0;height:62cqw}
 .lp-pack>div{padding:56px 40px 64px}
 .lp-chapter .lp-wrap,.lp-says section{grid-template-columns:minmax(0,1fr)}
+.lp-trio .lp-wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 20px}.lp-trio section:first-child{grid-column:1/-1}
 .lp-kit ul,.lp-why{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lp-qa{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:28px}
 .lp-qs{gap:8px}
@@ -336,6 +342,7 @@ html:has(.lp-dialog[open]) body{padding-right:var(--lp-gap,0)}
 .lp-pack>div{padding:44px 20px 56px}
 .lp-chapter .lp-wrap{padding-bottom:48px;gap:12px}
 .lp-chapter p,.lp-says p{font-size:16px}
+.lp-trio .lp-wrap{grid-template-columns:minmax(0,1fr);gap:40px;padding-block:56px}.lp-trio img{height:auto;aspect-ratio:5/4}.lp-trio h2{margin-top:18px;font-size:26px}.lp-trio p{margin-top:8px;font-size:16px}
 .lp-says .lp-wrap{padding-block:32px}.lp-says section{padding-block:32px}
 .lp-gallery{padding-block:64px}
 .lp-gallery .lp-wrap div{display:none}

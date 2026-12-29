@@ -22,7 +22,7 @@ The page address is `/#promo-` plus *Page address*, for example `/#promo-cupra-r
 3. For a model with several versions, tick *Show versions*. Names, photos, figures and prices come from Car Versions. Fill in *Package photo* as well to show one photo for every version; a car cut out on white works best. For one package at one price, leave it unticked and use *Package photo* and *Package figures*.
 4. Tick *Show on website*.
 
-*Story* photos fill the whole screen: use 1900 px or wider, with the subject in the upper half, because the text sits at the bottom. *Photo strip* takes four to six more photos; give each one a description. *Photo fade* isn't used any more.
+*Story* photos fill the whole screen: use 1900 px or wider, with the subject in the upper half, because the text sits at the bottom. For smaller photos (900 px or wider), tick *Stories side by side*: the three stories become photo cards in one row, with the text underneath. *Photo strip* takes four to six more photos; give each one a description. *Photo fade* isn't used any more.
 
 *Equipment photo* is the wide picture behind the equipment heading; an interior at 1600 px or wider works best. Each equipment line gets its icon from its own words, and anything after a comma or “with” becomes the smaller second line.
 
