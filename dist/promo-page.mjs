@@ -2,7 +2,7 @@
 // versions, prices and figures come from Car Versions.
 import {range} from './car-data.mjs';
 import {loadPromotions} from './promo-data.mjs';
-import {fill, euro, versionsOf, startVersion, chargeDays, check, requestValues, priorities, reasons} from './promo-core.mjs';
+import {fill, euro, versionsOf, startVersion, chargeDays, check, requestValues, priorities, reasons, sceneSteps} from './promo-core.mjs';
 import {createFormStore, FORM_ERROR} from './js/wix/form-store.js';
 
 const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -90,7 +90,7 @@ ${versions.length > 1 ? `<div class="lp-steps"><p data-lp-count role="status"></
 <section class="lp-cover"><div class="lp-wrap">${p.cover.length ? `<h2>Looked after, long after you collect the keys.</h2><dl>${p.cover.map(c => `<div><dt class="num">${e(c.big)}</dt><dd><b>${e(c.title)}</b>${e(c.text)}</dd></div>`).join('')}</dl>` : ''}
 <h3>Why buy from Unicars</h3><ul class="lp-why">${reasons(p, electric).map(x => `<li><i aria-hidden="true">${KIT[x.icon]}</i><b>${e(x.title)}</b><p>${e(x.text)}</p></li>`).join('')}</ul>
 ${p.reviews.length ? `<h3>What our customers say</h3>${score(p)}<div class="lp-reviews">${p.reviews.map(x => `<figure><blockquote>${e(x.quote)}</blockquote><figcaption><b>${e(x.name)}</b>${e(x.detail)}</figcaption></figure>`).join('')}</div>` : ''}</div></section>
-${p.stories.length ? p.storiesSideBySide && p.stories.every(s => s.src) ? `<div class="lp-trio" style="${back}"><div class="lp-wrap">${p.stories.map(s => `<section>${img(s.src, s.alt || s.title, {sizes: '(max-width:1100px) 92vw, 42vw'})}<h2>${e(s.title)}</h2><p>${e(s.text)}</p></section>`).join('')}</div></div>` : p.stories.some(s => s.src) ? `<div class="lp-chapters" style="${back};--tone:${p.colour}">${p.stories.map(s => `<section class="lp-chapter">${img(s.src || p.hero.src, s.alt || s.title)}<div class="lp-wrap"><h2>${e(s.title)}</h2><p>${e(s.text)}</p></div></section>`).join('')}</div>` : `<div class="lp-says" style="${back}"><div class="lp-wrap">${p.stories.map(s => `<section><h2>${e(s.title)}</h2><p>${e(s.text)}</p></section>`).join('')}</div></div>` : ''}
+${p.stories.length ? p.storiesSideBySide && p.stories.every(s => s.src) ? `<div class="lp-trio" style="${back}"><div class="lp-wrap">${p.stories.map(s => `<section>${img(s.src, s.alt || s.title, {sizes: '(max-width:1100px) 92vw, 42vw'})}<h2>${e(s.title)}</h2><p>${e(s.text)}</p></section>`).join('')}</div></div>` : p.stories.some(s => s.src) ? `<div class="lp-chapters${p.stories.length > 1 ? ' is-scene' : ''}" data-lp-scene style="${back};--tone:${p.colour};--count:${p.stories.length}"><div class="lp-scene">${p.stories.map(s => `<section class="lp-chapter">${img(s.src || p.hero.src, s.alt || s.title)}<div class="lp-wrap"><h2>${e(s.title)}</h2><p>${e(s.text)}</p></div></section>`).join('')}${p.stories.length > 1 ? `<div class="lp-marks"><div class="lp-wrap">${p.stories.map((s, i) => `<button type="button" data-lp-mark="${i}" aria-label="Show: ${e(s.title)}"><i></i></button>`).join('')}</div></div>` : ''}</div></div>` : `<div class="lp-says" style="${back}"><div class="lp-wrap">${p.stories.map(s => `<section><h2>${e(s.title)}</h2><p>${e(s.text)}</p></section>`).join('')}</div></div>` : ''}
 ${p.kit.length ? `<section class="lp-kit${p.kitPhoto.src ? ' has-photo' : ''}"><div class="lp-kit-top" ${p.kitPhoto.src ? `style="${back};--tone:${p.colour}"` : ''}>${img(p.kitPhoto.src, p.kitPhoto.alt, {})}<h2 class="lp-wrap">${e(p.kitTitle)}</h2></div><div class="lp-wrap"><ul>${p.kit.map(k => `<li><i aria-hidden="true">${KIT[k.icon]}</i><div><b>${e(k.name)}</b>${k.detail ? `<span>${e(k.detail)}</span>` : ''}</div></li>`).join('')}</ul>${p.kitPhoto.src ? '<p class="lp-note">The picture may show optional equipment.</p>' : ''}</div></section>` : ''}
 ${p.showRange && v?.range ? `<section class="lp-range" style="${back}"><div class="lp-wrap"><div><h2>How often would you charge?</h2><p>Set your daily drive and see how long one full charge lasts.</p><div class="lp-slider"><label for="lpKm"><span>Your daily drive</span><output for="lpKm" data-lp-km>${km} km</output></label><input id="lpKm" type="range" min="10" max="150" step="5" value="${km}"></div></div><div class="lp-answer" data-lp-range aria-live="polite">${rangeMarkup(v, km)}</div></div></section>` : ''}
 ${p.gallery.length > 1 ? `<section class="lp-gallery"><div class="lp-wrap"><h2>Take a closer look.</h2><div><button type="button" data-lp-slide="-1" aria-label="Previous photos">${arrowBack}</button><button type="button" data-lp-slide="1" aria-label="More photos">${arrow}</button></div></div><ul data-lp-strip tabindex="0" aria-label="Photos of the ${e(p.name)}">${p.gallery.map(x => `<li>${img(x.src, x.alt, {sizes: '(max-width:760px) 86vw, 900px'})}</li>`).join('')}</ul></section>` : ''}
@@ -179,8 +179,37 @@ export async function mountPromo(root, id) {
     qa.addEventListener('click', event => { if (wide() && event.target.closest('summary')?.parentElement.open) event.preventDefault(); });
     new ResizeObserver(() => { if (wide() && !all.some(x => x.open)) all[0].open = true; }).observe(root);
   }
+  scene($('scene'), $('bar'), still);
   // The phone bar appears once the hero's own buttons are out of view.
   new IntersectionObserver(seen => $('bar')?.classList.toggle('is-away', seen.at(-1).isIntersecting)).observe(root.querySelector('.lp-act .lp-btn'));
+}
+
+// The story photos share one screen: scrolling draws the next photo in from the right, like a view passing a car window.
+// Each photo gets --in (0 to 1, how far it has arrived) and --out (how far the next one covers it); promo.css does the rest.
+function scene(box, bar, still) {
+  if (!box?.matches('.is-scene')) return;
+  const stage = box.firstElementChild, photos = [...stage.querySelectorAll('.lp-chapter')], marks = [...stage.querySelectorAll('[data-lp-mark]')];
+  const stepSize = () => (box.offsetHeight - stage.offsetHeight) / (photos.length - 1);
+  let waiting = false;
+  function draw() {
+    waiting = false;
+    const at = sceneSteps(-box.getBoundingClientRect().top / stepSize(), photos.length);
+    photos.forEach((photo, i) => { photo.style.setProperty('--in', at[i]); photo.style.setProperty('--out', at[i + 1] || 0); });
+    const now = at.filter(x => x >= .5).length - 1;
+    marks.forEach((mark, i) => { mark.style.setProperty('--in', at[i]); if (i === now) mark.setAttribute('aria-current', 'true'); else mark.removeAttribute('aria-current'); });
+  }
+  const later = () => {
+    if (!box.isConnected) { removeEventListener('scroll', later); removeEventListener('resize', fit); return; }
+    if (!waiting) { waiting = true; requestAnimationFrame(draw); }
+  };
+  addEventListener('scroll', later, {passive: true}); addEventListener('resize', fit);
+  // On a phone the booking bar covers the bottom of the screen, so the photos stop above it.
+  function fit() { box.style.setProperty('--bar', (bar?.offsetHeight || 0) + 'px'); later(); }
+  stage.addEventListener('click', event => {
+    const mark = event.target.closest('[data-lp-mark]');
+    if (mark) scrollTo({top: box.getBoundingClientRect().top + scrollY + stepSize() * mark.dataset.lpMark, behavior: still ? 'auto' : 'smooth'});
+  });
+  fit(); draw();
 }
 
 // The request form opens over the page: step 1 is what they want, step 2 is how to reach them.

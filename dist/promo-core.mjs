@@ -168,3 +168,8 @@ export function linkBanners(campaigns, list) {
   }));
   return [...added, ...kept];
 }
+
+// How far each story photo has arrived, from 0 to 1, after scrolling `position` steps. Each photo rests before and after it moves.
+export function sceneSteps(position, count) {
+  return Array.from({length: count}, (_, i) => i ? Math.round(Math.min(1, Math.max(0, (position - i + .85) / .7)) * 1000) / 1000 : 1);
+}

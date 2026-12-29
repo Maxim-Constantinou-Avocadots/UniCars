@@ -107,12 +107,25 @@ body.is-promo>:is(.legacy-rail,.mobile-action){display:none!important}
 .lp-pack .lp-figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin-top:40px!important}
 .lp-pack .lp-pick-cta{margin-top:44px}
 
-/* Chapters: large photos that scroll like the rest of the page. */
+/* Chapters: large photos. Two or more share one screen (.is-scene): scrolling draws the next photo across the last one. */
 .lp-chapter{position:relative;height:84vh;height:84svh;min-height:560px;overflow:clip;color:#fff}
 .lp-chapter>img{width:100%;height:100%;object-fit:cover}
 .lp-chapter::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--tone),color-mix(in srgb,var(--tone) 60%,transparent) 26%,transparent 58%)}
 .lp-chapter .lp-wrap{position:absolute;z-index:1;inset:auto 0 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:20px 72px;padding-bottom:72px}
 .lp-chapter p{padding-bottom:6px;font-size:17px;line-height:1.6}
+.lp-marks{display:none}
+@media (min-height:560px) and (prefers-reduced-motion:no-preference){
+.lp-chapters.is-scene{height:calc(100vh + (var(--count) - 1)*80vh);height:calc(100svh - var(--bar,0px) + (var(--count) - 1)*80svh)}
+.is-scene .lp-scene{position:sticky;top:0;height:100vh;height:calc(100svh - var(--bar,0px));overflow:clip}
+.is-scene .lp-chapter{position:absolute;inset:0;height:auto;min-height:0;clip-path:inset(0 0 0 calc((1 - var(--in,1))*100%))}
+.is-scene .lp-chapter>img{transform:translateX(calc((1 - var(--in,1))*22% - var(--out,0)*14%))}
+.is-scene .lp-chapter .lp-wrap{padding-bottom:104px;opacity:calc((var(--in,1) - .74)/.26 - var(--out,0)/.4);transform:translateX(calc((1 - var(--in,1))*90px - var(--out,0)*60px))}
+.is-scene .lp-marks{display:block;position:absolute;z-index:2;inset:auto 0 24px}
+.lp-marks .lp-wrap{display:flex;gap:10px}
+.lp-marks button{flex:0 1 96px;padding:18px 0;border:0;background:none;cursor:pointer}
+.lp-marks i{display:block;height:3px;border-radius:3px;background:linear-gradient(#fff,#fff) no-repeat 0/calc(var(--in,0)*100%) 100%,rgb(255 255 255/32%)}
+.lp-marks button:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:8px}
+}
 .lp-trio{color:#fff}
 .lp-trio .lp-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:20px;padding-block:80px}
 .lp-trio img{width:100%;height:clamp(360px,31cqw,460px);border-radius:20px;object-fit:cover}

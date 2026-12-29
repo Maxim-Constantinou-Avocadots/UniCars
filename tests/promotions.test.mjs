@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {reasons, feature, promotions, fill, versionsOf, startVersion, chargeDays, check, phoneNumber, requestValues, linkBanners, stage} from '../dist/promo-core.mjs';
+import {reasons, feature, promotions, fill, versionsOf, startVersion, chargeDays, check, phoneNumber, requestValues, linkBanners, stage, sceneSteps} from '../dist/promo-core.mjs';
 
 const read = f => readFileSync(f, 'utf8');
 const seed = JSON.parse(read('data-imports/promotions-2026-12-24.json'));
@@ -133,4 +133,14 @@ test('Stories sit side by side only when the record says so', () => {
   assert.equal(polo.storiesSideBySide, true);
   assert.ok(polo.stories.length === 3 && polo.stories.every(s => s.src && s.alt));
   assert.equal(raval.storiesSideBySide, false);
+});
+
+test('Story photos arrive one at a time while scrolling, and rest before and after', () => {
+  assert.deepEqual(sceneSteps(-2, 3), [1, 0, 0]);
+  assert.deepEqual(sceneSteps(0, 3), [1, 0, 0]);
+  assert.deepEqual(sceneSteps(.5, 3), [1, .5, 0]);
+  assert.deepEqual(sceneSteps(1, 3), [1, 1, 0]);
+  assert.deepEqual(sceneSteps(9, 3), [1, 1, 1]);
+  const css = readFileSync(new URL('../dist/promo.css', import.meta.url), 'utf8');
+  assert.match(css, /prefers-reduced-motion:no-preference\)\{\n\.lp-chapters\.is-scene/);
 });
