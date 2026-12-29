@@ -59,7 +59,7 @@ export function promotion(data, now) {
 export function reasons(p, electric) {
   const list = p.why.length ? p.why : [
     {title: `Authorised ${p.brand} importer`, text: 'Genuine parts, and staff trained by factory trainers.'},
-    {title: 'Five cities across Cyprus', text: 'Showrooms and workshops in Nicosia, Limassol, Larnaca, Paphos and Paralimni.'},
+    {title: 'Five cities across Cyprus', text: 'Find us in Nicosia, Limassol, Larnaca, Paphos and Paralimni.'},
     {title: 'ISO 9001 since 2006', text: 'Our quality management is certified to the international standard.'},
     electric ? {title: 'Our own charging network', text: 'Plus Cyprus’s first high-voltage battery repair centre.'} : {title: 'Two-year guarantee', text: 'On all workshop work and the genuine parts we fit.'}
   ];
