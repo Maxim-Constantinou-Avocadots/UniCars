@@ -34,11 +34,11 @@ const bare = price => String(price || '').replace(/[,.]\s*$/, ''), sentence = te
 const LOGOS = {Volkswagen: 'volkswagen', 'Škoda': 'skoda', CUPRA: 'cupra', Audi: 'audi', SEAT: 'seat'};
 const brandMark = p => LOGOS[p.brand] ? `<img src="${e(window.uniAsset(`assets/brands/${LOGOS[p.brand]}.svg`))}" alt="" width="40" height="40">` : '';
 // Wix Media resizes on request, so phones never download the full photo.
-export function photo(src, width) {
+export function photo(src, width, quality = 85) {
   if (!src.startsWith('https://static.wixstatic.com/media/') || src.includes('/v1/')) return src;
-  return `${src}/v1/fit/w_${width},h_${width},q_85,enc_auto/photo.${/\.png$/i.test(src) ? 'png' : 'jpg'}`;
+  return `${src}/v1/fit/w_${width},h_${width},q_${quality},enc_auto/photo.${/\.png$/i.test(src) ? 'png' : 'jpg'}`;
 }
-const img = (src, alt, {sizes = '100vw', eager = false} = {}) => src ? `<img src="${e(photo(src, 1600))}" srcset="${[700, 1100, 1600, 2200, 2800].map(w => `${e(photo(src, w))} ${w}w`).join(',')}" sizes="${sizes}" alt="${e(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">` : '';
+const img = (src, alt, {sizes = '100vw', eager = false} = {}) => src ? `<img src="${e(photo(src, 1600, eager ? 92 : 85))}" srcset="${[700, 1100, 1600, 2200, 2800].map(w => `${e(photo(src, w, eager ? 92 : 85))} ${w}w`).join(',')}" sizes="${sizes}" alt="${e(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">` : '';
 // Every button that opens the request form. data-lp-ask says what the visitor wants.
 const ask = (intent, label, cls, from) => `<button type="button" class="button ${cls} action-button lp-btn" data-lp-ask="${intent}" data-lp-from="${from}" aria-haspopup="dialog"><span>${label}</span><span class="action-icon">${arrow}</span></button>`;
 const book = from => ask('drive', 'Book a test drive', 'primary', from), quote = from => ask('price', 'Get price and finance', 'secondary', from);
