@@ -64,6 +64,17 @@ function rangeMarkup(v, km) {
 // Proof in the first screen: the cover on this car, and how long Unicars has been here.
 const trustRow = p => `<ul class="lp-trust">${[...p.cover.slice(0, 3), {big: '80 years', title: 'In Cyprus'}].map(c => `<li>${KIT[/battery/i.test(c.title) ? 'charge' : /roadside/i.test(c.title) ? 'phone' : /cyprus/i.test(c.title) ? 'pin' : 'shield']}<span><b>${e(c.big)}</b>${e(c.title)}</span></li>`).join('')}</ul>`;
 const score = p => p.rating ? `<p class="lp-score"><b>${e(p.rating.score)}</b><span>out of 5, ${p.rating.link ? `<a href="${e(p.rating.link)}" target="_blank" rel="noopener">${e(p.rating.source)}</a>` : e(p.rating.source)}</span></p>` : '';
+// Questions on one side, the chosen answer on a photo beside them. On smaller screens each answer opens under its question.
+const TOPICS = [[/after i send|call|contact/i, 'phone'], [/commit|obligation|warranty/i, 'shield'], [/month|financ|price|€|cost/i, 'euro'], [/away|where|travel/i, 'pin'], [/home/i, 'home'], [/charg|plug|electric|range/i, 'charge'], [/version|gti|quattro|sportback|add/i, 'gauge'], [/available|deliver|when/i, 'key']];
+KIT.euro = svg('<circle cx="12" cy="12" r="9"/><path d="M15.500 8.600a4.300 4.300 0 1 0 0 6.800M6.800 10.800h6M6.800 13.200h6"/>');
+function questions(p) {
+  const list = [{q: 'What happens after I send a request?', a: 'An advisor calls you to agree a day and time and answers your first questions. You drive the car, talk through price and finance, then decide in your own time.'}, ...p.faqs];
+  const shot = p.gallery.at(-1) || p.closing, src = shot.src || p.hero.src;
+  return `<section class="lp-faq"><div class="lp-wrap"><h2>Good questions. Straight answers.</h2><div class="lp-qa" data-lp-qa style="--tone:${p.colour}">
+<div class="lp-qs">${list.map((x, i) => `<details name="lpFaq" ${i ? '' : 'open'}><summary><i aria-hidden="true">${KIT[TOPICS.find(([words]) => words.test(x.q))?.[1] || 'tick']}</i><span>${e(x.q)}</span>${svg('<path d="M12 5v14M5 12h14"/>')}</summary><div class="lp-a"><b aria-hidden="true">${e(x.q)}</b><p>${e(x.a)}</p></div></details>`).join('')}</div>
+<div class="lp-answers"><div class="lp-answers-photo">${img(src, '', {sizes: '(max-width:1100px) 100vw, 800px'})}</div><div class="lp-ask"><p>Something else on your mind?</p><div>${ask('help', 'Ask an advisor', 'secondary', 'faq')}<a class="lp-tel" href="${tel(p.phone)}">${phoneIcon}Call ${e(p.phone)}</a></div></div></div>
+</div></div></section>`;
+}
 function page(p, versions, v, km, electric) {
   const back = `background:${p.colour}`;
   const long = p.title.length > 22;
@@ -83,7 +94,7 @@ ${p.stories.length ? p.stories.some(s => s.src) ? `<div class="lp-chapters" styl
 ${p.kit.length ? `<section class="lp-kit${p.kitPhoto.src ? ' has-photo' : ''}"><div class="lp-kit-top" ${p.kitPhoto.src ? `style="${back};--tone:${p.colour}"` : ''}>${img(p.kitPhoto.src, p.kitPhoto.alt, {})}<h2 class="lp-wrap">${e(p.kitTitle)}</h2></div><div class="lp-wrap"><ul>${p.kit.map(k => `<li><i aria-hidden="true">${KIT[k.icon]}</i><div><b>${e(k.name)}</b>${k.detail ? `<span>${e(k.detail)}</span>` : ''}</div></li>`).join('')}</ul>${p.kitPhoto.src ? '<p class="lp-note">The picture may show optional equipment.</p>' : ''}</div></section>` : ''}
 ${p.showRange && v?.range ? `<section class="lp-range" style="${back}"><div class="lp-wrap"><div><h2>How often would you charge?</h2><p>Set your daily drive and see how long one full charge lasts.</p><div class="lp-slider"><label for="lpKm"><span>Your daily drive</span><output for="lpKm" data-lp-km>${km} km</output></label><input id="lpKm" type="range" min="10" max="150" step="5" value="${km}"></div></div><div class="lp-answer" data-lp-range aria-live="polite">${rangeMarkup(v, km)}</div></div></section>` : ''}
 ${p.gallery.length > 1 ? `<section class="lp-gallery"><div class="lp-wrap"><h2>Take a closer look.</h2><div><button type="button" data-lp-slide="-1" aria-label="Previous photos">${arrowBack}</button><button type="button" data-lp-slide="1" aria-label="More photos">${arrow}</button></div></div><ul data-lp-strip tabindex="0" aria-label="Photos of the ${e(p.name)}">${p.gallery.map(x => `<li>${img(x.src, x.alt, {sizes: '(max-width:760px) 86vw, 900px'})}</li>`).join('')}</ul></section>` : ''}
-${p.faqs.length ? `<section class="lp-faq"><div class="lp-wrap"><h2>Before you book</h2><div>${[{q: 'What happens after I send a request?', a: 'An advisor calls you to agree a day and time and answers your first questions. You drive the car, talk through price and finance, then decide in your own time.'}, ...p.faqs].map((q, i) => `<details ${i ? '' : 'open'}><summary>${e(q.q)}${svg('<path d="M12 5v14M5 12h14"/>')}</summary><p>${e(q.a)}</p></details>`).join('')}</div></div></section>` : ''}
+${p.faqs.length ? questions(p) : ''}
 <section class="lp-end" style="${back};--tone:${p.colour}">${img(p.closing.src || p.hero.src, p.closing.alt)}<div class="lp-wrap"><div><h2>${e(p.closing.title)}</h2><p>${e(p.closing.text)}</p><div class="lp-act">${book('end')}${quote('end')}</div></div>${p.showroom.length ? `<p class="lp-visit">${p.showroom.map((x, i) => i ? e(x) : `<b>${e(x)}</b>`).join('<br>')}<br><a class="lp-tel" href="${tel(p.phone)}">${phoneIcon}Call ${e(p.phone)}</a></p>` : ''}</div></section>
 ${p.legal ? `<p class="lp-wrap lp-legal">${e(p.legal)}</p>` : ''}
 <div class="lp-bar" data-lp-bar><span><small>${e(p.name)}</small><b>${e(bare(p.price))}</b></span>${book('bar')}</div>
@@ -160,6 +171,14 @@ export async function mountPromo(root, id) {
     if (event.target.id !== 'lpKm') return;
     km = Number(event.target.value); $('km').textContent = km + ' km'; $('range').innerHTML = rangeMarkup(current, km);
   });
+  // One answer at a time; beside the photo there is always one showing.
+  const qa = $('qa');
+  if (qa) {
+    const all = [...qa.querySelectorAll('details')], wide = () => root.clientWidth > 1100;
+    qa.addEventListener('toggle', event => { if (event.target.open) all.forEach(x => { if (x !== event.target) x.open = false; }); }, true);
+    qa.addEventListener('click', event => { if (wide() && event.target.closest('summary')?.parentElement.open) event.preventDefault(); });
+    new ResizeObserver(() => { if (wide() && !all.some(x => x.open)) all[0].open = true; }).observe(root);
+  }
   // The phone bar appears once the hero's own buttons are out of view.
   new IntersectionObserver(seen => $('bar')?.classList.toggle('is-away', seen.at(-1).isIntersecting)).observe(root.querySelector('.lp-act .lp-btn'));
 }
