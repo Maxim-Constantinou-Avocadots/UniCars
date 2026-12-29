@@ -108,10 +108,3 @@ test('The request form checks each step and fills the Wix offer form', () => {
   for (const f of form.fields.filter(f => f.required)) assert.ok(values[hints[f.target].role], f.label);
   for (const f of form.fields.filter(f => f.choices.length)) assert.ok(f.choices.some(c => c.value === values[hints[f.target].role]), f.label);
 });
-
-test('Movement is optional: reduced motion skips it and nothing stays hidden', () => {
-  const page = read('dist/promo-page.mjs'), css = read('dist/promo.css');
-  assert.match(page, /if \(!still\) move\(root\);/);
-  assert.doesNotMatch(page, /class="[^"]*is-held/);
-  assert.match(css, /prefers-reduced-motion:reduce/);
-});

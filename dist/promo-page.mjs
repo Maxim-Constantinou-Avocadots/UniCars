@@ -3,7 +3,6 @@
 import {range} from './car-data.mjs';
 import {loadPromotions} from './promo-data.mjs';
 import {fill, euro, versionsOf, startVersion, chargeDays, check, requestValues, priorities} from './promo-core.mjs';
-import {OUT, words, hold, rise, appear, whenSeen, follow, entering, passing, digits, turn, swapCar, unfold, drag, openDialog, closeDialog} from './promo-motion.mjs';
 import {createFormStore, FORM_ERROR} from './js/wix/form-store.js';
 
 const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -49,18 +48,17 @@ const track = (event, promo, detail = {}) => window.dataLayer?.push({event, prom
 
 function figures(list) { return list.map(f => `<div><dt>${e(f.label)}</dt><dd class="num">${e(f.value)}${f.unit ? `<small>${e(f.unit)}</small>` : ''}</dd></div>`).join(''); }
 // The version's price stands behind the car, as large as the car itself.
-const carPhoto = (p, v) => img(v.src, `${p.brand} ${v.name}`, {sizes: '(max-width:1100px) 100vw, 1100px'});
-const lasts = (v, km) => { const days = chargeDays(v.range, km); return {days, unit: days === 1 ? 'day' : 'days'}; };
+const stageMarkup = (p, v) => `<p class="lp-ghost num" aria-hidden="true">${euro(v.price)}</p>${img(v.src, `${p.brand} ${v.name}`, {sizes: '(max-width:1100px) 100vw, 1100px'})}`;
 function rangeMarkup(v, km) {
-  const {days, unit} = lasts(v, km);
-  return `<p>In the <span data-lp-car>${e(v.name)}</span>, about every</p><p class="num" style="color:#fff"><span data-lp-count>${days}</span><small data-lp-unit>${unit}</small></p><ul class="lp-days" data-lp-days aria-hidden="true">${'<li></li>'.repeat(days)}</ul><p>Based on the official WLTP range of up to <span data-lp-wltp>${v.range}</span> km. Your range depends on speed, load, climate control and driving style.</p>`;
+  const days = chargeDays(v.range, km);
+  return `<p>In the ${e(v.name)}, about every</p><p class="num" style="color:#fff">${days}<small>${days === 1 ? 'day' : 'days'}</small></p><ul class="lp-days" aria-hidden="true">${'<li></li>'.repeat(days)}</ul><p>Based on the official WLTP range of up to ${v.range} km. Your range depends on speed, load, climate control and driving style.</p>`;
 }
 
 // Figures run from the last version's value to the new one, so the difference is easy to see.
 function roll(list, before, now) {
   const start = performance.now(), cells = [...list.querySelectorAll('dd')];
   const step = time => {
-    const t = Math.min(1, Math.max(0, time - start) / 600), ease = 1 - (1 - t) ** 3;
+    const t = Math.min(1, (time - start) / 600), ease = 1 - (1 - t) ** 3;
     cells.forEach((cell, i) => {
       const end = parseFloat(now[i].value), from = before[i], places = (String(now[i].value).split('.')[1] || '').length;
       if (cell.isConnected && from !== end && !isNaN(from) && !isNaN(end)) cell.firstChild.textContent = t === 1 ? now[i].value : (from + (end - from) * ease).toFixed(places);
@@ -74,21 +72,21 @@ function page(p, versions, v, km) {
   const back = `background:${p.colour}`;
   const long = p.title.length > 22;
   return `<section class="lp-hero${long ? ' is-long' : ''}" style="${back};--tone:${p.colour};--focus:${p.hero.focus}%"><div class="lp-hero-photo">${img(p.hero.src, p.hero.alt, {sizes: '(max-width:1100px) 100vw, 75vw', eager: true})}</div><div class="lp-wrap">
-<div class="lp-copy"><p class="lp-from">${brandMark(p)}<span>${e(p.availability || `${p.launch ? 'New from' : 'Offer from'} ${p.brand}`)}</span></p><h1>${words(e(p.title))}</h1><p class="lp-intro">${e(p.intro)}</p>${p.price ? `<p class="lp-price"><strong class="num">${e(bare(p.price))}</strong><span>${e(sentence(p.conditions))}</span></p>` : ''}
+<div class="lp-copy"><p class="lp-from">${brandMark(p)}<span>${e(p.availability || `${p.launch ? 'New from' : 'Offer from'} ${p.brand}`)}</span></p><h1>${e(p.title)}</h1><p class="lp-intro">${e(p.intro)}</p>${p.price ? `<p class="lp-price"><strong class="num">${e(bare(p.price))}</strong><span>${e(sentence(p.conditions))}</span></p>` : ''}
 <div class="lp-act">${book('hero')}${quote('hero')}</div>${helpMe('hero')}</div></div></section>
 ${versions.length ? `<section class="lp-pick"><div class="lp-wrap"><div class="lp-pick-head"><h2>${e(p.choose.title || p.title)}</h2>${p.choose.text ? `<p class="lp-lead">${e(p.choose.text)}</p>` : ''}</div>
-<div class="lp-floor" data-lp-stage><p class="lp-ghost num" aria-hidden="true">${digits(euro(v.price))}</p><div class="lp-car">${carPhoto(p, v)}</div></div>
+<div class="lp-floor" data-lp-stage>${stageMarkup(p, v)}</div>
 <dl class="lp-figs" data-lp-figures>${figures(v.figures)}</dl>
-<fieldset class="lp-versions" aria-label="Choose a version"><i class="lp-mark" aria-hidden="true"></i>${versions.map((x, i) => `<label class="lp-v"><input type="radio" name="lpVersion" value="${i}" ${x === v ? 'checked' : ''}><span><b>${e(x.name)}</b><em>${e(x.line)}</em><span class="num">${euro(x.price)}</span></span></label>`).join('')}</fieldset>
+<fieldset class="lp-versions" aria-label="Choose a version">${versions.map((x, i) => `<label class="lp-v"><input type="radio" name="lpVersion" value="${i}" ${x === v ? 'checked' : ''}><span><b>${e(x.name)}</b><em>${e(x.line)}</em><span class="num">${euro(x.price)}</span></span></label>`).join('')}</fieldset>
 <div class="lp-pick-cta">${book('versions')}${helpMe('versions')}</div>${p.choose.note ? `<p class="lp-note">${e(p.choose.note)}</p>` : ''}</div></section>`
-: `<section class="lp-pack"><figure>${img(p.packageImage, p.packageAlt, {sizes: '(max-width:1100px) 100vw, 60vw'})}</figure><div><h2>${e(p.choose.title || p.title)}</h2>${p.choose.text ? `<p class="lp-lead">${e(p.choose.text)}</p>` : ''}${p.price ? `<p class="lp-price"><strong class="num">${e(bare(p.price))}</strong><span>${e(sentence(p.conditions))}</span></p>` : ''}<dl class="lp-figs">${figures(p.figures)}</dl><div class="lp-pick-cta">${book('versions')}${quote('versions')}</div>${p.choose.note ? `<p class="lp-note">${e(p.choose.note)}</p>` : ''}</div></section>`}
-${p.stories.length ? p.stories.some(s => s.src) ? `<div class="lp-chapters" style="${back};--tone:${p.colour}">${p.stories.map(s => `<section class="lp-chapter">${img(s.src || p.hero.src, s.alt || s.title)}<div class="lp-wrap"><h2>${words(e(s.title))}</h2><p>${e(s.text)}</p></div><div class="lp-shade" aria-hidden="true"></div></section>`).join('')}</div>` : `<div class="lp-says" style="${back}"><div class="lp-wrap">${p.stories.map(s => `<section><h2>${e(s.title)}</h2><p>${e(s.text)}</p></section>`).join('')}</div></div>` : ''}
-${p.kit.length ? `<section class="lp-kit${p.kitPhoto.src ? ' has-photo' : ''}"><div class="lp-kit-top" ${p.kitPhoto.src ? `style="${back};--tone:${p.colour}"` : ''}>${img(p.kitPhoto.src, p.kitPhoto.alt, {})}<h2 class="lp-wrap">${words(e(p.kitTitle))}</h2></div><div class="lp-wrap"><ul>${p.kit.map(k => `<li><i aria-hidden="true">${KIT[k.icon]}</i><div><b>${e(k.name)}</b>${k.detail ? `<span>${e(k.detail)}</span>` : ''}</div></li>`).join('')}</ul>${p.kitPhoto.src ? '<p class="lp-note">The picture may show optional equipment.</p>' : ''}</div></section>` : ''}
-${p.showRange && v?.range ? `<section class="lp-range" style="${back}"><div class="lp-wrap"><div><h2>How often would you charge?</h2><p>Set your daily drive and see how long one full charge lasts.</p><div class="lp-slider"><label for="lpKm"><span>Your daily drive</span><output for="lpKm" data-lp-km>${km} km</output></label><input id="lpKm" type="range" min="10" max="150" step="5" value="${km}" style="--at:${(km - 10) / 140}"></div></div><div class="lp-answer" data-lp-range>${rangeMarkup(v, km)}</div><p class="lp-sr" data-lp-say aria-live="polite"></p></div></section>` : ''}
+: `<section class="lp-pack">${img(p.packageImage, p.packageAlt, {sizes: '(max-width:1100px) 100vw, 60vw'})}<div><h2>${e(p.choose.title || p.title)}</h2>${p.choose.text ? `<p class="lp-lead">${e(p.choose.text)}</p>` : ''}${p.price ? `<p class="lp-price"><strong class="num">${e(bare(p.price))}</strong><span>${e(sentence(p.conditions))}</span></p>` : ''}<dl class="lp-figs">${figures(p.figures)}</dl><div class="lp-pick-cta">${book('versions')}${quote('versions')}</div>${p.choose.note ? `<p class="lp-note">${e(p.choose.note)}</p>` : ''}</div></section>`}
+${p.stories.length ? p.stories.some(s => s.src) ? `<div class="lp-chapters" style="${back};--tone:${p.colour}">${p.stories.map(s => `<section class="lp-chapter">${img(s.src || p.hero.src, s.alt || s.title)}<div class="lp-wrap"><h2>${e(s.title)}</h2><p>${e(s.text)}</p></div></section>`).join('')}</div>` : `<div class="lp-says" style="${back}"><div class="lp-wrap">${p.stories.map(s => `<section><h2>${e(s.title)}</h2><p>${e(s.text)}</p></section>`).join('')}</div></div>` : ''}
+${p.kit.length ? `<section class="lp-kit${p.kitPhoto.src ? ' has-photo' : ''}"><div class="lp-kit-top" ${p.kitPhoto.src ? `style="${back};--tone:${p.colour}"` : ''}>${img(p.kitPhoto.src, p.kitPhoto.alt, {})}<h2 class="lp-wrap">${e(p.kitTitle)}</h2></div><div class="lp-wrap"><ul>${p.kit.map(k => `<li><i aria-hidden="true">${KIT[k.icon]}</i><div><b>${e(k.name)}</b>${k.detail ? `<span>${e(k.detail)}</span>` : ''}</div></li>`).join('')}</ul>${p.kitPhoto.src ? '<p class="lp-note">The picture may show optional equipment.</p>' : ''}</div></section>` : ''}
+${p.showRange && v?.range ? `<section class="lp-range" style="${back}"><div class="lp-wrap"><div><h2>How often would you charge?</h2><p>Set your daily drive and see how long one full charge lasts.</p><div class="lp-slider"><label for="lpKm"><span>Your daily drive</span><output for="lpKm" data-lp-km>${km} km</output></label><input id="lpKm" type="range" min="10" max="150" step="5" value="${km}"></div></div><div class="lp-answer" data-lp-range aria-live="polite">${rangeMarkup(v, km)}</div></div></section>` : ''}
 ${p.gallery.length > 1 ? `<section class="lp-gallery"><div class="lp-wrap"><h2>Take a closer look.</h2><div><button type="button" data-lp-slide="-1" aria-label="Previous photos">${arrowBack}</button><button type="button" data-lp-slide="1" aria-label="More photos">${arrow}</button></div></div><ul data-lp-strip tabindex="0" aria-label="Photos of the ${e(p.name)}">${p.gallery.map(x => `<li>${img(x.src, x.alt, {sizes: '(max-width:760px) 86vw, 900px'})}</li>`).join('')}</ul></section>` : ''}
 ${p.cover.length ? `<section class="lp-cover"><div class="lp-wrap"><h2>Looked after, long after you collect the keys.</h2><dl>${p.cover.map(c => `<div><dt class="num">${e(c.big)}</dt><dd><b>${e(c.title)}</b>${e(c.text)}</dd></div>`).join('')}</dl></div></section>` : ''}
 ${p.faqs.length ? `<section class="lp-faq"><div class="lp-wrap"><h2>Before you book</h2><div>${[{q: 'What happens after I send a request?', a: 'An advisor calls you to agree a day and time and answers your first questions. You drive the car, talk through price and finance, then decide in your own time.'}, ...p.faqs].map((q, i) => `<details ${i ? '' : 'open'}><summary>${e(q.q)}${svg('<path d="M12 5v14M5 12h14"/>')}</summary><p>${e(q.a)}</p></details>`).join('')}</div></div></section>` : ''}
-<section class="lp-end" style="${back};--tone:${p.colour}">${img(p.closing.src || p.hero.src, p.closing.alt)}<div class="lp-wrap"><div><h2>${words(e(p.closing.title))}</h2><p>${e(p.closing.text)}</p><div class="lp-act">${book('end')}${quote('end')}</div></div>${p.showroom.length ? `<p class="lp-visit">${p.showroom.map((x, i) => i ? e(x) : `<b>${e(x)}</b>`).join('<br>')}<br><a class="lp-tel" href="${tel(p.phone)}">${phoneIcon}Call ${e(p.phone)}</a></p>` : ''}</div></section>
+<section class="lp-end" style="${back};--tone:${p.colour}">${img(p.closing.src || p.hero.src, p.closing.alt)}<div class="lp-wrap"><div><h2>${e(p.closing.title)}</h2><p>${e(p.closing.text)}</p><div class="lp-act">${book('end')}${quote('end')}</div></div>${p.showroom.length ? `<p class="lp-visit">${p.showroom.map((x, i) => i ? e(x) : `<b>${e(x)}</b>`).join('<br>')}<br><a class="lp-tel" href="${tel(p.phone)}">${phoneIcon}Call ${e(p.phone)}</a></p>` : ''}</div></section>
 ${p.legal ? `<p class="lp-wrap lp-legal">${e(p.legal)}</p>` : ''}
 <div class="lp-bar" data-lp-bar><span><small>${e(p.name)}</small><b>${e(bare(p.price))}</b></span>${book('bar')}</div>
 <dialog class="lp-dialog" data-lp-dialog aria-labelledby="lpTitle"><button type="button" class="lp-x" data-lp-close aria-label="Close">${cross}</button><div class="lp-side" style="${back};--focus:${p.hero.focus}%"><div class="lp-side-photo">${img(p.hero.src, '', {sizes: '420px'})}</div><div class="lp-side-text" data-lp-side></div></div><div class="lp-form" data-lp-form><p class="lp-wait" role="status">Preparing your form…</p></div></dialog>`;
@@ -119,87 +117,26 @@ export async function mountPromo(root, id) {
     if (!button) return;
     const {lpAsk: intent, lpFrom: from} = button.dataset;
     // The version counts only when the visitor asks from the version list; elsewhere they may not have one in mind.
-    form.open(intent, from === 'versions' && intent !== 'help' ? current : undefined, button);
+    form.open(intent, from === 'versions' && intent !== 'help' ? current : undefined);
     track('promotion_book_click', p, {intent, position: from});
   });
-  // The blue panel slides to the chosen version.
-  const mark = root.querySelector('.lp-mark');
-  function placeMark() {
-    const card = mark?.parentElement.querySelector('input:checked')?.parentElement;
-    if (card) Object.assign(mark.style, {width: card.offsetWidth + 'px', height: card.offsetHeight + 'px', transform: `translate(${card.offsetLeft}px,${card.offsetTop}px)`});
-  }
-  if (mark) new ResizeObserver(placeMark).observe(mark.parentElement);
-  // One bar per day: bars come and go at the end of the row while the number stays put.
-  function drawRange() {
-    if (!$('range') || !current?.range) return;
-    const {days, unit} = lasts(current, km), row = $('days');
-    $('car').textContent = current.name; $('count').textContent = days; $('unit').textContent = unit; $('wltp').textContent = current.range;
-    while (row.children.length > days) row.lastChild.remove();
-    for (let i = 0; row.children.length < days; i++) {
-      const bar = row.appendChild(document.createElement('li'));
-      if (!still) bar.animate([{transform: 'scaleY(0)'}, {transform: 'none'}], {duration: 420, delay: i * 18, easing: OUT, fill: 'backwards'});
-    }
-  }
-  const sayRange = () => { if ($('say') && current?.range) { const {days, unit} = lasts(current, km); $('say').textContent = `${current.name}: about every ${days} ${unit}`; } };
   root.addEventListener('change', event => {
-    if (event.target.id === 'lpKm') sayRange();
     if (event.target.name !== 'lpVersion') return;
     current = versions[Number(event.target.value)];
-    const before = [...$('figures').querySelectorAll('dd')].map(x => parseFloat(x.textContent)), shown = $('stage').querySelector('.lp-car img:last-child')?.src;
-    placeMark();
+    const before = [...$('figures').querySelectorAll('dd')].map(x => parseFloat(x.textContent)), old = $('stage').querySelector('img').src;
     $('figures').innerHTML = figures(current.figures);
-    if (!still) roll($('figures'), before, current.figures);
-    turn($('stage').querySelector('.lp-ghost'), euro(current.price), still);
-    if (photo(current.src, 1600) !== shown) swapCar($('stage').querySelector('.lp-car'), carPhoto(p, current), still);
-    drawRange(); sayRange();
+    $('stage').querySelector('.lp-ghost').textContent = euro(current.price);
+    if (photo(current.src, 1600) !== old) $('stage').innerHTML = stageMarkup(p, current);
+    if (!still) { roll($('figures'), before, current.figures); for (const x of $('stage').children) x.animate([{transform: x.matches('img') ? 'translateX(3%)' : 'none', opacity: x.matches('img') ? .4 : 0}, {transform: 'none', opacity: 1}], {duration: 500, easing: 'cubic-bezier(.2,.7,.2,1)'}); }
+    if ($('range') && current.range) $('range').innerHTML = rangeMarkup(current, km);
     track('promotion_version', p, {version: current.name});
   });
   root.addEventListener('input', event => {
     if (event.target.id !== 'lpKm') return;
-    km = Number(event.target.value); $('km').textContent = km + ' km'; event.target.style.setProperty('--at', (km - 10) / 140); drawRange();
+    km = Number(event.target.value); $('km').textContent = km + ' km'; $('range').innerHTML = rangeMarkup(current, km);
   });
   // The phone bar appears once the hero's own buttons are out of view.
   new IntersectionObserver(seen => $('bar')?.classList.toggle('is-away', seen.at(-1).isIntersecting)).observe(root.querySelector('.lp-act .lp-btn'));
-  if (!still) move(root);
-}
-
-function move(root) {
-  const $ = selector => root.querySelector(selector), all = selector => [...root.querySelectorAll(selector)];
-  // Opening: the headline rises at once; the car comes out of the dark as soon as its photo is ready.
-  const hero = $('.lp-hero'), car = hero.querySelector('.lp-hero-photo img');
-  rise(hero.querySelector('h1'), 80);
-  appear([hero.querySelector('.lp-from'), hero.querySelector('.lp-intro'), hero.querySelector('.lp-price'), ...hero.querySelectorAll('.lp-act .lp-btn'), hero.querySelector('.lp-help')], {delay: 160, gap: 60});
-  if (car) {
-    hold(car);
-    Promise.race([car.decode().catch(() => {}), new Promise(done => setTimeout(done, 2500))]).then(() => {
-      car.classList.remove('is-held');
-      car.animate([{opacity: 0, transform: 'scale(1.14)', filter: 'brightness(.25)'}, {opacity: 1, offset: .35}, {opacity: 1, transform: 'none', filter: 'none'}], {duration: 2200, easing: OUT});
-    });
-  }
-  // Headlines on photos wait for their photo.
-  for (const block of [...all('.lp-chapter'), ...all('.lp-kit.has-photo .lp-kit-top'), ...all('.lp-end')]) {
-    const title = block.querySelector('h2'), rest = block.matches('.lp-chapter') ? [...block.querySelectorAll('p')] : block.matches('.lp-end') ? [...block.querySelectorAll('h2+p,.lp-act .lp-btn,.lp-visit')] : [];
-    hold(title, ...rest);
-    whenSeen(title, () => { rise(title); appear(rest, {delay: 260}); }, .1);
-  }
-  all('.lp-kit ul').forEach(list => list.querySelectorAll('svg *').forEach(x => x.setAttribute('pathLength', 1)));
-  all('.lp-kit li').forEach((item, i) => { item.style.setProperty('--i', i % 4); hold(item); whenSeen(item, () => { item.classList.remove('is-held'); item.classList.add('is-drawn'); }, .4); });
-  const bars = $('.lp-days');
-  whenSeen(bars, () => [...bars.children].forEach((bar, i) => bar.animate([{transform: 'scaleY(0)'}, {transform: 'none'}], {duration: 600, delay: i * Math.min(45, 900 / bars.children.length), easing: OUT, fill: 'backwards'})), .5);
-  unfold($('.lp-faq'));
-  drag($('[data-lp-strip]'));
-
-  // Scroll: the car drives on to the showroom floor, and each photo chapter covers the one before.
-  const chapters = all('.lp-chapter'), bay = $('.lp-car'), ghost = $('.lp-ghost'), strip = $('[data-lp-strip]');
-  const drift = (frame, photo) => ({on: photo && frame, at: passing, draw: t => { photo.style.transform = `translateY(${(t - .5) * 9}%) scale(1.1)`; }});
-  follow(root, [
-    {on: car && hero, at: box => -box.top / box.height, draw: t => { car.parentElement.style.transform = `translateY(${t * 16}%)`; }},
-    {on: bay && $('.lp-floor'), at: (box, height) => entering(box, height) / .72, draw: t => { const left = (1 - t) ** 2; bay.style.transform = `translateX(${left * 46}%)`; ghost.style.transform = `translateX(${left * -9}%)`; }},
-    ...chapters.map(chapter => ({on: chapter, at: entering, draw: t => { chapter.firstElementChild.style.scale = 1.24 - t * .2; }})),
-    ...chapters.slice(0, -1).map((chapter, i) => { const shade = chapter.querySelector('.lp-shade'), copy = chapter.querySelector('.lp-wrap'), picture = chapter.firstElementChild; return {on: chapters[i + 1], at: entering, draw: t => { shade.style.opacity = t * .7; copy.style.transform = `translateY(${t * -90}px)`; picture.style.translate = `0 ${t * -7}%`; }}; }),
-    {on: strip, at: (box, height) => entering(box, height) / .8, draw: t => { strip.style.transform = `translateX(${(1 - t) ** 2 * 26}%)`; }},
-    drift($('.lp-pack figure'), $('.lp-pack img')), drift($('.lp-kit-top'), $('.lp-kit-top img')), drift($('.lp-end'), $('.lp-end>img'))
-  ]);
 }
 
 // The request form opens over the page: step 1 is what they want, step 2 is how to reach them.
@@ -207,8 +144,7 @@ function move(root) {
 function requestForm(root, dialog, p, versions, electric) {
   const box = dialog.querySelector('[data-lp-form]'), side = dialog.querySelector('[data-lp-side]');
   const data = {intent: 'drive', version: '', city: '', matters: [], name: '', phone: '', email: '', consent: false};
-  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let origin, step = 1, err = {}, store, roles = {}, busy = false, shown = '';
+  let step = 1, err = {}, store, roles = {}, busy = false, shown = '';
   const target = role => Object.keys(roles).find(k => roles[k].role === role);
   const field = role => store?.getState().form?.fields.find(f => f.target === target(role));
   const version = () => data.intent === 'help' ? undefined : versions[data.version === '' ? -1 : Number(data.version)];
@@ -230,8 +166,7 @@ function requestForm(root, dialog, p, versions, electric) {
   const cities = () => `<fieldset aria-describedby="lpErr-city"><legend>Your nearest city ${data.intent === 'drive' ? '' : optional}</legend><div class="lp-chips">${(field('city')?.choices || []).map(c => chip('radio', 'city', c.value, data.city === c.value)).join('')}</div>${error('city')}</fieldset>`;
   const which = () => versions.length > 1 ? `<label><span class="lab">Which version?</span><span class="lp-select"><select class="lp-in" name="version"><option value="">I’m not sure yet</option>${versions.map((v, i) => `<option value="${i}" ${data.version === String(i) ? 'selected' : ''}>${e(v.name)}, ${euro(v.price)}</option>`).join('')}</select>${svg('<path d="m6 9 6 6 6-6"/>')}</span></label>` : '';
   const matters = () => `<fieldset><legend>What matters most to you? <small>Choose any that apply.</small></legend><div class="lp-chips is-two">${priorities(electric).map(x => chip('checkbox', 'matters', x, data.matters.includes(x))).join('')}</div></fieldset>`;
-  // way: 1 brings the next step in from the right, -1 brings the last one back from the left.
-  function draw(focus, way = 0) {
+  function draw(focus) {
     drawSide();
     if (step === 3) {
       box.innerHTML = `<div class="lp-done" role="status"><i aria-hidden="true">${tick}</i><h2 id="lpTitle" tabindex="-1">Thank you, ${e(data.name.trim().split(/\s+/)[0])}.</h2><p>${say().done}</p><button class="lp-btn is-blue" type="button" data-lp-close><span>Back to the page</span><i aria-hidden="true">${arrow}</i></button></div>`;
@@ -240,8 +175,6 @@ function requestForm(root, dialog, p, versions, electric) {
     } else {
       box.innerHTML = `${head('We’ll only use your details to answer this request.')}<form class="lp-f" novalidate>${input('name', 'Your name', 'type="text" autocomplete="name"')}<div class="lp-two">${input('phone', data.intent === 'price' ? `Phone ${optional}` : 'Phone', 'type="tel" inputmode="tel" autocomplete="tel"')}${input('email', 'Email address', 'type="email" inputmode="email" autocomplete="email"')}</div><div><label class="lp-ok"><input type="checkbox" name="consent" aria-describedby="lpErr-consent" ${data.consent ? 'checked' : ''}><span>${e(field('consent')?.label || 'I agree to be contacted about this enquiry.')}</span></label><a class="lp-policy" href="https://www.unicars.com/en/privacy.php" target="_blank" rel="noopener">Privacy policy</a>${error('consent')}</div>${error('form')}<div class="lp-send"><button class="lp-back" type="button">Back</button><button class="lp-btn is-blue" type="submit" ${busy ? 'disabled' : ''}><span>${busy ? 'Sending…' : say().send}</span><i aria-hidden="true">${arrow}</i></button></div><p class="lp-calm">No obligation to buy.</p></form>`;
     }
-    if (way && !still) { const form = box.querySelector('.lp-f'); appear(step === 3 ? box.firstElementChild.children : [box.querySelector('h2'), box.querySelector('.lp-form-sub'), ...form.children], {x: step === 3 ? 0 : way * 36, y: step === 3 ? 18 : 0, gap: 38, duration: 620}); }
-    box.classList.toggle('is-new', way === 1);
     if (focus) { box.querySelector(focus)?.focus({preventScroll: true}); box.scrollTop = dialog.scrollTop = 0; }
   }
   const showErrors = () => { draw(); const first = ['city', 'name', 'phone', 'email', 'consent'].find(k => err[k]); if (first) box.querySelector(`[name="${first}"]`)?.focus(); };
@@ -254,7 +187,7 @@ function requestForm(root, dialog, p, versions, electric) {
     const outcome = await store.submit().catch(() => false);
     busy = false;
     if (!root.isConnected) return;
-    if (outcome) { step = 3; track('promotion_request', p, {intent: data.intent, version: version()?.name}); draw('h2', 1); data.consent = false; return; }
+    if (outcome) { step = 3; track('promotion_request', p, {intent: data.intent, version: version()?.name}); draw('h2'); data.consent = false; return; }
     const errors = store.getState().errors;
     for (const key of ['name', 'phone', 'email', 'consent']) if (errors[target(key)]) err[key] = errors[target(key)];
     if (!Object.keys(err).length) err.form = `Your request wasn’t sent. Please try again, or call ${p.phone}.`;
@@ -264,7 +197,7 @@ function requestForm(root, dialog, p, versions, electric) {
     event.preventDefault();
     err = check(step, data);
     if (Object.keys(err).length) return showErrors();
-    if (step === 1) { step = 2; draw('h2', 1); track('promotion_form_step2', p, {intent: data.intent}); } else send();
+    if (step === 1) { step = 2; draw('h2'); track('promotion_form_step2', p, {intent: data.intent}); } else send();
   });
   const read = event => {
     const t = event.target;
@@ -277,11 +210,9 @@ function requestForm(root, dialog, p, versions, electric) {
   };
   box.addEventListener('input', read); box.addEventListener('change', read);
   dialog.addEventListener('click', event => {
-    if (event.target.closest('.lp-back')) { step = 1; err = {}; draw('h2', -1); }
-    else if (event.target === dialog || event.target.closest('[data-lp-close]')) shut();
+    if (event.target.closest('.lp-back')) { step = 1; err = {}; draw('h2'); }
+    else if (event.target === dialog || event.target.closest('[data-lp-close]')) dialog.close();
   });
-  const shut = () => still ? dialog.close() : closeDialog(dialog, origin);
-  dialog.addEventListener('cancel', event => { if (event.target === dialog) { event.preventDefault(); shut(); } });
   dialog.addEventListener('close', () => { document.documentElement.style.removeProperty('--lp-gap'); });
   (async () => {
     try {
@@ -298,8 +229,7 @@ function requestForm(root, dialog, p, versions, electric) {
   })();
   function fail() { drawSide(); box.innerHTML = `<h2 id="lpTitle" tabindex="-1">${e(say().title)}</h2><p class="lp-form-sub">The form didn’t load. Call us and we’ll arrange it.</p><a class="lp-btn is-blue" style="margin-top:22px" href="${tel(p.phone)}"><span>Call ${e(p.phone)}</span><i aria-hidden="true">${phoneIcon}</i></a>`; }
   return {
-    open(intent, chosen, from) {
-      origin = from;
+    open(intent, chosen) {
       if (busy) return dialog.showModal();
       if (step === 3 || intent !== data.intent) step = 1;
       data.intent = intent; err = {};
@@ -308,7 +238,6 @@ function requestForm(root, dialog, p, versions, electric) {
       document.documentElement.style.setProperty('--lp-gap', innerWidth - document.documentElement.clientWidth + 'px');
       dialog.showModal();
       if (shown === 'ready') draw('h2'); else if (shown === 'failed') fail(); else drawSide();
-      if (!still) openDialog(dialog, from);
     }
   };
 }
