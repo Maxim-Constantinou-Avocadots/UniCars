@@ -60,7 +60,7 @@ function rangeMarkup(v, km) {
 function roll(list, before, now) {
   const start = performance.now(), cells = [...list.querySelectorAll('dd')];
   const step = time => {
-    const t = Math.min(1, (time - start) / 600), ease = 1 - (1 - t) ** 3;
+    const t = Math.min(1, Math.max(0, time - start) / 600), ease = 1 - (1 - t) ** 3;
     cells.forEach((cell, i) => {
       const end = parseFloat(now[i].value), from = before[i], places = (String(now[i].value).split('.')[1] || '').length;
       if (cell.isConnected && from !== end && !isNaN(from) && !isNaN(end)) cell.firstChild.textContent = t === 1 ? now[i].value : (from + (end - from) * ease).toFixed(places);
