@@ -54,20 +54,6 @@ function rangeMarkup(v, km) {
   return `<p>In the ${e(v.name)}, about every</p><p class="num" style="color:#fff">${days}<small>${days === 1 ? 'day' : 'days'}</small></p><ul class="lp-days" aria-hidden="true">${'<li></li>'.repeat(days)}</ul><p>Based on the official WLTP range of up to ${v.range} km. Your range depends on speed, load, climate control and driving style.</p>`;
 }
 
-// Figures run from the last version's value to the new one, so the difference is easy to see.
-function roll(list, before, now) {
-  const start = performance.now(), cells = [...list.querySelectorAll('dd')];
-  const step = time => {
-    const t = Math.min(1, (time - start) / 600), ease = 1 - (1 - t) ** 3;
-    cells.forEach((cell, i) => {
-      const end = parseFloat(now[i].value), from = before[i], places = (String(now[i].value).split('.')[1] || '').length;
-      if (cell.isConnected && from !== end && !isNaN(from) && !isNaN(end)) cell.firstChild.textContent = t === 1 ? now[i].value : (from + (end - from) * ease).toFixed(places);
-    });
-    if (t < 1 && list.isConnected) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-
 function page(p, versions, v, km) {
   const back = `background:${p.colour}`;
   const long = p.title.length > 22;
@@ -123,11 +109,10 @@ export async function mountPromo(root, id) {
   root.addEventListener('change', event => {
     if (event.target.name !== 'lpVersion') return;
     current = versions[Number(event.target.value)];
-    const before = [...$('figures').querySelectorAll('dd')].map(x => parseFloat(x.textContent)), old = $('stage').querySelector('img').src;
+    const old = $('stage').querySelector('img').src;
     $('figures').innerHTML = figures(current.figures);
     $('stage').querySelector('.lp-ghost').textContent = euro(current.price);
     if (photo(current.src, 1600) !== old) $('stage').innerHTML = stageMarkup(p, current);
-    if (!still) { roll($('figures'), before, current.figures); for (const x of $('stage').children) x.animate([{transform: x.matches('img') ? 'translateX(3%)' : 'none', opacity: x.matches('img') ? .4 : 0}, {transform: 'none', opacity: 1}], {duration: 500, easing: 'cubic-bezier(.2,.7,.2,1)'}); }
     if ($('range') && current.range) $('range').innerHTML = rangeMarkup(current, km);
     track('promotion_version', p, {version: current.name});
   });
